@@ -1,0 +1,264 @@
+/* Invoice Content Styles */
+.invoice-content-container {
+  width: 100%;
+  border: 2px solid #000;
+  background: white;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  position: relative;
+  z-index: 3;
+}
+
+/* Invoice Header */
+.invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 2px solid #000;
+  background: #f8f9fa;
+}
+
+.invoice-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.original-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Main Content Grid */
+.invoice-main-content {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border-bottom: 2px solid #000;
+}
+
+.left-section,
+.middle-section,
+.right-section {
+  border-right: 2px solid #000;
+  padding: 15px;
+  min-height: 300px;
+}
+
+.right-section {
+  border-right: none;
+}
+
+.field-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+  min-height: 25px;
+}
+
+.label {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.value {
+  border-bottom: 1px solid #ccc;
+  min-height: 18px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+
+.address-line .value {
+  min-height: 40px;
+}
+
+.contact-section {
+  margin-bottom: 20px;
+}
+
+.contact-header {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.contact-name {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.reverse-charge-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.reverse-charge-header {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.reverse-charge-value {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.service-period {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.service-place {
+  margin-top: 5px;
+  min-height: 20px;
+  border-bottom: 1px solid #ccc;
+  padding: 2px 0;
+}
+
+/* Items Table */
+.items-table {
+  border-bottom: 2px solid #000;
+}
+
+.items-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.items-table th,
+.items-table td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.items-table th {
+  background: #f8f9fa;
+  font-weight: bold;
+}
+
+/* Tax Section */
+.tax-section {
+  padding: 15px;
+  border-bottom: 2px solid #000;
+}
+
+.tax-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.tax-section td {
+  padding: 5px;
+  font-size: 12px;
+}
+
+.tax-label {
+  text-align: left;
+  font-weight: bold;
+  width: 70%;
+}
+
+.colon {
+  text-align: center;
+  width: 5%;
+}
+
+.tax-amount {
+  text-align: right;
+  width: 25%;
+  font-weight: bold;
+}
+
+/* Bottom Section */
+.bottom-section {
+  padding: 15px;
+}
+
+.rupees-section {
+  margin-bottom: 20px;
+}
+
+.total-amount {
+  float: right;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.remarks-section {
+  display: flex;
+  border: 2px solid #000;
+  min-height: 80px;
+  margin-bottom: 20px;
+}
+
+.remarks-left {
+  flex: 1;
+  padding: 10px;
+  border-right: 2px solid #000;
+}
+
+.remarks-right {
+  flex: 1;
+  padding: 10px;
+}
+
+.remarks-header,
+.company-header {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.signature-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.signature-cell {
+  border: 2px solid #000;
+  padding: 15px;
+  text-align: center;
+  vertical-align: top;
+  height: 80px;
+}
+
+.signature-label,
+.signature-label-small {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.signature-space {
+  min-height: 40px;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 800px) {
+  .invoice-main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .left-section,
+  .middle-section,
+  .right-section {
+    border-right: none;
+    border-bottom: 2px solid #000;
+  }
+
+  .right-section {
+    border-bottom: none;
+  }
+
+  .items-table {
+    overflow-x: auto;
+  }
+
+  .items-table table {
+    min-width: 600px;
+  }
+}

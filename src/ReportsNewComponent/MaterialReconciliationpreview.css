@@ -1,0 +1,277 @@
+/* Preview Modal Styles */
+.preview-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  padding: 20px;
+}
+.preview-modal-content {
+  background: white;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 1200px;
+  max-height: 90vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+.preview-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8f9fa;
+}
+.preview-modal-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+}
+.preview-close-btn {
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  color: #718096;
+  padding: 5px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+.preview-close-btn:hover {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+.preview-content {
+  padding: 30px;
+  font-family: Arial, sans-serif;
+  line-height: 1.4;
+}
+/* Preview Report Header */
+.preview-report-header {
+  text-align: center;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #2d3748;
+  padding-bottom: 15px;
+}
+.preview-report-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #2d3748;
+  margin-bottom: 10px;
+}
+.preview-report-subtitle {
+  font-size: 16px;
+  color: #4a5568;
+}
+/* Preview Project Info */
+.preview-project-info {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 25px;
+  background-color: #f7fafc;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.preview-info-row {
+  display: flex;
+  align-items: center;
+}
+.preview-info-label {
+  font-weight: 600;
+  color: #2d3748;
+  min-width: 140px;
+  margin-right: 10px;
+}
+.preview-info-value {
+  color: #4a5568;
+  flex: 1;
+  padding: 5px 10px;
+  background-color: white;
+  border: 1px solid #cbd5e0;
+  border-radius: 4px;
+}
+/* Preview Table */
+.preview-table-container {
+  margin: 25px 0;
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+}
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  background-color: white;
+}
+.preview-table th {
+  background-color: #4a5568;
+  color: white;
+  padding: 12px 8px;
+  text-align: center;
+  font-weight: 600;
+  border: 1px solid #2d3748;
+  font-size: 11px;
+}
+.preview-table td {
+  padding: 10px 8px;
+  text-align: center;
+  border: 1px solid #e2e8f0;
+  background-color: white;
+}
+.preview-table tbody tr:nth-child(even) {
+  background-color: #f7fafc;
+}
+.preview-table tbody tr:hover {
+  background-color: #edf2f7;
+}
+.preview-table .total-row {
+  background-color: #2d3748 !important;
+  color: #000000;
+  font-weight: bold;
+}
+.preview-table .total-row td {
+  border-color: #2d3748;
+}
+/* Preview Footer */
+.preview-footer {
+  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e2e8f0;
+}
+.preview-contractor-info {
+  flex: 1;
+}
+.preview-contractor-label {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 5px;
+}
+.preview-contractor-value {
+  color: #4a5568;
+  padding: 8px 12px;
+  background-color: #f7fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  display: inline-block;
+  min-width: 200px;
+}
+.preview-signature {
+  text-align: center;
+  margin-left: 40px;
+}
+.preview-signature-company {
+  font-weight: 600;
+  color: #2d3748;
+  margin-bottom: 40px;
+  font-size: 14px;
+}
+.preview-signature-line {
+  width: 200px;
+  height: 1px;
+  background-color: #2d3748;
+  margin: 0 auto 10px auto;
+}
+.preview-signature-text {
+  color: #4a5568;
+  font-size: 12px;
+  font-style: italic;
+}
+/* Print Styles */
+@media print {
+  .preview-modal-overlay {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+  .preview-modal-content {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+    overflow: visible;
+    box-shadow: none;
+    border-radius: 0;
+  }
+  .preview-modal-header {
+    display: none;
+  }
+  .preview-content {
+    padding: 0;
+  }
+  .preview-table {
+    font-size: 10px;
+  }
+  .preview-table th,
+  .preview-table td {
+    padding: 6px 4px;
+  }
+}
+/* Button Styles */
+.preview-download-btn {
+  background-color: #3182ce;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.preview-download-btn:hover {
+  background-color: #2c5aa0;
+  transform: translateY(-1px);
+}
+.preview-btn {
+  background-color: #805ad5;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+}
+.preview-btn:hover {
+  background-color: #6b46c1;
+  transform: translateY(-1px);
+}
+.download-btn {
+  background-color: #38a169;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: 10px;
+}
+.download-btn:hover {
+  background-color: #2f855a;
+  transform: translateY(-1px);
+}

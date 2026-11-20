@@ -1,0 +1,796 @@
+/* Clean and Modern Data Module Container */
+.dedbsContainer {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  color: #1f2937;
+  background-color: #f9fafb;
+  margin: 16px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  overflow: visible;
+  position: relative;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Header */
+.dedbsHeader {
+  background: linear-gradient(135deg, #0a152f 0%, #0a152f 100%);
+  padding: 16px;
+  border-bottom: 2px solid #1e3a8a;
+  border-radius: 8px 8px 0 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dedbsHeaderContent {
+  max-width: 700px;
+}
+
+.dedbsTitle {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: white;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.08);
+  letter-spacing: 0.4px;
+}
+
+.dedbsNewEntryButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #FF6B35 0%, #FF6B35 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.dedbsNewEntryButton:hover {
+  background: linear-gradient(135deg, #00B4D8 0%, #00B4D8 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(16, 185, 129, 0.3);
+}
+
+.dedbsNewEntryIcon {
+  font-size: 14px;
+}
+
+/* Search Section */
+.dedbsSearchSection {
+  background-color: #ffffff;
+  padding: 16px;
+  border-bottom: 1px solid #d2d6dc;
+  overflow: visible;
+  position: relative;
+  z-index: 10;
+}
+
+.dedbsFilters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  align-items: end;
+}
+
+.dedbsFilterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  position: relative;
+  z-index: 20;
+}
+
+.dedbsLabel {
+  font-size: 12px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Select Container */
+.dedbsSelectContainer {
+  position: relative;
+  z-index: 25;
+}
+
+.dedbsSelectField {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  background-color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dedbsSelectField:hover {
+  border-color: #3b82f6;
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.1);
+}
+
+.dedbsPlaceholder {
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.dedbsSelectedValue {
+  color: #1f2937;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.dedbsDropdownArrow {
+  font-size: 10px;
+  color: #6b7280;
+  transition: transform 0.2s ease;
+}
+
+.dedbsDropdownArrow.rotated {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.dedbsDropdownPanel {
+  position: absolute;
+  top: calc(100% + 2px);
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  max-height: 220px;
+  overflow: hidden;
+  z-index: 99999;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+  animation: dropdownSlideIn 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: top;
+}
+
+@keyframes dropdownSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scaleY(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scaleY(1);
+  }
+}
+
+.dedbsSearchBox {
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dedbsSearchInput {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  outline: none;
+  transition: all 0.2s ease;
+  background: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dedbsSearchInput:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
+  transform: translateY(-1px);
+}
+
+.dedbsDropdownOptions {
+  max-height: 160px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d1d5db #f9fafb;
+}
+
+.dedbsDropdownOptions::-webkit-scrollbar {
+  width: 5px;
+}
+
+.dedbsDropdownOptions::-webkit-scrollbar-track {
+  background: #f9fafb;
+}
+
+.dedbsDropdownOptions::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 2px;
+}
+
+.dedbsDropdownOptions::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+.dedbsDropdownOption {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 13px;
+  color: #1f2937;
+  border-bottom: 1px solid #e5e7eb;
+  transition: all 0.2s ease;
+}
+
+.dedbsDropdownOption::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.1), transparent);
+  transition: left 0.4s;
+}
+
+.dedbsDropdownOption:hover::before {
+  left: 100%;
+}
+
+.dedbsDropdownOption:hover {
+  background: #f1f5f9;
+  color: #3b82f6;
+  transform: translateX(3px);
+  box-shadow: inset 2px 0 0 #3b82f6;
+}
+
+.dedbsDropdownOption.selected {
+  background: #eff6ff;
+  color: #2563eb;
+  font-weight: 600;
+  box-shadow: inset 2px 0 0 #2563eb;
+}
+
+.dedbsDropdownOption:last-child {
+  border-bottom: none;
+}
+
+.dedbsEmptyOption {
+  padding: 16px 10px;
+  text-align: center;
+  color: #6b7280;
+  font-style: italic;
+  font-size: 13px;
+  background: #f9fafb;
+  border-radius: 4px;
+  margin: 8px;
+}
+
+.dedbsSearchButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #0a152f 0%, #0a152f 100%);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(30, 64, 175, 0.2);
+  min-height: 38px;
+  width: 150px;
+}
+
+.dedbsSearchButton:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 8px rgba(30, 64, 175, 0.3);
+}
+
+.dedbsSearchButton:disabled {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+ 
+.dedbsSearchIcon {
+  font-size: 14px;
+}
+
+/* Results Section */
+.dedbsResultsSection {
+  background-color: #ffffff;
+  padding: 16px;
+  position: relative;
+  z-index: 1;
+}
+
+.dedbsResultsHeader {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #d2d6dc;
+}
+
+.dedbsResultsHeader h4 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #1e40af;
+}
+
+/* Table Styles */
+.dedbsTableWrapper {
+  overflow-x: auto;
+  border-radius: 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  border: 1px solid #d2d6dc;
+  position: relative;
+  z-index: 1;
+}
+
+.dedbsTable {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+  background-color: #ffffff;
+}
+
+.dedbsTable thead {
+  background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+  position: sticky;
+  top: 0;
+  z-index: 5;
+}
+
+.dedbsTable th {
+  padding: 10px 8px;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
+  color: white;
+  border: none;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.dedbsTable td {
+  padding: 8px;
+  font-size: 12px;
+  color: #1f2937;
+  border-bottom: 1px solid #e5e7eb;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.dedbsTableRow {
+  transition: all 0.2s ease;
+}
+
+.dedbsTableRow:hover {
+  background-color: #f9fafb;
+  transform: translateY(-1px);
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+.dedbsTableRow:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.dedbsTableRow:nth-child(even):hover {
+  background-color: #f1f5f9;
+}
+
+/* Serial Number Column */
+.dedbsSerialNumber {
+  font-weight: 600;
+  color: #1e40af;
+  background: #eff6ff;
+  border-radius: 4px;
+  padding: 3px 6px;
+  text-align: center;
+  min-width: 36px;
+}
+
+/* Total Section */
+.dedbsTotalSection {
+  margin-top: 16px;
+  padding: 16px;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #d2d6dc;
+}
+
+.dedbsTotalTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1e40af;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.dedbsTotalValue {
+  font-size: 20px;
+  font-weight: 800;
+  color: #111827;
+  background: #ffffff;
+  padding: 10px 16px;
+  border-radius: 6px;
+  border: 1px solid #d2d6dc;
+  text-align: center;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+/* Editable Input */
+.dedbsEditInput {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #3b82f6;
+  border-radius: 4px;
+  font-size: 12px;
+  background-color: #ffffff;
+  color: #1f2937;
+  outline: none;
+  transition: all 0.2s ease;
+  min-width: 60px;
+}
+
+.dedbsEditInput:focus {
+  border-color: #1e40af;
+  box-shadow: 0 0 0 2px rgba(30, 64, 175, 0.15);
+}
+
+/* Actions */
+.dedbsActions {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+}
+
+.dedbsActionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-width: 50px;
+  height: 28px;
+}
+
+.dedbsEditButton {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+  color: white;
+}
+
+.dedbsEditButton:hover {
+  background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(59, 130, 246, 0.2);
+}
+
+.dedbsDeleteButton {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+}
+
+.dedbsDeleteButton:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.2);
+}
+
+.dedbsSaveButton {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+}
+
+.dedbsSaveButton:hover {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.dedbsCancelButton {
+  background: linear-gradient(135deg, #9ca3af 0%, #6b7280 100%);
+  color: white;
+}
+
+.dedbsCancelButton:hover {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(107, 114, 128, 0.2);
+}
+
+/* Empty State */
+.dedbsEmptyState {
+  text-align: center;
+  padding: 40px 16px;
+  background-color: #f9fafb;
+  border-radius: 6px;
+  border: 1px dashed #d1d5db;
+}
+
+.dedbsEmptyState p {
+  font-size: 14px;
+  color: #6b7280;
+  margin: 0;
+  font-style: italic;
+}
+
+/* Search with Add Button */
+.dedbsSearchWithAdd {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.dedbsAddButton {
+  background-color: #4f46e5;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 12px;
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.dedbsAddButton:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(79, 70, 229, 0.2);
+}
+
+/* Type Indicator */
+.dedbsTypeIndicator {
+  display: inline-block;
+  padding: 3px 6px;
+  border-radius: 10px;
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.dedbsTypeIndicator.meter {
+  background-color: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.dedbsTypeIndicator.fabrication {
+  background-color: #f3e8ff;
+  color: #6b21a8;
+  border: 1px solid #c084fc;
+}
+
+.dedbsTable th:nth-child(2) {
+  min-width: 80px;
+}
+
+.dedbsTableRow td:nth-child(2) {
+  text-align: center;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .dedbsFilters {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .dedbsContainer {
+    margin: 12px;
+  }
+  .dedbsHeader {
+    padding: 12px;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .dedbsTitle {
+    font-size: 18px;
+  }
+  .dedbsSearchSection {
+    padding: 12px;
+  }
+  .dedbsResultsSection {
+    padding: 12px;
+  }
+  .dedbsTable th,
+  .dedbsTable td {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+  .dedbsActionButton {
+    padding: 5px 8px;
+    font-size: 10px;
+    min-width: 40px;
+    height: 24px;
+  }
+  .dedbsSearchButton,
+  .dedbsNewEntryButton {
+    padding: 6px 12px;
+    font-size: 12px;
+    min-height: 36px;
+  }
+  .dedbsTypeIndicator {
+    font-size: 8px;
+    padding: 2px 5px;
+  }
+}
+
+@media (max-width: 480px) {
+  .dedbsContainer {
+    margin: 8px;
+  }
+  .dedbsHeader {
+    padding: 10px;
+  }
+  .dedbsTitle {
+    font-size: 16px;
+  }
+  .dedbsSearchSection,
+  .dedbsResultsSection {
+    padding: 10px;
+  }
+  .dedbsFilters {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .dedbsSelectField {
+    height: 36px;
+    padding: 0 10px;
+  }
+  .dedbsSearchButton,
+  .dedbsNewEntryButton {
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+  .dedbsTable {
+    min-width: 800px;
+  }
+}
+
+/* Smooth Animations */
+.dedbsContainer * {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Focus States for Accessibility */
+.dedbsSelectField:focus,
+.dedbsSearchButton:focus,
+.dedbsActionButton:focus,
+.dedbsNewEntryButton:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.dedbsSortSection {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 10px;
+}
+
+.dedbsSortButton {
+  margin-left: 10px;
+  padding: 6px 12px;
+  background-color: #f8f9fa;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.dedbsSortButton.active {
+  background-color: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.dedbsSortButton:hover {
+  background-color: #e2e8f0;
+}
+
+.drawingentry-search-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 20px;
+}
+
+.drawingentry-search-pagination-button {
+  margin: 0 5px;
+  padding: 5px 10px;
+  border: 1px solid #ddd;
+  background: #f8f9fa;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.drawingentry-search-pagination-button.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+
+.drawingentry-search-pagination-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+  background: #f8f9fa;
+  color: #000;
+}
+
+.drawingentry-search-pagination-button:hover:not(:disabled):not(.active) {
+  background: #e2e8f0;
+}
+
+.dedbsAllTotals {
+  margin-top: 20px;
+  padding: 10px;
+  background-color: #f9fafb;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.dedbsAllTotals h4 {
+  margin-bottom: 10px;
+  font-size: 16px;
+  color: #333;
+}
+
+.dedbsAllTotalsTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dedbsAllTotalsTable td {
+  padding: 8px;
+  border: 1px solid #ddd;
+  font-weight: bold;
+}
+
+.dedbsAllTotalsTable td:first-child {
+  text-align: right;
+  background-color: #f1f5f9;
+}
+
+.dedbsAllTotalsTable td:last-child {
+  text-align: left;
+}

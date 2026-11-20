@@ -1,0 +1,418 @@
+.cubicElephantMeteration {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+.cubicLionMeteration {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f0f7ff;
+  border-bottom: 1px solid #e1e7ef;
+}
+
+.cubicTigerMeteration h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.cubicSaveBtnMeteration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282 !important;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.cubicSaveBtnMeteration:hover:not(:disabled) {
+  background-color: #2a4365 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.cubicSaveBtnMeteration:disabled {
+  background-color: #a0aec0 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.cubicRefreshIconMeteration {
+  font-size: 16px;
+}
+
+.cubicSpinIconMeteration {
+  animation: cubicSpin 1s linear infinite;
+}
+
+@keyframes cubicSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.cubicGiraffeMeteration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.cubicGiraffeMeteration:hover {
+  background-color: #2a4365;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.cubicDateMeteration {
+  background: #90ee90 !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(144, 238, 144, 0.3);
+}
+
+.cubicAppleMeteration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.cubicBananaMeteration {
+  font-size: 18px;
+  animation: cubicCheckmark 0.6s ease-in-out;
+  color: #22543d;
+}
+
+.cubicCherryMeteration {
+  font-weight: bold;
+  color: #22543d;
+}
+
+@keyframes cubicCheckmark {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.cubicZebraMeteration {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #e1e7ef;
+  overflow: visible !important;
+}
+
+.cubicHippoMeteration {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: visible !important;
+}
+
+.cubicRhinoMeteration {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  overflow: visible !important;
+}
+
+.cubicServiceSectionMeteration {
+  margin-top: 30px;
+}
+
+.cubicLeopardMeteration {
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: visible !important;
+  position: relative;
+}
+
+.cubicTableWrapperMeteration {
+  overflow-x: auto;
+  overflow-y: visible !important;
+  max-height: 600px;
+  position: relative;
+}
+
+.cubicPantherMeteration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.cubicJaguarMeteration {
+  font-size: 30px;
+  color: #3182ce;
+  animation: cubicSpin 1s linear infinite;
+}
+
+.cubicCougarMeteration {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.cubicLynxMeteration {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1400px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.cubicLynxMeteration thead {
+  background-color: #2d3748;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.cubicLynxMeteration th {
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.cubicLynxMeteration td {
+  padding: 10px 15px;
+  font-size: 13px;
+  color: #2d3748;
+  white-space: nowrap;
+  border: none;
+  min-width: 120px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.cubicLynxMeteration tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  overflow: visible;
+}
+
+.cubicLynxMeteration tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.cubicBearMeteration {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0;
+}
+
+.cubicBearMeteration:hover {
+  background-color: #ffffff !important;
+}
+
+.cubicFoxMeteration {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.cubicFoxMeteration:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.cubicFoxMeteration.readonly {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.cubicServiceInputMeteration {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.cubicServiceTableMeteration {
+  position: relative;
+  z-index: 1;
+}
+
+.cubicServiceTableMeteration td {
+  position: relative;
+  overflow: visible !important;
+}
+
+.cubicTotalRowMeteration {
+  background-color: #f8f9fa !important;
+  border-top: 2px solid #2c5282 !important;
+  font-weight: bold;
+}
+
+.cubicTotalRowMeteration:hover {
+  background-color: #f8f9fa !important;
+}
+
+.cubicTotalLabelMeteration {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  border-right: 1px solid #2c5282;
+}
+
+.cubicTotalValueMeteration {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  text-align: center;
+  border-left: 1px solid #2c5282;
+}
+
+.cubicActionsMeteration {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.cubicActionButtonMeteration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.cubicActionButtonMeteration:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.cubicActionButtonMeteration:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.cubicDeleteButtonMeteration {
+  background-color: #f56565;
+}
+
+.cubicDeleteButtonMeteration:hover:not(:disabled) {
+  background-color: #e53e3e;
+}
+
+.cubicYakMeteration td {
+  padding: 40px 0;
+}
+
+.cubicCamelMeteration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.cubicLlamaMeteration {
+  font-size: 14px;
+  color: #a0aec0;
+}
+
+@media (max-width: 768px) {
+  .cubicLynxMeteration {
+    font-size: 11px;
+  }
+  .cubicLynxMeteration th,
+  .cubicLynxMeteration td {
+    padding: 8px 10px;
+  }
+  .cubicFoxMeteration {
+    min-width: 100px;
+    font-size: 11px;
+  }
+  .cubicRhinoMeteration {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ====================== EXTRA SPACE AFTER BOM ENTRY (CUBIC METER) ====================== */
+.cubicLeopardMeteration:last-of-type {
+  margin-bottom: 100px !important;
+  padding-bottom: 40px;
+}
+
+.cubicTableWrapperMeteration:last-of-type {
+  margin-bottom: 60px;
+}
+
+.cubicElephantMeteration {
+  padding-bottom: 120px;
+}

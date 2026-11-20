@@ -1,0 +1,162 @@
+.userAppleAdmin-container {
+  padding: 20px;
+  background-color: #f0f2f5; 
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.userOrangeAdmin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;  
+}
+
+.userGrapeAdmin-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+.userMangoAdmin-backButton {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 8px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.userMangoAdmin-backButton:hover {
+  background-color: #e0e0e0;
+  color: #333;
+}
+
+.userPeachAdmin-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* Fixed 3 columns */
+  gap: 20px;
+  flex-grow: 1;
+  align-items: start;
+  justify-items: center;
+}
+
+
+.userPineappleAdmin-card {
+  width: 100%;
+  max-width: 300px; /* Limit card size like before */
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 200px;  
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+
+.userPineappleAdmin-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.userStrawberryAdmin-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 15px;
+  background-color: #f8f8f8;  
+  border-bottom: 1px solid #eee;
+}
+
+.userCherryAdmin-highlight .userStrawberryAdmin-header {
+  background-color: #e6f0ff;  
+  border-bottom: 1px solid #cce0ff;
+}
+
+.userLemonAdmin-title {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+}
+
+.userCherryAdmin-highlight .userLemonAdmin-title {
+  color: #0056b3; 
+}
+
+.userBananaAdmin-icon {
+  color: #ffc107;  
+}
+
+.userWatermelonAdmin-content {
+  flex-grow: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 15px;
+}
+
+.userKiwiAdmin-noItems {
+  font-size: 14px;
+  color: #9e9e9e;
+  text-align: center;
+  font-family: "Inter", sans-serif;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .userAppleAdmin-container {
+    padding: 15px;
+  }
+
+  .userGrapeAdmin-title {
+    font-size: 20px;
+  }
+
+  .userPeachAdmin-grid {
+    grid-template-columns: 1fr;  
+  }
+}
+
+@media (max-width: 480px) {
+  .userOrangeAdmin-header {
+    margin-bottom: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .userPeachAdmin-grid {
+    grid-template-columns: 1fr;
+    justify-items: stretch;
+  }
+}
+
+
+
+.userPineappleAdmin-card:hover .userStrawberryAdmin-header {
+  background-color: #e6f0ff;
+  border-bottom: 1px solid #cce0ff;
+}
+
+.userPineappleAdmin-card:hover .userLemonAdmin-title {
+  color: #0056b3;
+}
+
+.userPineappleAdmin-card:hover .userBananaAdmin-icon {
+  color: #ffc107;
+  opacity: 1;
+}
+

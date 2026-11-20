@@ -1,0 +1,144 @@
+/* ✅ Container inside ReportsInsights */
+.parameter-inline-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 20px;
+  margin-bottom: 40px;
+  animation: fadeSlideIn 0.4s ease;
+}
+
+/* ✅ Box style */
+.parameter-box {
+  width: 95%;
+  max-width: 1300px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+  padding: 30px;
+  transition: all 0.3s ease;
+}
+
+/* Smooth appear animation */
+.smooth-appear {
+  animation: fadeSlideIn 0.4s ease;
+}
+
+@keyframes fadeSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ✅ Header layout */
+.parameter-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #f1f1f1;
+  padding-bottom: 10px;
+  margin-bottom: 25px;
+}
+
+.parameter-header h2 {
+  font-size: 20px;
+  color: #333;
+  margin: 0;
+  font-weight: 600;
+}
+
+.header-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.run-btn,
+.reset-btn {
+  background-color: #000c1f;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.run-btn:hover,
+.reset-btn:hover {
+  background-color: #1a1a1a;
+}
+
+/* ✅ Form grid layout */
+.parameter-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px 60px;
+}
+
+.parameter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.parameter-field label {
+  font-weight: 600;
+  color: #555;
+  font-size: 14px;
+}
+
+.parameter-field input,
+.parameter-field select {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #fafafa;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.parameter-field input:focus,
+.parameter-field select:focus {
+  border-color: #007bff;
+  background-color: #fff;
+}
+
+/* ✅ Footer */
+.parameter-footer {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 25px;
+}
+
+.back-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 22px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background-color: #5a6268;
+}
+
+.loading,
+.error {
+  text-align: center;
+  color: #333;
+  padding: 15px;
+}
+
+.error {
+  color: #c62828;
+}

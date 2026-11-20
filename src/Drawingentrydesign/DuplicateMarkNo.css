@@ -1,0 +1,347 @@
+/* Duplicate Mark No Popup Styles (Compressed Version) */
+.dmnOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(4px);
+  animation: dmnFadeIn 0.2s ease-out;
+}
+
+@keyframes dmnFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.dmnModal {
+  background-color: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  max-width: 500px;
+  width: 95%;
+  max-height: 80vh;
+  overflow: hidden;
+  animation: dmnSlideIn 0.2s ease-out;
+  border: 1px solid #e1e7ef;
+}
+
+@keyframes dmnSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Header */
+.dmnHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  border-bottom: 1px solid #b45309;
+}
+
+.dmnHeaderContent {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dmnWarningIcon {
+  font-size: 20px;
+  color: #ffffff;
+  animation: dmnPulse 2s infinite;
+}
+
+@keyframes dmnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.dmnTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.dmnCloseButton {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.dmnCloseButton:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+/* Body */
+.dmnBody {
+  padding: 16px 18px;
+  background-color: #ffffff;
+  max-height: 50vh;
+  overflow-y: auto;
+}
+
+.dmnMessage {
+  margin-bottom: 15px;
+}
+
+.dmnMainText {
+  font-size: 15px;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+  font-weight: 500;
+}
+
+.dmnSubText {
+  font-size: 13px;
+  color: #6c757d;
+  margin: 0;
+  line-height: 1.4;
+}
+
+.dmnExistingData {
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  border-radius: 8px;
+  padding: 15px;
+  border: 1px solid #dee2e6;
+  margin-bottom: 15px;
+}
+
+.dmnExistingTitle {
+  margin: 0 0 12px 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c5282;
+}
+
+.dmnDataGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.dmnDataRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.dmnDataRow:last-child {
+  border-bottom: none;
+}
+
+.dmnDataLabel {
+  font-weight: 600;
+  color: #4a5568;
+  font-size: 13px;
+  min-width: 100px;
+}
+
+.dmnDataValue {
+  font-weight: 500;
+  color: #2d3748;
+  font-size: 13px;
+  background-color: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  text-align: right;
+  flex: 1;
+  margin-left: 8px;
+}
+
+.dmnWarningBox {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  background: linear-gradient(135deg, #fef3cd 0%, #fde68a 100%);
+  border: 1px solid #f59e0b;
+  border-radius: 8px;
+  padding: 12px;
+  margin-top: 15px;
+}
+
+.dmnWarningBoxIcon {
+  color: #d97706;
+  font-size: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.dmnWarningText {
+  color: #92400e;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Footer */
+.dmnFooter {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  padding: 16px 18px;
+  background-color: #f8f9fa;
+  border-top: 1px solid #e2e8f0;
+}
+
+.dmnButton {
+  padding: 10px 18px;
+  border: none;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dmnCancelButton {
+  background: linear-gradient(135deg, #6c757d 0%, #495057 100%);
+  color: #ffffff;
+}
+
+.dmnCancelButton:hover {
+  background: linear-gradient(135deg, #495057 0%, #343a40 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(108, 117, 125, 0.3);
+}
+
+.dmnConfirmButton {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  color: #ffffff;
+}
+
+.dmnConfirmButton:hover {
+  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(245, 158, 11, 0.4);
+}
+
+.dmnConfirmButton:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(245, 158, 11, 0.3);
+}
+
+/* Button ripple animation */
+.dmnButton::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s, height 0.3s;
+}
+
+.dmnButton:active::before {
+  width: 300px;
+  height: 300px;
+}
+
+/* Scrollbar Styling */
+.dmnBody::-webkit-scrollbar {
+  width: 6px;
+}
+
+.dmnBody::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.dmnBody::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.dmnBody::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .dmnModal {
+    width: 95%;
+    margin: 10px;
+  }
+
+  .dmnHeader {
+    padding: 10px 15px;
+  }
+
+  .dmnBody {
+    padding: 14px 15px;
+  }
+
+  .dmnFooter {
+    padding: 14px 15px;
+    flex-direction: column;
+  }
+
+  .dmnButton {
+    width: 100%;
+  }
+
+  .dmnDataRow {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .dmnDataValue {
+    margin-left: 0;
+    width: 100%;
+    text-align: left;
+  }
+}
+
+/* Accessibility Focus Styles */
+.dmnButton:focus,
+.dmnCloseButton:focus {
+  outline: 2px solid #2c5282;
+  outline-offset: 2px;
+}
+
+/* Global Reset */
+* {
+  box-sizing: border-box;
+}
+
+.dmnModal * {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}

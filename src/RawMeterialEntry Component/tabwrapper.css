@@ -1,0 +1,69 @@
+.tab_wrapper_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #f0f2f5;
+  min-height: 100vh;
+  width: 100%; /* Ensure full width */
+  box-sizing: border-box;
+}
+
+.tab_buttons_container {
+  display: flex;
+  gap: 30px; /* Increased gap for a cooler look */
+  margin-bottom: 30px; /* More space below tabs */
+  background-color: #ffffff;
+  padding: 12px 20px; /* Increased padding */
+  border-radius: 15px; /* Slightly more rounded corners */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1); /* More prominent shadow */
+  border: 1px solid #e0e0e0; /* Subtle border */
+}
+
+.tab_button {
+  padding: 14px 30px; /* Increased padding for larger buttons */
+  border: none;
+  border-radius: 10px; /* More rounded buttons */
+  font-size: 17px; /* Slightly larger font */
+  font-weight: 700; /* Bolder text */
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: transparent;
+  color: #5a677d; /* Darker, more professional grey */
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.5px; /* Add some letter spacing */
+}
+
+.tab_button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
+  transition: left 0.5s;
+}
+
+.tab_button:hover::before {
+  left: 100%;
+}
+
+.tab_button:hover:not(.active) {
+  color: #4a69bb; /* Slightly darker blue on hover */
+  background-color: #f0f4f8; /* Light background on hover */
+}
+
+.tab_button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  box-shadow: 0 6px 18px rgba(102, 126, 234, 0.4); /* More intense shadow for active */
+  transform: translateY(-3px); /* More pronounced lift */
+  border: 1px solid #5a67d8; /* Border for active state */
+}
+
+.tab_button.active:hover {
+  transform: translateY(-4px); /* Even more lift on active hover */
+  box-shadow: 0 8px 22px rgba(102, 126, 234, 0.5);
+}

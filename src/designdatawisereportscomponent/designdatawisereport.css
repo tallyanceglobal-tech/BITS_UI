@@ -1,0 +1,584 @@
+.data-wise-report-rose-container {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 1.25rem 0.75rem;
+  background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+  min-height: 100vh;
+  border-radius: 8px;
+}
+
+/* Header Section - Lotus Theme */
+.data-wise-report-lotus-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.2rem;
+  padding: 0.9rem 1.4rem;
+  background: linear-gradient(135deg, #1e293b 0%, #1e293b 100%);
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(3, 105, 161, 0.25);
+  height: 55px;
+}
+
+.header-right-title {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: white;
+   margin-left: auto;    
+  justify-content: flex-end;
+  text-align: right;
+}
+
+.header-right-title h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0;
+  color: white;
+}
+
+/* Back Button - Tulip Style */
+.data-wise-report-tulip-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.1rem;
+  background: linear-gradient(135deg, #0ea5e9, #0ea5e9);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.80rem;
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 6px rgba(249, 115, 22, 0.3);
+}
+
+.data-wise-report-tulip-back-btn:hover {
+  background: linear-gradient(135deg, #0ea5e9, #0ea5e9);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(249, 115, 22, 0.4);
+}
+
+/* Tab Section - Daisy Theme */
+.data-wise-report-daisy-tabs {
+  display: flex;
+  gap: 0.9rem;
+  margin-bottom: 1.3rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  padding: 0.7rem;
+  border-radius: 10px;
+  box-shadow: 0 2px 7px rgba(0, 0, 0, 0.07);
+}
+
+.data-wise-report-daisy-tab {
+  flex: 1;
+  padding: 0.7rem 1.1rem;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: #64748b;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.data-wise-report-daisy-tab:hover {
+  border-color: #1e293b;
+  background: #f0f9ff;
+}
+
+.data-wise-report-daisy-tab.active {
+  background: linear-gradient(135deg, #1e293b 0%, #1e293b 100%);
+  border-color: #0284c7;
+  color: white;
+  box-shadow: 0 3px 10px rgba(3, 105, 161, 0.3);
+}
+
+/* Filter Section - Sunflower Theme */
+.data-wise-report-sunflower-filters {
+  background: white;
+  border-radius: 10px;
+  padding: 1.2rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  margin-bottom: 1.2rem;
+}
+
+.data-wise-report-sunflower-filters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(185px, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1rem;
+}
+
+.data-wise-report-orchid-field {
+  display: flex;
+  flex-direction: column;
+}
+
+.data-wise-report-orchid-field label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.35rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Dropdown - Poppy Theme */
+.data-wise-report-poppy-dropdown {
+  position: relative;
+}
+
+.data-wise-report-poppy-select {
+  width: 100%;
+  padding: 0.62rem 0.9rem;
+  padding-right: 2.2rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  appearance: none;
+}
+
+.data-wise-report-poppy-select:hover {
+  border-color: #0284c7;
+  background: #f0f9ff;
+}
+
+.data-wise-report-poppy-select:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+.data-wise-report-poppy-arrow {
+  position: absolute;
+  right: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #64748b;
+  font-size: 1.1rem;
+}
+
+/* Date Input - Lily Theme */
+.data-wise-report-lily-search {
+  width: 100%;
+  padding: 0.62rem 0.9rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  color: #1e293b;
+  font-size: 0.84rem;
+  transition: all 0.25s ease;
+}
+
+.data-wise-report-lily-search:focus {
+  outline: none;
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.12);
+}
+
+/* Button Group - Peony Theme */
+.data-wise-report-peony-buttons {
+  display: flex;
+  gap: 0.7rem;
+  justify-content: flex-end;
+  margin-top: 0.7rem;
+}
+
+.data-wise-report-peony-btn-search,
+.data-wise-report-peony-btn-reset {
+  padding: 0.65rem 1.35rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.data-wise-report-peony-btn-search {
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: white;
+  box-shadow: 0 2px 6px rgba(16, 185, 129, 0.2);
+}
+
+.data-wise-report-peony-btn-search:hover {
+  background: linear-gradient(135deg, #059669, #047857);
+  transform: translateY(-1px);
+}
+
+.data-wise-report-peony-btn-reset {
+  background: linear-gradient(135deg, #64748b, #475569);
+  color: white;
+  box-shadow: 0 2px 6px rgba(100, 116, 139, 0.2);
+}
+
+.data-wise-report-peony-btn-reset:hover {
+  background: linear-gradient(135deg, #475569, #334155);
+  transform: translateY(-1px);
+}
+
+/* Table Section - Carnation Theme */
+.data-wise-report-carnation-table-wrapper {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.data-wise-report-carnation-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.83rem;
+}
+
+.data-wise-report-carnation-table th {
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+  color: white;
+  padding: 0.9rem 0.7rem;
+  text-align: center;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  border: 1px solid #475569;
+}
+
+.data-wise-report-carnation-table td {
+  padding: 0.8rem 0.7rem;
+  border: 1px solid #e5e7eb;
+  text-align: center;
+  color: #1e293b;
+  font-weight: 500;
+}
+
+.data-wise-report-carnation-table tbody tr:hover {
+  background: #f0f9ff;
+  transition: background 0.2s ease;
+}
+
+.data-wise-report-carnation-table tbody tr:nth-child(even) {
+  background: #f9fafb;
+}
+
+/* Content Fade-in Animation */
+.report-content-container {
+  animation: fadeInContent 0.45s ease-out;
+}
+
+@keyframes fadeInContent {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 1024px) {
+  .data-wise-report-sunflower-filters-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .data-wise-report-rose-container {
+    padding: 1rem 0.5rem;
+  }
+
+  .data-wise-report-lotus-header {
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 0.9rem 1.1rem;
+  }
+
+  .header-right-title h2 {
+    font-size: 1.25rem;
+  }
+
+  .data-wise-report-daisy-tabs {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .data-wise-report-sunflower-filters-grid {
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+  }
+
+  .data-wise-report-peony-buttons {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .data-wise-report-carnation-table {
+    font-size: 0.78rem;
+  }
+
+  .data-wise-report-carnation-table th,
+  .data-wise-report-carnation-table td {
+    padding: 0.65rem 0.5rem;
+  }
+}
+
+.table-fade-in {
+  animation: fadeInContent 0.5s ease-out;
+}
+
+
+/* Custom Multi-Select Dropdown */
+.custom-multi-select-container {
+  position: relative;
+  width: 100%;
+}
+
+.custom-multi-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.62rem 0.9rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  background: white;
+  cursor: pointer;
+  min-height: 38px;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  transition: border-color 0.2s;
+}
+
+.custom-multi-select-trigger:hover {
+  border-color: #0284c7;
+}
+
+.selected-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  max-width: 85%;
+}
+
+.selected-tag {
+  background: #e0f2fe;
+  color: #0369a1;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.tag-remove {
+  cursor: pointer;
+  color: #0369a1;
+}
+
+.placeholder-text {
+  color: #9ca3af;
+}
+
+.chevron-icon {
+  color: #64748b;
+  transition: transform 0.2s;
+}
+
+.custom-multi-select-trigger[aria-expanded="true"] .chevron-icon {
+  transform: rotate(180deg);
+}
+
+/* Dropdown Panel */
+.custom-multi-select-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  margin-top: 0.3rem;
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 10;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.search-input-wrapper {
+  padding: 0.6rem;
+  border-bottom: 1px solid #e5e7eb;
+  position: sticky;
+  top: 0;
+  background: white;
+  z-index: 1;
+}
+
+.search-icon {
+  position: absolute;
+  left: 0.7rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #64748b;
+}
+
+.dropdown-search-input {
+  width: 100%;
+  padding: 0.5rem 0.5rem 0.5rem 2.2rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  outline: none;
+  font-size: 0.875rem;
+}
+
+.dropdown-search-input:focus {
+  border-color: #0284c7;
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+}
+
+.options-list {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.option-item {
+  padding: 0.6rem 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.option-item:hover {
+  background: #f8fafc;
+}
+
+.option-item.selected {
+  background: #f0f9ff;
+}
+
+.option-checkbox {
+  accent-color: #0284c7;
+}
+
+.no-results {
+  padding: 1rem;
+  color: #64748b;
+  text-align: center;
+  font-size: 0.875rem;
+}
+
+/* Pagination (you can adjust as needed) */
+.pagination-container {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+.pagination-btn {
+  margin: 0 0.35rem;
+  padding: 0.5rem 1rem;
+  background: #f1f5f9;
+  color: #1e293b;
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: all 0.2s;
+}
+
+.pagination-btn:hover {
+  background: #e2e8f0;
+}
+
+.pagination-btn.active {
+  background: #0284c7;
+  color: white;
+  border-color: #0284c7;
+}
+
+.dropdown-tab-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  min-width: 180px;
+  background: white;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-top: 4px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  z-index: 100;
+  overflow: hidden;
+}
+
+.dropdown-item {
+  padding: 10px 16px;
+  cursor: pointer;
+  color: #1f2937;
+  transition: all 0.15s;
+}
+
+.dropdown-item:hover {
+  background-color: #f3f4f6;
+}
+
+.report-heading {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #1e40af;
+  text-align: center;
+  margin: 1.5rem 0 1.2rem;
+}
+
+.select-prompt {
+  text-align: center;
+  padding: 5rem 1rem;
+  color: #6b7280;
+  font-size: 1.1rem;
+  font-style: italic;
+}
+.data-wise-report-daisy-tab {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+}
+
+.data-wise-report-daisy-tab.active {
+  background: white;
+  border-color: #3b82f6;
+  color: #1d4ed8;
+  box-shadow: 0 2px 8px rgba(59, 130, 246, 0.15);
+}
+
+.dropdown-item:hover {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.dropdown-item:active {
+  background-color: #dbeafe;
+}

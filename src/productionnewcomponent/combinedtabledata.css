@@ -1,0 +1,185 @@
+.table-container {
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.05);
+  padding: 16px 20px;
+  margin: 20px auto;
+  transition: all 0.3s ease;
+}
+
+.table-container:hover {
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* 🌟 Header */
+.table-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.table-title {
+  font-size: 17px;
+  font-weight: 600;
+  color: #1a202c;
+  border-left: 3px solid #007bff;
+  padding-left: 8px;
+  letter-spacing: 0.3px;
+}
+
+/* 🌟 Table */
+.table-wrapper {
+  overflow-x: auto;
+}
+
+.combined-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0 6px;
+  font-family: "Inter", "Segoe UI", sans-serif;
+}
+
+.combined-table thead {
+  background: #f8fafc;
+}
+
+.combined-table th {
+  font-size: 12.8px;
+  color: #4a5568;
+  text-transform: uppercase;
+  font-weight: 600;
+  padding: 10px 14px;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid #edf2f7;
+}
+
+.combined-table td {
+  padding: 10px 14px;
+  background: #fff;
+  font-size: 14px;
+  color: #2d3748;
+  vertical-align: middle;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.combined-table tr:hover td {
+  background-color: #f9fbfc;
+  transition: background-color 0.2s ease;
+}
+
+/* 🌟 Status Tags */
+.status-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+}
+
+.status-tag.completed {
+  background-color: #e6fffa;
+  color: #0d9488;
+}
+
+.status-tag.in-progress {
+  background-color: #ebf8ff;
+  color: #2b6cb0;
+}
+
+.status-tag.pending {
+  background-color: #fffbea;
+  color: #b7791f;
+}
+
+.status-tag.hold {
+  background-color: #fff5f5;
+  color: #c53030;
+}
+
+.status-tag.default {
+  background-color: #edf2f7;
+  color: #4a5568;
+}
+
+/* 🌟 Action Buttons */
+.actions-cell {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.action-button {
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 6px;
+  background: #f8f9fa;
+  transition: all 0.2s ease;
+}
+
+.action-button:hover {
+  transform: scale(1.1);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+}
+
+.edit-button {
+  color: #007bff;
+}
+
+.edit-button:hover {
+  background-color: #e7f3ff;
+}
+
+.delete-button {
+  color: #e53e3e;
+}
+
+.delete-button:hover {
+  background-color: #ffe8e8;
+}
+
+/* 🌟 States */
+.loading-text,
+.no-data {
+  text-align: center;
+  color: #718096;
+  font-style: italic;
+  padding: 20px;
+  font-size: 14px;
+}
+
+
+
+
+
+.data-module-tag {
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: capitalize;
+}
+
+.data-module-tag.erection {
+  background-color: #e6f3ff;
+  color: #1e90ff;
+}
+
+.data-module-tag.fabrication {
+  background-color: #e6ffe6;
+  color: #28a745;
+}
+
+.data-module-tag.default {
+  background-color: #f7f7f7;
+  color: #6b7280;
+}
+
+.status-tag.assigned {
+  background-color: #fff3e0;
+  color: #f97316;
+}

@@ -1,0 +1,621 @@
+// src/ReportsNewComponent/ReportTemplateCubicMeterOriginal.js
+import { useState, useEffect } from "react";
+import { Eye, Download, ArrowLeft } from "lucide-react";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import axios from "axios";
+import API_NATURAL from "../config/api";
+import "../ReportsNewComponent/Reportemplatethree.css"
+
+const ReportTemplateCubicMeterOriginal = ({
+  clientName,
+  workOrder,
+  department,
+  serviceDescription,
+  raNo,
+  orderId,
+  dataModule,
+  onBack,
+  renderKey,
+}) => {
+  const [loading, setLoading] = useState(false);
+  const [tableLoading, setTableLoading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [cubicMeterData, setCubicMeterData] = useState([]);
+  const [nestedGroupedCubicMeterData, setNestedGroupedCubicMeterData] = useState({});
+  const [reportDate, setReportDate] = useState(new Date().toISOString().split("T")[0]);
+  const [nameOfWork, setNameOfWork] = useState("Fabrication and Cubic Meter of Steel Structures");
+
+  useEffect(() => {
+    fetchCubicMeterData();
+  }, [workOrder, raNo, renderKey]);
+
+  const fetchCubicMeterData = async () => {
+    try {
+      setTableLoading(true);
+      const cubicMeterEntries = [];
+      const nestedGroupedData = {};
+
+      // Decode workOrder if it's Base64-encoded (as per backend API)
+      const decodedWorkOrder = workOrder; // Work order is already decoded in ReportProductionResult
+      console.log(`Fetching data for workOrder: ${decodedWorkOrder}, raNo: ${raNo}`);
+
+      const response = await axios.get(
+        `${API_NATURAL.API_BASE_REPORT_FABRICATION_MEASUREMENT_URL_ALL}/getCubicMeterEntriesByWorkOrderAndRaNoreport/details`,
+        {
+          params: { workOrder: decodedWorkOrder, raNo },
+        }
+      );
+      console.log(`Response for workOrder ${decodedWorkOrder}, raNo ${raNo}:`, response.data);
+
+      if (Array.isArray(response.data) && response.data.length > 0) {
+        // Group by drawing_no, mark_no, and each_mark_length
+        const groupedByDrawingMarkLength = response.data.reduce((acc, entry) => {
+          const key = `${entry.drawing_no || "-"}_${entry.mark_no || "-"}_${entry.each_mark_length}`;
+          if (!acc[key]) {
+            acc[key] = {
+              drawingNo: entry.drawing_no || "-",
+              markNo: entry.mark_no || "-",
+              eachMarkLength: entry.each_mark_length || 0,
+              markQty: entry.mark_qty || 1,
+              totalMarkLength: entry.total_mark_length || (entry.each_mark_length * entry.mark_qty) || 0,
+              remarks: entry.remarks || "",
+              workOrder: atob(entry.work_order),
+              raNo: entry.ra_no,
+            };
+          }
+          return acc;
+        }, {});
+
+        const workOrderData = Object.values(groupedByDrawingMarkLength).map((group, index) => ({
+          slNo: index + 1,
+          drawingNo: group.drawingNo,
+          markNo: group.markNo,
+          eachMarkLength: group.eachMarkLength,
+          markQty: group.markQty,
+          totalMarkLength: group.totalMarkLength,
+          remarks: group.remarks,
+          workOrder: group.workOrder,
+          raNo: group.raNo,
+        }));
+
+        if (!nestedGroupedData[workOrder]) {
+          nestedGroupedData[workOrder] = {};
+        }
+        workOrderData.forEach((item) => {
+          const drawingMarkKey = `${item.drawingNo}_${item.markNo}_${item.eachMarkLength}`;
+          if (!nestedGroupedData[workOrder][drawingMarkKey]) {
+            nestedGroupedData[workOrder][drawingMarkKey] = {
+              drawingNo: item.drawingNo,
+              markNo: item.markNo,
+              eachMarkLength: item.eachMarkLength,
+              data: [],
+            };
+          }
+          nestedGroupedData[workOrder][drawingMarkKey].data.push(item);
+        });
+        cubicMeterEntries.push(...workOrderData);
+      } else {
+        console.warn(`No data returned for workOrder: ${decodedWorkOrder}, raNo: ${raNo}`);
+        toast.warning(`No data found for work order ${decodedWorkOrder} and RA ${raNo}`);
+      }
+
+      setCubicMeterData(cubicMeterEntries);
+      setNestedGroupedCubicMeterData(nestedGroupedData);
+
+      if (cubicMeterEntries.length > 0) {
+        toast.success(`Loaded ${cubicMeterEntries.length} records`);
+      } else {
+        toast.warning("No data found for the selected work order and RA number");
+      }
+    } catch (error) {
+      console.error(`Error fetching cubic meter data:`, error);
+      toast.error("Failed to fetch cubic meter data");
+      setCubicMeterData([]);
+      setNestedGroupedCubicMeterData({});
+    } finally {
+      setTableLoading(false);
+    }
+  };
+
+  const handleDownload = () => {
+    const htmlContent = generateReportHTML();
+    const blob = new Blob([htmlContent], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Billing-Report-Cubic-Meter-${reportDate}.html`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    toast.success("Report downloaded successfully!");
+  };
+
+  const generateReportHTML = () => {
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Report Cubic Meter</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: white; color: #000; }
+        .report-header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #0ea5e9; padding-bottom: 20px; }
+        .report-title { font-size: 28px; font-weight: 800; color: #1f2937; margin: 0 0 10px 0; text-transform: uppercase; }
+        .report-subtitle { font-size: 18px; color: #6b7280; margin: 0; font-weight: 600; }
+        .project-info { margin-bottom: 30px; background: #f9fafb; padding: 20px; border-radius: 8px; border: 2px solid #e5e7eb; }
+        .info-row { display: flex; margin-bottom: 12px; align-items: center; font-size: 14px; }
+        .info-label { font-weight: 700; color: #1f2937; minWidth: 180px; text-transform: uppercase; font-size: 13px; }
+        .info-value { color: #374151; font-weight: 600; flex: 1; }
+        .table-container { overflow-x: auto; margin-bottom: 30px; border-radius: 8px; border: 2px solid #e5e7eb; }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; background: white; font-size: 12px; }
+        th { background: linear-gradient(135deg, #1f2937, #111827); color: white; padding: 12px 8px; text-align: center; border: 1px solid #374151; font-weight: 600; font-size: 11px; text-transform: uppercase; }
+        td { padding: 10px 8px; border: 1px solid #e5e7eb; font-size: 11px; text-align: center; font-weight: 500; }
+        tbody tr:nth-child(even) { background: #f9fafb; }
+        tbody tr:hover { background: #f3f4f6; }
+        .footer-info { margin-top: 20px; padding: 15px; background: #f9fafb; border-radius: 8px; border: 2px solid #e5e7eb; }
+        .signature-section { text-align: center; margin-top: 50px; border-top: 3px solid #0ea5e9; padding-top: 30px; }
+        .company-name { font-size: 18px; font-weight: 700; color: #1f2937; margin-bottom: 40px; text-transform: uppercase; }
+        .signature-line { margin: 40px auto 10px auto; border-bottom: 2px solid #1f2937; width: 200px; }
+        .signature-text { font-size: 14px; color: #6b7280; font-style: italic; font-weight: 500; }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <h1 class="report-title">BILLING REPORT CUBIC METER</h1>
+        <p class="report-subtitle">Bellary Infrastructure Pvt Ltd</p>
+    </div>
+    <div class="project-info">
+        <div class="info-row">
+            <span class="info-label">Client Name:</span>
+            <span class="info-value">${clientName || "Not Selected"}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Service Description:</span>
+            <span class="info-value">${serviceDescription || "Not Selected"}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Department:</span>
+            <span class="info-value">${department || "Not Selected"}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">RA NO:</span>
+            <span class="info-value">${raNo || "Not Selected"}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Work Order:</span>
+            <span class="info-value">${workOrder || "Not Selected"}</span>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Drawing No</th>
+                    <th>Mark No</th>
+                    <th>Each Mark Length</th>
+                    <th>Mark Qty</th>
+                    <th>Total Mark Length</th>
+                    <th>Remarks</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${generateTableBodyHTML()}
+            </tbody>
+        </table>
+    </div>
+    <div class="footer-info">
+        <div class="info-row">
+            <span class="info-label">Name of Work:</span>
+            <span class="info-value">${nameOfWork}</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">Date:</span>
+            <span class="info-value">${reportDate}</span>
+        </div>
+    </div>
+    <div class="signature-section">
+        <div class="company-name">For Bellary Infrastructure Pvt Ltd</div>
+        <div class="signature-line"></div>
+        <div class="signature-text">Authorized Signature</div>
+    </div>
+</body>
+</html>
+    `;
+  };
+
+  const generateTableBodyHTML = () => {
+    if (Object.keys(nestedGroupedCubicMeterData).length === 0) {
+      return `<tr><td colspan="6" style="text-align: center; padding: 40px; color: #6b7280;">No data available</td></tr>`;
+    }
+
+    let html = "";
+    const workOrders = Object.keys(nestedGroupedCubicMeterData);
+    workOrders.forEach((workOrder) => {
+      const workOrderGroups = nestedGroupedCubicMeterData[workOrder];
+      const drawingMarkKeys = Object.keys(workOrderGroups);
+      drawingMarkKeys.forEach((drawingMarkKey) => {
+        const groupData = workOrderGroups[drawingMarkKey].data;
+        if (groupData.length > 0) {
+          const item = groupData[0];
+          html += `
+            <tr>
+                <td>${item.drawingNo}</td>
+                <td>${item.markNo}</td>
+                <td>${item.eachMarkLength.toFixed(2)}</td>
+                <td>${item.markQty}</td>
+                <td>${item.totalMarkLength.toFixed(2)}</td>
+                <td>${item.remarks}</td>
+            </tr>
+          `;
+        }
+      });
+    });
+
+    return html;
+  };
+
+  const renderGroupedTableBody = () => {
+    if (Object.keys(nestedGroupedCubicMeterData).length === 0) {
+      return (
+        <tr>
+          <td colSpan="6" className="measurement-no-data">
+            <div className="measurement-no-data-content">
+              <span>No data available</span>
+            </div>
+          </td>
+        </tr>
+      );
+    }
+
+    const rows = [];
+    const workOrders = Object.keys(nestedGroupedCubicMeterData);
+    workOrders.forEach((workOrder) => {
+      const workOrderGroups = nestedGroupedCubicMeterData[workOrder];
+      const drawingMarkKeys = Object.keys(workOrderGroups);
+      drawingMarkKeys.forEach((drawingMarkKey) => {
+        const groupData = workOrderGroups[drawingMarkKey].data;
+        if (groupData.length > 0) {
+          const item = groupData[0];
+          rows.push(
+            <tr key={`${workOrder}-${drawingMarkKey}`}>
+              <td>{item.drawingNo}</td>
+              <td>{item.markNo}</td>
+              <td>{item.eachMarkLength.toFixed(2)}</td>
+              <td>{item.markQty}</td>
+              <td>{item.totalMarkLength.toFixed(2)}</td>
+              <td>{item.remarks}</td>
+            </tr>
+          );
+        }
+      });
+    });
+
+    return rows;
+  };
+
+  const getActiveFilters = () => {
+    const filters = [];
+    if (clientName) filters.push({ label: "Client Name", value: clientName });
+    if (workOrder) filters.push({ label: "Work Order", value: workOrder });
+    if (department) filters.push({ label: "Department", value: department });
+    if (serviceDescription) filters.push({ label: "Service Description", value: serviceDescription });
+    if (raNo) filters.push({ label: "RA No", value: raNo });
+    return filters;
+  };
+
+  const PreviewModal = () => (
+    <div className="measurement-preview-modal-overlay">
+      <div className="measurement-preview-modal-content">
+        <div className="measurement-preview-modal-header">
+          <h3 className="measurement-preview-modal-title">Billing Report Cubic Meter - Preview</h3>
+          <div style={{ display: "flex", gap: "8px", alignItems: "center" }}>
+            <button
+              className="measurement-preview-download-btn"
+              onClick={handleDownload}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "6px",
+                padding: "8px 16px",
+                background: "linear-gradient(135deg, #10b981, #059669)",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontSize: "14px",
+                fontWeight: "600",
+                transition: "all 0.3s ease",
+                boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              }}
+              onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
+              onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+            >
+              <Download size={14} />
+              Print
+            </button>
+            <button
+              className="measurement-preview-close-btn"
+              onClick={() => setShowPreview(false)}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                padding: "8px",
+                background: "#ef4444",
+                color: "white",
+                border: "none",
+                borderRadius: "6px",
+                cursor: "pointer",
+                fontSize: "14px",
+                fontWeight: "600",
+                transition: "all 0.3s ease",
+                boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+              }}
+              onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
+              onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+            >
+              ×
+            </button>
+          </div>
+        </div>
+        <div className="measurement-preview-content">
+          <div className="measurement-preview-report-header">
+            <h1 className="measurement-preview-report-title">BILLING REPORT CUBIC METER</h1>
+            <p className="measurement-preview-report-subtitle">Bellary Infrastructure Pvt Ltd</p>
+          </div>
+          <div className="measurement-preview-project-info">
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Client Name:</span>
+              <span className="measurement-preview-info-value">{clientName || "Not Selected"}</span>
+            </div>
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Service Description:</span>
+              <span className="measurement-preview-info-value">{serviceDescription || "Not Selected"}</span>
+            </div>
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Department:</span>
+              <span className="measurement-preview-info-value">{department || "Not Selected"}</span>
+            </div>
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">RA NO:</span>
+              <span className="measurement-preview-info-value">{raNo || "Not Selected"}</span>
+            </div>
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Work Order:</span>
+              <span className="measurement-preview-info-value">{workOrder || "Not Selected"}</span>
+            </div>
+          </div>
+          <div className="measurement-preview-table-container">
+            <table className="measurement-preview-table">
+              <thead>
+                <tr>
+                  <th>Drawing No</th>
+                  <th>Mark No</th>
+                  <th>Each Mark Length</th>
+                  <th>Mark Qty</th>
+                  <th>Total Mark Length</th>
+                  <th>Remarks</th>
+                </tr>
+              </thead>
+              <tbody>{renderGroupedTableBody()}</tbody>
+            </table>
+          </div>
+          <div className="measurement-preview-footer-info">
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Name of Work:</span>
+              <span className="measurement-preview-info-value">{nameOfWork}</span>
+            </div>
+            <div className="measurement-preview-info-row">
+              <span className="measurement-preview-info-label">Date:</span>
+              <span className="measurement-preview-info-value">{reportDate}</span>
+            </div>
+          </div>
+          <div className="measurement-preview-signature">
+            <div className="measurement-preview-signature-company">For Bellary Infrastructure Pvt Ltd</div>
+            <div className="measurement-preview-signature-line"></div>
+            <div className="measurement-preview-signature-text">Authorized Signature</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="measurement-reports-container">
+      <ToastContainer />
+      <div className="measurement-report-detail-view">
+        <div className="measurement-report-detail-header">
+          <button
+            className="measurement-back-button"
+            onClick={onBack}
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "6px",
+              padding: "8px 16px",
+              background: "linear-gradient(135deg, #6b7280, #4b5563)",
+              color: "white",
+              border: "none",
+              borderRadius: "6px",
+              cursor: "pointer",
+              fontSize: "14px",
+              fontWeight: "600",
+              transition: "all 0.3s ease",
+              boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+            }}
+            onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
+            onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+          >
+            <ArrowLeft size={16} />
+            <span>Back to Reports</span>
+          </button>
+          <div className="measurement-report-detail-title">
+            <div className="measurement-report-icon blue">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M12 2v20M2 12h20" />
+              </svg>
+            </div>
+            <h2>Cubic Meter Report</h2>
+          </div>
+        </div>
+        <div className="measurement-detail-section">
+          <div className="measurement-filter-section" style={{ display: "flex", flexWrap: "wrap", gap: "20px", alignItems: "flex-end" }}>
+            <div className="measurement-action-buttons" style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+              <button
+                className="measurement-preview-button"
+                onClick={() => setShowPreview(true)}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px",
+                  padding: "10px 20px",
+                  background: "linear-gradient(135deg, #8b5cf6, #5b21b6)",
+                  color: "white",
+                  border: "none",
+                  borderRadius: "8px",
+                  cursor: "pointer",
+                  fontSize: "14px",
+                  fontWeight: "600",
+                  transition: "all 0.3s ease",
+                  boxShadow: "0 4px 6px rgba(0,0,0,0.2)",
+                }}
+                onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
+                onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+              >
+                <Eye size={14} />
+                Preview
+              </button>
+            </div>
+          </div>
+          {getActiveFilters().length > 0 && (
+            <div className="measurement-active-filters">
+              <h4>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M4 4v4h16V4H4zm0 6v10h16V10H4z" />
+                </svg>
+                Active Filters
+              </h4>
+              <div className="measurement-filter-tags">
+                {getActiveFilters().map((filter, index) => (
+                  <span key={index} className="measurement-filter-tag">
+                    {filter.label}: {filter.value}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+          <div className="measurement-table-section">
+            <div className="measurement-table-header">
+              <h3>Cubic Meter Report Data</h3>
+              <div className="measurement-table-actions" style={{ display: "flex", gap: "12px" }}>
+                <button
+                  className="measurement-download-button"
+                  onClick={handleDownload}
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "6px",
+                    padding: "8px 16px",
+                    background: "linear-gradient(135deg, #10b981, #059669)",
+                    color: "white",
+                    border: "none",
+                    borderRadius: "6px",
+                    cursor: "pointer",
+                    fontSize: "14px",
+                    fontWeight: "600",
+                    transition: "all 0.3s ease",
+                    boxShadow: "0 2px 4px rgba(0,0,0,0.2)",
+                  }}
+                  onMouseEnter={(e) => (e.target.style.transform = "scale(1.05)")}
+                  onMouseLeave={(e) => (e.target.style.transform = "scale(1)")}
+                >
+                  <Download size={14} />
+                  Download
+                </button>
+              </div>
+            </div>
+            <div className="measurement-table-container">
+              {tableLoading ? (
+                <div className="measurement-loading">Loading...</div>
+              ) : (
+                <table className="measurement-data-table">
+                  <thead>
+                    <tr>
+                      <th>Drawing No</th>
+                      <th>Mark No</th>
+                      <th>Each Mark Length</th>
+                      <th>Mark Qty</th>
+                      <th>Total Mark Length</th>
+                      <th>Remarks</th>
+                    </tr>
+                  </thead>
+                  <tbody>{renderGroupedTableBody()}</tbody>
+                </table>
+              )}
+            </div>
+            <div
+              className="measurement-footer-info"
+              style={{
+                marginTop: "20px",
+                padding: "15px",
+                background: "#f9fafb",
+                borderRadius: "8px",
+                border: "2px solid #e5e7eb",
+              }}
+            >
+              <div
+                style={{
+                  display: "flex",
+                  marginBottom: "12px",
+                  alignItems: "center",
+                  fontSize: "14px",
+                }}
+              >
+                <span
+                  style={{
+                    fontWeight: "700",
+                    color: "#1f2937",
+                    minWidth: "180px",
+                    textTransform: "uppercase",
+                    fontSize: "13px",
+                  }}
+                >
+                  Name of Work:
+                </span>
+                <span style={{ color: "#374151", fontWeight: "600", flex: "1" }}>
+                  {nameOfWork}
+                </span>
+              </div>
+              <div
+                style={{
+                  display: "flex",
+                  marginBottom: "12px",
+                  alignItems: "center",
+                  fontSize: "14px",
+                }}
+              >
+                <span
+                  style={{
+                    fontWeight: "700",
+                    color: "#1f2937",
+                    minWidth: "180px",
+                    textTransform: "uppercase",
+                    fontSize: "13px",
+                  }}
+                >
+                  Date:
+                </span>
+                <span style={{ color: "#374151", fontWeight: "600", flex: "1" }}>{reportDate}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {showPreview && <PreviewModal />}
+    </div>
+  );
+};
+
+export default ReportTemplateCubicMeterOriginal;

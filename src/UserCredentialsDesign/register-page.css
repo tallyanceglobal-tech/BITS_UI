@@ -1,0 +1,929 @@
+body {
+    background-color: white;
+    color: #000;
+}
+
+.vercel-container {
+    min-height: 100vh;
+    background-image: url("../assets/bgofregister.jpg");
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    padding: 0 16px;
+}
+
+.vercel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    width: 100%;
+    ;
+}
+
+.vercel-logo {
+    display: flex;
+    align-items: center;
+}
+
+.vercel-triangle {
+    width: 0;
+    height: 0;
+    border-left: 12px solid transparent;
+    border-right: 12px solid transparent;
+    border-bottom: 20px solid #000;
+}
+
+.vercel-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.vercel-nav-link {
+    color: #666;
+    text-decoration: none;
+    font-size: 14px;
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+.vercel-nav-link:hover {
+    color: #000;
+}
+
+.vercel-nav-button {
+    background-color: #000;
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.vercel-nav-button:hover {
+    background-color: #000;
+}
+
+.vercel-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 32px 0;
+}
+
+.vercel-step {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    animation: fadeIn 0.3s ease;
+    background-color: #292929;
+    color: #fff;
+    padding: 16px;
+    border-radius: 10px;
+}
+
+.vercel-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 28px;
+    text-align: center;
+    color: #fff;
+}
+
+.vercel-welcome-text {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 32px;
+    font-size: 16px;
+}
+
+.vercel-back-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+    font-size: 14px;
+    margin-bottom: 32px;
+    cursor: pointer;
+}
+
+.vercel-back-link:hover {
+    color: #fff;
+}
+
+.vercel-form-group {
+    margin-bottom: 24px;
+    width: 100%;
+    position: relative;
+}
+
+.vercel-form-group input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #292929;
+    color: #bebcbc;
+    transition: border-color 0.2s ease;
+}
+
+.vercel-form-group input:focus {
+    outline: none;
+    border-color: rgb(80, 80, 179);
+}
+
+.vercel-input-error {
+    border-color: #f44336 !important;
+}
+
+.vercel-error {
+    color: #f44336;
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+.vercel-password-input {
+    position: relative;
+}
+
+.vercel-password-toggle {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #ccc;
+    cursor: pointer;
+}
+
+.vercel-password-toggle:hover {
+    color: #fff;
+}
+
+.vercel-google-btn,
+.vercel-email-btn,
+.vercel-continue-btn,
+.vercel-register-btn {
+    width: 100%;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: all 0.2s ease;
+}
+
+.vercel-google-btn {
+    background-color: #fff;
+    color: #000;
+    border: 1px solid #333;
+    margin-bottom: 16px;
+}
+
+.vercel-google-btn:hover {
+    background-color: #f5f5f5;
+}
+
+.vercel-email-btn {
+    background-color: rgb(80, 80, 179);
+    color: #fff;
+    border: none;
+}
+
+.vercel-email-btn:hover {
+    background-color: rgb(80, 80, 179);
+}
+
+.vercel-continue-btn {
+    background-color: rgb(80, 80, 179);
+    color: #fff;
+    border: none;
+}
+
+.vercel-continue-btn:hover {
+    background-color: rgb(80, 80, 179);
+}
+
+.vercel-register-btn {
+    background-color: rgb(80, 80, 179);
+    color: #fff;
+    border: none;
+}
+
+.vercel-register-btn:hover {
+    background-color: rgb(80, 80, 179);
+}
+
+.vercel-btn-disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.vercel-btn-disabled:hover {
+    background-color: #333;
+}
+
+.vercel-divider {
+    position: relative;
+    text-align: center;
+    margin: 24px 0;
+}
+
+.vercel-divider::before,
+.vercel-divider::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: calc(50% - 20px);
+    height: 1px;
+    background-color: #333;
+}
+
+.vercel-divider::before {
+    left: 0;
+}
+
+.vercel-divider::after {
+    right: 0;
+}
+
+.vercel-divider span {
+    background-color: #fdfafaff;
+    padding: 0 10px;
+    color: #000;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.vercel-footer,
+.vercel-footer-links {
+    text-align: center;
+    margin-top: 32px;
+    font-size: 14px;
+    color: #e5e4ebff;
+}
+
+.vercel-footer a,
+.vercel-footer-links a,
+.vercel-link {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.vercel-footer a:hover,
+.vercel-footer-links a:hover,
+.vercel-link:hover {
+    text-decoration: underline;
+}
+
+.vercel-user-summary {
+    background-color: #222;
+    border-radius: 6px;
+    padding: 16px;
+    margin-bottom: 24px;
+    color: #fff;
+}
+
+.vercel-user-name {
+    font-weight: 500;
+    margin-bottom: 4px;
+    color: #fff;
+}
+
+.vercel-user-email {
+    color: #ccc;
+    font-size: 14px;
+}
+
+.vercel-terms {
+    margin-bottom: 24px;
+}
+
+.vercel-checkbox-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    font-size: 14px;
+    color: #ccc;
+}
+
+.vercel-checkbox {
+    margin-top: 2px;
+}
+
+.vercel-btn-spinner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.vercel-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(17, 12, 44, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .vercel-title {
+        font-size: 24px;
+    }
+    .vercel-content {
+        padding: 16px 0;
+    }
+    .vercel-nav {
+        gap: 16px;
+    }
+}
+
+.material-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    min-width: 300px;
+    max-width: 400px;
+    background-color: #323232;
+    color: white;
+    padding: 16px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15), 0 0 1px rgba(0, 0, 0, 0.2);
+    display: flex;
+    align-items: flex-start;
+    overflow: hidden;
+    z-index: 9999;
+    animation: material-toast-slide-in 0.3s ease forwards;
+}
+
+.material-toast-success {
+    background-color: #43a047;
+}
+
+.material-toast-error {
+    background-color: #e53935;
+}
+
+.material-toast-info {
+    background-color: #1e88e5;
+}
+
+.material-toast-warning {
+    background-color: #fb8c00;
+}
+
+.material-toast-icon {
+    flex-shrink: 0;
+    margin-right: 12px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.material-toast-content {
+    flex: 1;
+    padding-right: 8px;
+}
+
+.material-toast-title {
+    font-weight: 600;
+    font-size: 16px;
+    margin-bottom: 4px;
+}
+
+.material-toast-message {
+    font-size: 14px;
+    opacity: 0.9;
+    line-height: 1.4;
+}
+
+.material-toast-close {
+    background: none;
+    border: none;
+    color: white;
+    opacity: 0.7;
+    cursor: pointer;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 8px;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+}
+
+.material-toast-close:hover {
+    opacity: 1;
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.material-toast-progress {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 3px;
+    background-color: rgba(255, 255, 255, 0.7);
+    width: 100%;
+    animation: material-toast-progress 5s linear forwards;
+}
+
+@keyframes material-toast-slide-in {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes material-toast-progress {
+    from {
+        width: 100%;
+    }
+    to {
+        width: 0%;
+    }
+}
+
+@media (max-width: 600px) {
+    .material-toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        min-width: auto;
+        max-width: none;
+        width: calc(100% - 32px);
+    }
+}
+
+.loading-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10000;
+    backdrop-filter: blur(5px);
+}
+
+.spinner-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.spinner {
+    width: 40px;
+    height: 40px;
+    border: 3px solid rgba(0, 0, 0, 0.1);
+    border-radius: 50%;
+    border-top-color: #000;
+    animation: spinner-rotate 0.8s linear infinite;
+}
+
+.spinner-text {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+}
+
+@keyframes spinner-rotate {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.content-blur {
+    filter: blur(5px);
+    transition: filter 0.3s ease;
+}
+
+.content-visible {
+    filter: blur(0);
+    transition: filter 0.3s ease;
+}
+
+.vercel-select-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.vercel-select {
+    width: 100%;
+    padding: 12px 16px;
+    padding-right: 40px;
+    border: 1px solid #333;
+    border-radius: 6px;
+    font-size: 16px;
+    background-color: #292929;
+    color: #ffffff;
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    cursor: pointer;
+    transition: border-color 0.2s ease;
+}
+
+.vercel-select:focus {
+    outline: none;
+    border-color: rgb(80, 80, 179);
+}
+
+.vercel-select option {
+    padding: 8px 12px;
+    font-size: 16px;
+    background-color: #292929;
+    color: #e5e1e1;
+}
+
+.vercel-select option:hover {
+    background-color: #f5f5f5;
+}
+
+.vercel-select option:disabled {
+    color: #999;
+    background-color: #f5f5f5;
+}
+
+.vercel-select-arrow {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    color: #ccc;
+    transition: transform 0.2s ease;
+}
+
+.vercel-select:focus+.vercel-select-arrow {
+    transform: translateY(-50%) rotate(180deg);
+}
+
+.vercel-select.vercel-input-error {
+    border-color: #f44336 !important;
+}
+
+.vercel-user-role {
+    color: #ccc;
+    font-size: 14px;
+    margin-top: 4px;
+    font-weight: 500;
+}
+
+@media (max-width: 600px) {
+    .vercel-select {
+        font-size: 16px;
+    }
+}
+
+.vercel-otp-subtitle {
+    text-align: center;
+    color: #ccc;
+    margin-bottom: 32px;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.vercel-otp-container {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+}
+
+.vercel-otp-input {
+    width: 48px;
+    height: 48px;
+    border: 2px solid #333;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    background-color: #fff;
+    color: #000;
+    transition: all 0.2s ease;
+    outline: none;
+}
+
+.vercel-otp-input:focus {
+    border-color: rgb(80, 80, 179);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+}
+
+.vercel-otp-input.vercel-input-error {
+    border-color: #f44336;
+}
+
+.vercel-otp-input:focus.vercel-input-error {
+    border-color: #f44336;
+    box-shadow: 0 0 0 3px rgba(244, 67, 54, 0.1);
+}
+
+.vercel-otp-resend {
+    text-align: center;
+    margin-bottom: 24px;
+}
+
+.vercel-otp-resend p {
+    color: #ccc;
+    font-size: 14px;
+    margin: 0;
+}
+
+.vercel-link-button {
+    background: none;
+    border: none;
+    color: #fff;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 0;
+}
+
+.vercel-link-button:hover {
+    color: #ccc;
+}
+
+.vercel-otp-input:not(:placeholder-shown) {
+    border-color: rgb(80, 80, 179);
+    background-color: #f8f9fa;
+}
+
+@media (max-width: 600px) {
+    .vercel-otp-container {
+        gap: 8px;
+    }
+    .vercel-otp-input {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+    }
+    .vercel-otp-subtitle {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+}
+
+.vercel-otp-input::-webkit-outer-spin-button,
+.vercel-otp-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.vercel-otp-input[type="number"] {
+    -moz-appearance: textfield;
+}
+
+.vercel-otp-container {
+    animation: otp-fade-in 0.3s ease;
+}
+
+@keyframes otp-fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.vercel-email-verified {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: rgb(80, 80, 179);
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 8px;
+}
+
+.vercel-email-verified svg {
+    color: rgb(80, 80, 179);
+}
+
+.material-toast-success {
+    background: linear-gradient(135deg, rgb(80, 80, 179) 0%, rgb(80, 80, 179) 100%);
+}
+
+.material-toast-error {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+}
+
+.material-toast-info {
+    background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+}
+
+.material-toast-warning {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+}
+
+.vercel-link-button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    text-decoration: none;
+}
+
+.vercel-link-button.disabled:hover {
+    color: #666;
+    text-decoration: none;
+}
+
+input:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    opacity: 0.7;
+}
+
+.vercel-otp-container::before {
+    content: "";
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #333 0%, #fff 50%, #333 100%);
+    border-radius: 2px;
+    opacity: 0.3;
+}
+
+@keyframes checkmark {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.vercel-email-verified svg {
+    animation: checkmark 0.5s ease-in-out;
+}
+
+.vercel-continue-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.vercel-continue-btn:disabled:hover {
+    background-color: #333;
+    transform: none;
+}
+
+.vercel-otp-subtitle strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+@media (max-width: 600px) {
+    .vercel-email-verified {
+        font-size: 12px;
+    }
+    .vercel-email-verified svg {
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.vercel-floating-label {
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    font-size: 16px;
+    color: #ccc;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    background-color: #292929;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vercel-floating-label.active {
+    top: -8px;
+    font-size: 12px;
+    color: rgb(80, 80, 179);
+    background-color: #292929;
+    padding: 0 4px;
+}
+
+.vercel-floating-label[data-field="fullname"]::before {
+    content: "\f007";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.vercel-floating-label[data-field="username"]::before {
+    content: "\f0c0";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.vercel-floating-label[data-field="email"]::before {
+    content: "\f0e0";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.vercel-floating-label[data-field="password"]::before {
+    content: "\f023";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.vercel-floating-label[data-field="phoneNumber"]::before {
+    content: "\f095";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}
+
+.vercel-otp-container .vercel-floating-label {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 16px;
+    color: #ccc;
+    transition: all 0.2s ease;
+    pointer-events: none;
+    background-color: #fff;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.vercel-otp-container .vercel-floating-label.active {
+    top: -20px;
+    font-size: 12px;
+    color: rgb(80, 80, 179);
+    background-color: #fff;
+    padding: 0 4px;
+}
+
+.vercel-otp-container .vercel-floating-label::before {
+    content: "\f2c2";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    font-size: 12px;
+}

@@ -1,0 +1,287 @@
+.rent-root-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc, red);
+  padding: 20px;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.rent-header-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 16px 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+
+.rent-back-btn {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 10px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rent-btn-preview,
+.rent-btn-download,
+.rent-btn-edit {
+  background: #0284c7;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  margin-left: 12px;
+  cursor: pointer;
+}
+
+.rent-form-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  padding: 32px;
+}
+
+.rent-section {
+  margin-bottom: 40px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.rent-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.rent-add-item-btn,
+.rent-add-term-btn {
+  background: #059669;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.rent-grid-3,
+.rent-grid-2 {
+  display: grid;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.rent-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.rent-grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+.rent-field label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 6px;
+  display: block;
+}
+
+.rent-field input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+.rent-file-mini {
+  position: relative;
+  display: inline-block;
+}
+
+.rent-file-mini input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.rent-file-mini span {
+  background: #e5e7eb;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.rent-logo-thumb {
+  max-width: 160px;
+  margin-top: 12px;
+  border-radius: 6px;
+}
+
+.rent-table-wrapper {
+  overflow-x: auto;
+}
+
+.rent-items-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.rent-items-table th {
+  background: #1e40af;
+  color: white;
+  padding: 12px;
+  font-size: 13px;
+}
+
+.rent-items-table td {
+  padding: 10px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.rent-del-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.rent-terms-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rent-term-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f9fafb;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.rent-term-no {
+  min-width: 28px;
+  font-weight: 600;
+}
+
+.rent-term-input {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+}
+
+/* ── PREVIEW ──────────────────────────────────────────────── */
+
+.rent-a4-preview {
+  max-width: 794px;
+  margin: 20px auto;
+  background: white;
+  box-shadow: 0 4px 25px rgba(0,0,0,0.12);
+  padding: 40px 50px;
+  font-family: "Times New Roman", Times, serif;
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.rent-doc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+}
+
+.rent-doc-logo {
+  max-width: 140px;
+  object-fit: contain;
+}
+
+.rent-company-block h1 {
+  margin: 0;
+  font-size: 20px;
+  color: #1e40af;
+}
+
+.rent-date-right {
+  text-align: right;
+  font-weight: bold;
+  margin-bottom: 12px;
+}
+
+.rent-to-block {
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+.rent-subject-line {
+  font-weight: bold;
+  margin: 16px 0;
+}
+
+.rent-dear-sir {
+  margin: 16px 0;
+}
+
+.rent-preview-items-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 20px 0;
+}
+
+.rent-preview-items-table th,
+.rent-preview-items-table td {
+  border: 1px solid #666;
+  padding: 8px 10px;
+}
+
+.rent-preview-items-table th {
+  background: #f0f0f0;
+  font-weight: bold;
+}
+
+.rent-terms-section {
+  margin: 28px 0;
+}
+
+.rent-terms-section h3 {
+  color: #1e40af;
+  margin-bottom: 10px;
+}
+
+.rent-account-details {
+  margin: 24px 0;
+}
+
+.rent-signature-area {
+  margin-top: 40px;
+  text-align: right;
+}
+
+.rent-sign-space {
+  margin-top: 30px;
+  display: inline-block;
+  text-align: center;
+}
+
+.rent-sign-name {
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.rent-footer-line {
+  margin-top: 60px;
+  padding-top: 16px;
+  border-top: 2px solid #1e40af;
+  text-align: center;
+  font-size: 12px;
+  color: #444;
+}

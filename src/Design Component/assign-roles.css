@@ -1,0 +1,579 @@
+.assignAppleRoles-container {
+  padding: 15px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+}
+
+.assignOrangeRoles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+  background-color: #ffffff;
+  padding: 0;
+  border-radius: 6px 6px 0 0;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.assignGrapeRoles-tabs {
+  display: flex;
+}
+
+.assignMangoRoles-tab {
+  padding: 12px 20px;
+  background: none;
+  border: none;
+  font-size: 13px;
+  font-weight: 500;
+  color: #666;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.assignMangoRoles-tab:hover {
+  color: #333;
+  background-color: #f8f9fa;
+}
+
+.assignPeachRoles-active {
+  color: #333 !important;
+  border-bottom-color: #007bff !important;
+  font-weight: 600;
+  background-color: #ffffff !important;
+}
+
+.assignPineappleRoles-actions {
+  display: flex;
+  gap: 10px;
+  padding: 12px 16px;
+}
+
+.assignCherryRoles-saveBtn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.assignCherryRoles-saveBtn:hover {
+  background-color: #5a6268;
+}
+
+.assignCherryRoles-saveBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.assignStrawberryRoles-cancelBtn {
+  background-color: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 8px 12px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.assignStrawberryRoles-cancelBtn:hover {
+  background-color: #f8f9fa;
+  color: #333;
+  border-color: #bbb;
+}
+
+.assignLemonRoles-content {
+  background-color: #ffffff;
+  border-radius: 0 0 6px 6px;
+  padding: 25px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Role Information Horizontal Layout */
+.assignWatermelonRoles-formContainer {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.assignKiwiRoles-leftSection,
+.assignLimeRoles-rightSection {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.assignBananaRoles-horizontalField {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 15px;
+  align-items: center;
+}
+
+.assignRaspberryRoles-commentsField {
+  align-items: flex-start;
+}
+
+.assignCoconutRoles-horizontalLabel {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  text-align: left;
+}
+
+.assignMangosteenRoles-grayLabel {
+  color: #999 !important;
+}
+
+.assignDragonRoles-required {
+  color: #dc3545;
+  margin-left: 2px;
+}
+
+.assignElderberryRoles-horizontalInput {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  font-family: "Inter", sans-serif;
+  width: 100%;
+}
+
+.assignElderberryRoles-horizontalInput:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.assignElderberryRoles-horizontalInput:read-only {
+  background-color: #f8f9fa;
+  cursor: default;
+}
+
+.assignElderberryRoles-horizontalInput::placeholder {
+  color: #999;
+}
+
+.assignFigRoles-horizontalDateWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.assignGrapefruitRoles-horizontalCalendarIcon {
+  position: absolute;
+  right: 12px;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.assignGrapefruitRoles-horizontalCalendarIcon:hover {
+  color: #007bff;
+}
+
+.assignDatePickerRoles-horizontalWrapper {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 1000;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.assignHoneydewRoles-horizontalCheckboxWrapper {
+  display: flex;
+  align-items: center;
+}
+
+.assignJackfruitRoles-horizontalCheckbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+.assignJackfruitRoles-horizontalCheckbox:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.assignOliveRoles-horizontalTextarea {
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #ffffff;
+  resize: none;
+  min-height: 100px;
+  font-family: "Inter", sans-serif;
+  transition: all 0.2s ease;
+  width: 100%;
+}
+
+.assignOliveRoles-horizontalTextarea:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.assignOliveRoles-horizontalTextarea:read-only {
+  background-color: #f8f9fa;
+  cursor: default;
+}
+
+.assignOliveRoles-horizontalTextarea::placeholder {
+  color: #999;
+}
+
+/* Permissions Tab Styles */
+.assignTangerineRoles-permissionsHeader {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 20px;
+}
+
+.assignUvaRoles-addPermissionBtn {
+  background-color: #333;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.assignUvaRoles-addPermissionBtn:hover {
+  background-color: #222;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.assignVanillaRoles-tableContainer {
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.assignWalnutRoles-permissionsTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #ffffff;
+}
+
+.assignXiguaRoles-tableHeader {
+  background-color: #f1f3f4;
+}
+
+.assignYuzuRoles-headerCell {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 13px;
+  color: #333;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.assignZucchiniRoles-tableRow {
+  transition: background-color 0.2s ease;
+}
+
+.assignZucchiniRoles-tableRow:hover {
+  background-color: #f8f9fa;
+}
+
+.assignAvocadoRoles-tableCell {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+
+.assignBlueberryRoles-actionBtn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  font-size: 14px;
+  padding: 4px 8px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.assignBlueberryRoles-actionBtn:hover {
+  background-color: #e9ecef;
+  color: #333;
+}
+
+.assignPermissionRoles-text {
+  font-size: 13px;
+  color: #333;
+  font-family: "Inter", sans-serif;
+}
+
+.assignDateRoles-tableCheckbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+/* Popup Styles */
+.assignPopupRoles-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.assignPopupRoles-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.assignPopupRoles-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.assignPopupRoles-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.assignPopupRoles-closeBtn {
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.assignPopupRoles-closeBtn:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.assignPopupRoles-content {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.assignPopupRoles-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.assignPopupRoles-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.assignPopupRoles-input {
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #ffffff;
+  transition: all 0.2s ease;
+  font-family: "Inter", sans-serif;
+}
+
+.assignPopupRoles-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.assignPopupRoles-input::placeholder {
+  color: #999;
+}
+
+.assignPopupRoles-checkboxField {
+  display: flex;
+  align-items: center;
+}
+
+.assignPopupRoles-checkboxLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #333;
+  cursor: pointer;
+}
+
+.assignPopupRoles-checkbox {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: #007bff;
+}
+
+.assignPopupRoles-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.assignPopupRoles-cancelBtn {
+  background-color: transparent;
+  color: #666;
+  border: 1px solid #ddd;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-weight: 500;
+}
+
+.assignPopupRoles-cancelBtn:hover {
+  background-color: #f8f9fa;
+  color: #333;
+  border-color: #bbb;
+}
+
+.assignPopupRoles-addBtn {
+  background-color: #007bff;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.assignPopupRoles-addBtn:hover {
+  background-color: #0056b3;
+}
+
+/* Date Picker Custom Styles */
+.react-datepicker {
+  font-family: "Inter", sans-serif !important;
+  font-size: 13px !important;
+  border: 1px solid #ddd !important;
+  border-radius: 4px !important;
+}
+
+.react-datepicker__header {
+  background-color: #f8f9fa !important;
+  border-bottom: 1px solid #ddd !important;
+}
+
+.react-datepicker__current-month {
+  font-size: 14px !important;
+  font-weight: 600 !important;
+}
+
+.react-datepicker__day--selected {
+  background-color: #007bff !important;
+}
+
+.react-datepicker__day:hover {
+  background-color: #e3f2fd !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .assignAppleRoles-container {
+    padding: 10px;
+  }
+
+  .assignWatermelonRoles-formContainer {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .assignBananaRoles-horizontalField {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+
+  .assignOrangeRoles-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .assignPineappleRoles-actions {
+    justify-content: flex-end;
+    border-top: 1px solid #e0e0e0;
+  }
+
+  .assignGrapeRoles-tabs {
+    border-bottom: 1px solid #e0e0e0;
+  }
+
+  .assignVanillaRoles-tableContainer {
+    overflow-x: auto;
+  }
+
+  .assignWalnutRoles-permissionsTable {
+    min-width: 600px;
+  }
+
+  .assignPopupRoles-container {
+    width: 95%;
+    margin: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .assignLemonRoles-content {
+    padding: 15px;
+  }
+
+  .assignPineappleRoles-actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .assignCherryRoles-saveBtn,
+  .assignStrawberryRoles-cancelBtn {
+    width: 100%;
+    justify-content: center;
+  }
+}

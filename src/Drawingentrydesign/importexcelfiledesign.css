@@ -1,0 +1,269 @@
+.import-excel-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.import-excel-modal {
+  background: white;
+  border-radius: 12px;
+  width: 90%;
+  max-width: 500px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+}
+
+.import-excel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.import-excel-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #111827;
+}
+
+.import-excel-close {
+  background: none;
+  border: none;
+  font-size: 18px;
+  color: #6b7280;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.import-excel-close:hover {
+  background-color: #f3f4f6;
+  color: #374151;
+}
+
+.import-excel-content {
+  padding: 24px;
+}
+
+.import-excel-dropzone {
+  border: 2px dashed #d1d5db;
+  border-radius: 8px;
+  padding: 40px 20px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  background-color: #fafafa;
+}
+
+.import-excel-dropzone:hover,
+.import-excel-dropzone.drag-over {
+  border-color: #3b82f6;
+  background-color: #eff6ff;
+}
+
+.import-excel-dropzone-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.import-excel-plus-icon {
+  font-size: 32px;
+  color: #3b82f6;
+  background-color: #dbeafe;
+  padding: 12px;
+  border-radius: 50%;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.import-excel-dropzone p {
+  margin: 0;
+  color: #6b7280;
+  font-size: 14px;
+}
+
+.browse-link {
+  color: #3b82f6;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.file-size-limit {
+  color: #ef4444 !important;
+  font-size: 12px !important;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.file-size-limit::before {
+  content: "⚠";
+  color: #ef4444;
+}
+
+.import-excel-file-preview {
+  margin-top: 20px;
+  padding: 16px;
+  background-color: #f8fafc;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid #e2e8f0;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.file-icon {
+  font-size: 24px;
+  color: #059669;
+  background-color: #d1fae5;
+  padding: 8px;
+  border-radius: 6px;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.file-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-name {
+  font-weight: 500;
+  color: #111827;
+  font-size: 14px;
+}
+
+.file-size {
+  color: #6b7280;
+  font-size: 12px;
+}
+
+.file-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.action-btn {
+  background: none;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.download-btn {
+  color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.download-btn:hover {
+  background-color: #3b82f6;
+  color: white;
+}
+
+.delete-btn {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.delete-btn:hover {
+  background-color: #ef4444;
+  color: white;
+}
+
+.import-excel-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.import-excel-save-btn {
+  background-color: #2a4365;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 24px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 14px;
+}
+
+.import-excel-save-btn:hover:not(:disabled) {
+  background-color: #2a4365;
+  transform: translateY(-1px);
+}
+
+.import-excel-save-btn:disabled {
+  background-color: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .import-excel-modal {
+    width: 95%;
+    margin: 20px;
+  }
+
+  .import-excel-header,
+  .import-excel-content {
+    padding: 16px;
+  }
+
+  .import-excel-dropzone {
+    padding: 30px 15px;
+  }
+
+  .import-excel-plus-icon {
+    font-size: 24px;
+    width: 48px;
+    height: 48px;
+    padding: 10px;
+  }
+
+  .file-info {
+    gap: 8px;
+  }
+
+  .file-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    padding: 6px;
+  }
+}

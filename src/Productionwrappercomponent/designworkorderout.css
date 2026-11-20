@@ -1,0 +1,322 @@
+/* Work Order Out Result Component Styles */
+.workorder-filter-section {
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.workorder-filter-container {
+  max-width: 100%;
+}
+
+.workorder-filter-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.workorder-dropdown-container {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.workorder-dropdown-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 4px;
+}
+
+.workorder-dropdown-select {
+  padding: 10px 12px;
+  border: 2px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 14px;
+  background-color: white;
+  color: #374151;
+  transition: all 0.2s ease;
+  min-height: 42px;
+}
+
+.workorder-dropdown-select:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.workorder-dropdown-select:disabled {
+  background-color: #f9fafb;
+  color: #9ca3af;
+  cursor: not-allowed;
+}
+
+.workorder-search-container {
+  display: flex;
+  align-items: end;
+}
+
+.workorder-search-button {
+  background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  min-height: 42px;
+  white-space: nowrap;
+}
+
+.workorder-search-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(59, 130, 246, 0.4);
+}
+
+.workorder-search-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Table Styles - Matching CombinedResultsTable */
+.prodwrap-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.prodwrap-table thead {
+  background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
+}
+
+.prodwrap-table th {
+  padding: 16px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: white;
+  font-size: 14px;
+  border-bottom: 2px solid #4b5563;
+}
+
+.prodwrap-table-row {
+  transition: all 0.2s ease;
+}
+
+.prodwrap-table-row:hover {
+  background-color: #f8fafc;
+}
+
+.prodwrap-table-row:nth-child(even) {
+  background-color: #f9fafb;
+}
+
+.prodwrap-table-row:nth-child(even):hover {
+  background-color: #f1f5f9;
+}
+
+.prodwrap-table td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  font-size: 14px;
+  color: #374151;
+}
+
+.prodwrap-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.prodwrap-action-icon {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  padding: 4px;
+  border-radius: 4px;
+}
+
+.prodwrap-edit-icon {
+  color: #3b82f6;
+}
+
+.prodwrap-edit-icon:hover {
+  color: #1d4ed8;
+  background-color: #dbeafe;
+}
+
+.prodwrap-delete-icon {
+  color: #ef4444;
+}
+
+.prodwrap-delete-icon:hover {
+  color: #dc2626;
+  background-color: #fee2e2;
+}
+
+.prodwrap-status-tag {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  background-color: #dcfce7;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #166534;
+  width: fit-content;
+}
+
+.prodwrap-status-icon {
+  color: #22c55e;
+}
+
+.prodwrap-empty-row {
+  background-color: #fafafa;
+}
+
+.prodwrap-empty-state {
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.prodwrap-empty-text {
+  color: #6b7280;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+/* Results Header */
+.prodwrap-results-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px 0;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.prodwrap-source-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1f2937;
+  margin: 0;
+}
+
+.prodwrap-source-count {
+  font-size: 14px;
+  font-weight: 500;
+  color: #6b7280;
+  margin-left: 8px;
+}
+
+.prodwrap-clear-button {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.prodwrap-clear-button:hover {
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .workorder-filter-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .prodwrap-table {
+    font-size: 12px;
+  }
+
+  .prodwrap-table th,
+  .prodwrap-table td {
+    padding: 8px 6px;
+  }
+
+  .prodwrap-results-header {
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+  }
+}
+
+@media (max-width: 480px) {
+  .workorder-filter-section {
+    padding: 16px;
+  }
+
+  .prodwrap-table-container {
+    overflow-x: auto;
+  }
+
+  .prodwrap-table {
+    min-width: 800px;
+  }
+}
+
+
+
+
+
+
+
+
+
+/* Work Order Out Results Button Styles */
+.prodwrap-workorder-out-button {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.prodwrap-workorder-out-button:hover:not(:disabled) {
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+.prodwrap-workorder-out-button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.prodwrap-workorder-out-wrapper {
+  margin-top: 20px;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}

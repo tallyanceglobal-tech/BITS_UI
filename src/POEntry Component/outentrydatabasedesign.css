@@ -1,0 +1,484 @@
+/* Out Work Order Table Data Styles */
+.outWorkOrderTableDataContainer {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  color: #333;
+  background: linear-gradient(135deg, #ffffff 0%, #ffffff 100%);
+  min-height: 100vh;
+  padding: 10px;
+}
+
+/* Header Section */
+.outWorkOrderHeaderSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+  padding: 10px 15px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.37);
+}
+
+.outWorkOrderBackButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.4);
+}
+
+.outWorkOrderBackButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(107, 114, 128, 0.6);
+}
+
+.outWorkOrderPageTitle {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2c3e50;
+  margin: 0;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.outWorkOrderHeaderButtons {
+  display: flex;
+  gap: 10px;
+}
+
+.outWorkOrderAddButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.outWorkOrderAddButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.6);
+}
+
+.outWorkOrderButtonIcon {
+  font-size: 14px;
+}
+
+/* Search Section */
+.outWorkOrderSearchSection {
+  margin-bottom: 15px;
+  display: flex;
+  justify-content: center;
+}
+
+.outWorkOrderSearchContainer {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  width: 100%;
+  max-width: 500px;
+}
+
+.outWorkOrderSearchInput {
+  flex: 1;
+  border: none;
+  outline: none;
+  padding: 10px 15px;
+  font-size: 14px;
+  background: transparent;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+.outWorkOrderSearchInput::placeholder {
+  color: #a0aec0;
+}
+
+.outWorkOrderSearchButton {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.4);
+}
+
+.outWorkOrderSearchButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(102, 126, 234, 0.6);
+}
+
+.outWorkOrderSearchIcon {
+  font-size: 16px;
+}
+
+/* Search Highlight */
+.outWorkOrderSearchHighlight {
+  background: rgba(16, 185, 129, 0.1);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  border-radius: 8px;
+  padding: 8px 15px;
+  margin-bottom: 15px;
+  text-align: center;
+  color: #047857;
+  font-weight: 600;
+  animation: outWorkOrderHighlightFade 3s ease-in-out;
+}
+
+@keyframes outWorkOrderHighlightFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+/* Table Section */
+.outWorkOrderTableContainer {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(31, 38, 135, 0.37);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.outWorkOrderTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.outWorkOrderTable thead {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+}
+
+.outWorkOrderTable th {
+  padding: 12px 10px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  white-space: nowrap;
+}
+
+.outWorkOrderTable td {
+  padding: 10px;
+  font-size: 13px;
+  color: #2d3748;
+  white-space: nowrap;
+  border: none;
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.outWorkOrderTableRow {
+  transition: all 0.3s ease;
+}
+
+.outWorkOrderTableRow:hover {
+  background: rgba(102, 126, 234, 0.05);
+  transform: translateX(2px);
+}
+
+.outWorkOrderOrderIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667eea;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.outWorkOrderReferenceLink {
+  background: none;
+  border: none;
+  color: #667eea;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: underline;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.outWorkOrderReferenceLink:hover {
+  color: #764ba2;
+  transform: scale(1.02);
+}
+
+.outWorkOrderLdApplicable {
+  display: inline-block;
+  padding: 3px 9px;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #92400e;
+  border-radius: 15px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.outWorkOrderTotalAmount {
+  font-weight: 700;
+  color: #10b981;
+  font-size: 14px;
+}
+
+.outWorkOrderDeleteButton {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  box-shadow: 0 1px 4px rgba(239, 68, 68, 0.3);
+}
+
+.outWorkOrderDeleteButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(239, 68, 68, 0.5);
+}
+
+.outWorkOrderDeleteIcon {
+  font-size: 14px;
+}
+
+/* Loading and No Data States */
+.outWorkOrderLoadingCell,
+.outWorkOrderNoDataCell {
+  text-align: center;
+  padding: 25px 15px !important;
+  white-space: normal;
+}
+
+.outWorkOrderLoadingContent,
+.outWorkOrderNoDataContent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.outWorkOrderLoadingSpinner {
+  font-size: 25px;
+  color: #667eea;
+  animation: outWorkOrderSpin 1s linear infinite;
+}
+
+@keyframes outWorkOrderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.outWorkOrderNoDataMessage {
+  font-size: 14px;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+/* Delete Popup */
+.outWorkOrderDeletePopup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(5px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.outWorkOrderDeletePopupContent {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 20px;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  max-width: 350px;
+  width: 90%;
+}
+
+.outWorkOrderDeletePopupContent h3 {
+  margin: 0 0 10px 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: #2c3e50;
+}
+
+.outWorkOrderDeletePopupContent p {
+  margin: 8px 0;
+  color: #4a5568;
+  font-size: 13px;
+}
+
+.outWorkOrderDeletePopupButtons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 15px;
+}
+
+.outWorkOrderDeleteConfirmButton {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+}
+
+.outWorkOrderDeleteConfirmButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(239, 68, 68, 0.6);
+}
+
+.outWorkOrderDeleteConfirmButton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.outWorkOrderDeleteCancelButton {
+  background: linear-gradient(135deg, #6b7280, #4b5563);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 8px rgba(107, 114, 128, 0.4);
+}
+
+.outWorkOrderDeleteCancelButton:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(107, 114, 128, 0.6);
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .outWorkOrderHeaderSection {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+
+  .outWorkOrderPageTitle {
+    text-align: center;
+    font-size: 22px;
+  }
+
+  .outWorkOrderHeaderButtons {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .outWorkOrderTableDataContainer {
+    padding: 10px;
+  }
+
+  .outWorkOrderTable {
+    font-size: 12px;
+  }
+
+  .outWorkOrderTable th,
+  .outWorkOrderTable td {
+    padding: 8px 6px;
+  }
+
+  .outWorkOrderSearchContainer {
+    padding: 4px;
+  }
+
+  .outWorkOrderSearchInput {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .outWorkOrderSearchButton {
+    padding: 8px 12px;
+  }
+
+  .outWorkOrderDeletePopupContent {
+    padding: 15px;
+    margin: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .outWorkOrderTable th,
+  .outWorkOrderTable td {
+    padding: 6px 4px;
+    font-size: 11px;
+  }
+
+  .outWorkOrderPageTitle {
+    font-size: 18px;
+  }
+
+  .outWorkOrderAddButton,
+  .outWorkOrderBackButton {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+}

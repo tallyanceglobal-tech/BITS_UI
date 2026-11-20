@@ -1,0 +1,1065 @@
+/* Complete Compressed Modern Design */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+.invoice-mango_orca {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #f1f5f9 0%, #e2e8f0 100%);
+  padding: 16px;
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #1e293b;
+  overflow-x: hidden;
+}
+
+/* Modern Header */
+.invoice-mango_dolphin {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98), rgba(241, 245, 249, 0.95));
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+}
+
+.invoice-mango_narwhal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.invoice-mango_bluewhale {
+  flex: 1;
+}
+
+.invoice-mango_humpback {
+  font-size: 24px;
+  font-weight: 800;
+  color: #1e293b;
+  margin: 0 0 6px 0;
+  background: linear-gradient(90deg, #2563eb, #7c3aed);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: -0.3px;
+}
+
+.invoice-mango_manta {
+  font-size: 14px;
+  color: #64748b;
+  margin: 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.invoice-mango_seal {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.invoice-mango_shark,
+.invoice-mango_octopus {
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  min-width: 120px;
+  justify-content: center;
+}
+
+.invoice-mango_shark {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+}
+
+.invoice-mango_shark:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.invoice-mango_octopus {
+   background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  box-shadow: 0 2px 10px rgba(75, 85, 99, 0.3);
+}
+
+.invoice-mango_octopus:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(75, 85, 99, 0.5);
+   background: linear-gradient(135deg, #2563eb, #3b82f6);
+}
+
+/* Card Styles */
+.invoice-mango_seahorse,
+.invoice-mango_jellyfish,
+.invoice-mango_starfish,
+.invoice-mango_walrus,
+.invoice-mango_coral {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(8px);
+  padding: 20px;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.invoice-mango_seahorse:hover,
+.invoice-mango_jellyfish:hover,
+.invoice-mango_starfish:hover,
+.invoice-mango_walrus:hover,
+.invoice-mango_coral:hover {
+  transform: translateY(-2px);
+}
+
+.invoice-mango_seaturtle {
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.invoice-mango_seaturtle h3 {
+  font-size: 20px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 4px 0;
+}
+
+.invoice-mango_seaturtle p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.4;
+}
+
+/* Details Grid */
+.invoice-mango_beluga {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.invoice-mango_porpoise {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invoice-mango_porpoise.invoice-mango_fullwidth {
+  grid-column: 1 / -1;
+}
+
+.invoice-mango_squid {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.invoice-mango_crab {
+  font-size: 14px;
+  font-weight: 600;
+  color: #1e293b;
+  padding: 10px 0;
+  border-bottom: 1px solid #e5e7eb;
+  min-height: 18px;
+}
+
+.invoice-mango_lobster {
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.invoice-mango_lobster:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+/* Section Styles */
+.invoice-mango_sealion,
+.invoice-mango_manatee {
+  margin-top: 20px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.invoice-mango_anglerfish {
+  font-size: 18px;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 0 0 16px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Search Form */
+.invoice-mango_penguin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  align-items: end;
+}
+
+.invoice-mango_clownfish {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invoice-mango_seaurchin {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 4px;
+}
+
+/* Modern Dropdown */
+.invoice-mango_seadragon {
+  position: relative;
+}
+
+.invoice-mango_mackerel {
+  position: relative;
+  width: 100%;
+}
+
+.invoice-mango_kraken {
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.2s ease;
+  min-height: 48px;
+}
+
+.invoice-mango_kraken:hover {
+  border-color: #d1d5db;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.invoice-mango_shrimp {
+  font-size: 14px;
+  font-weight: 500;
+  color: #1e293b;
+  flex: 1;
+  text-align: left;
+}
+
+.invoice-mango_seasnake {
+  font-size: 11px;
+  color: #9ca3af;
+  transition: transform 0.2s ease;
+  transform: rotate(180deg);
+}
+
+.invoice-mango_seasnake.open {
+  transform: rotate(0deg);
+}
+
+/* Upward Dropdown Panel */
+.invoice-mango_reefshark {
+  position: absolute;
+  left: 0;
+  right: 0;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  box-shadow: 0 -6px 20px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 280px;
+  overflow: hidden;
+}
+
+.invoice-mango_reefshark.upward {
+  bottom: 100%;
+  margin-bottom: 4px;
+}
+
+.invoice-mango_stingray {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f9fafb;
+}
+
+.invoice-mango_seaotter {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.invoice-mango_seaotter:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.invoice-mango_seacucumber {
+  position: relative;
+}
+
+.invoice-mango_seacucumber .search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+  font-size: 12px;
+}
+
+.invoice-mango_seaotter.with-icon {
+  padding-left: 34px;
+}
+
+.invoice-mango_seagrass {
+  max-height: 180px;
+  overflow-y: auto;
+}
+
+.invoice-mango_seaweed {
+  padding: 12px 16px;
+  cursor: pointer;
+  border-bottom: 1px solid #e5e7eb;
+  transition: background-color 0.2s ease;
+  font-size: 14px;
+  color: #1e293b;
+}
+
+.invoice-mango_seaweed:hover {
+  background-color: #f3f4f6;
+}
+
+.invoice-mango_seaweed:last-child {
+  border-bottom: none;
+}
+
+.invoice-mango_seaweed.no-results {
+  color: #9ca3af;
+  font-style: italic;
+  cursor: default;
+}
+
+.invoice-mango_seaweed.no-results:hover {
+  background-color: transparent;
+}
+
+/* Customer Item Styles */
+.invoice-mango_seacoral {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.invoice-mango_seaanemone {
+  font-weight: 600;
+  color: #1e293b;
+}
+
+.invoice-mango_seasponge {
+  font-size: 12px;
+  color: #64748b;
+  display: flex;
+  gap: 12px;
+}
+
+.invoice-mango_seashell {
+  font-size: 11px;
+  color: #9ca3af;
+}
+
+/* Search Button */
+.invoice-mango_sealionbutton {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  box-shadow: 0 2px 10px rgba(37, 99, 235, 0.3);
+}
+
+.invoice-mango_sealionbutton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(37, 99, 235, 0.5);
+  background: linear-gradient(135deg, #3b82f6, #60a5fa);
+}
+
+.invoice-mango_sealionbutton:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.invoice-mango_spinnaker {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top: 2px solid white;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Table Styles */
+.invoice-mango_seatiger {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.invoice-mango_seacount {
+  font-size: 13px;
+  color: #64748b;
+  background: #f3f4f6;
+  padding: 6px 12px;
+  border-radius: 16px;
+  font-weight: 500;
+}
+
+.invoice-mango_seawrapper {
+  overflow-x: auto;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.invoice-mango_seatable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  background: white;
+}
+
+.invoice-mango_seatable thead {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+}
+
+.invoice-mango_seatable th {
+  padding: 12px 12px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.invoice-mango_seatable td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+  vertical-align: middle;
+}
+
+.invoice-mango_searow:hover {
+  background-color: #f3f4f6;
+}
+
+.invoice-mango_seaicon {
+  text-align: center;
+  width: 50px;
+}
+
+.invoice-mango_seainvoiceicon {
+  color: #2563eb;
+  font-size: 16px;
+}
+
+.invoice-mango_seadescription {
+  max-width: 180px;
+  word-wrap: break-word;
+}
+
+.invoice-mango_seanumber,
+.invoice-mango_seacurrency {
+  text-align: right;
+  font-weight: 500;
+}
+
+.invoice-mango_seatotal {
+  font-weight: 700;
+  color: #1e293b;
+}
+
+/* Empty State */
+.invoice-mango_seaempty {
+  padding: 40px 16px;
+  text-align: center;
+}
+
+.invoice-mango_seacontent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.invoice-mango_seaemptyicon {
+  font-size: 40px;
+  opacity: 0.6;
+}
+
+.invoice-mango_seacontent h4 {
+  font-size: 18px;
+  font-weight: 600;
+  color: #4b5563;
+  margin: 0;
+}
+
+.invoice-mango_seacontent p {
+  font-size: 13px;
+  color: #64748b;
+  margin: 0;
+  max-width: 360px;
+  line-height: 1.5;
+}
+
+/* Table Footer */
+.invoice-mango_seatable tfoot tr {
+  background: #f9fafb;
+  font-weight: 600;
+}
+
+.invoice-mango_seasubtotal,
+.invoice-mango_seatax {
+  border-top: 1px solid #e5e7eb;
+}
+
+.invoice-mango_seasubtotallabel,
+.invoice-mango_seataxlabel {
+  text-align: right;
+  font-size: 13px;
+  color: #4b5563;
+  padding: 10px 12px;
+}
+
+.invoice-mango_seasubtotalamount,
+.invoice-mango_seataxamount {
+  text-align: right;
+  font-size: 13px;
+  color: #1e293b;
+  font-weight: 600;
+  padding: 10px 12px;
+}
+
+.invoice-mango_seataxtotal {
+  background: #d1fae5;
+  border-top: 1px solid #10b981;
+}
+
+.invoice-mango_seataxtotallabel {
+  text-align: right;
+  font-size: 14px;
+  color: #047857;
+  padding: 12px;
+  font-weight: 700;
+}
+
+.invoice-mango_seataxtotalamount {
+  text-align: right;
+  font-size: 14px;
+  color: #047857;
+  font-weight: 700;
+  padding: 12px;
+}
+
+.invoice-mango_seagrandtotal {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  color: white;
+  border-top: 2px solid #1e293b;
+}
+
+.invoice-mango_seagrandtotallabel {
+  text-align: right;
+  font-size: 14px;
+  padding: 14px 12px;
+  font-weight: 700;
+}
+
+.invoice-mango_seagrandtotalamount {
+  text-align: right;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 14px 12px;
+}
+
+.invoice-mango_seawords {
+  background: #f3f4f6;
+  border-top: 1px solid #e5e7eb;
+}
+
+.invoice-mango_seaamountwords {
+  padding: 16px 12px;
+  font-size: 13px;
+  color: #1e293b;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.invoice-mango_seaamountwords strong {
+  font-weight: 700;
+  color: #1e293b;
+  font-style: normal;
+}
+
+/* Amount Words Card */
+.invoice-mango_seacontentwords {
+  font-size: 16px;
+  color: #1e293b;
+  line-height: 1.5;
+  font-style: italic;
+  padding: 16px;
+  background: #f3f4f6;
+  border-radius: 8px;
+  border-left: 3px solid #2563eb;
+}
+
+/* Summary Form */
+.invoice-mango_seasummaryform {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.invoice-mango_searowform {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.invoice-mango_searowform.invoice-mango_fullwidthform {
+  grid-template-columns: 1fr;
+}
+
+.invoice-mango_seagroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.invoice-mango_sealabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.invoice-mango_seainput {
+  padding: 12px 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 14px;
+  color: #1e293b;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.invoice-mango_seainput:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.invoice-mango_seainput::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+/* Signature Area */
+.invoice-mango_seasignature {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.invoice-mango_seasignaturebox {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 260px;
+  gap: 12px;
+}
+
+.invoice-mango_seasignaturelabel {
+  font-size: 13px;
+  font-weight: 700;
+  color: #1e293b;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  text-align: center;
+}
+
+.invoice-mango_seasignatureline {
+  width: 100%;
+  height: 60px;
+  border-bottom: 1px solid #1e293b;
+  margin-bottom: 8px;
+}
+
+.invoice-mango_seacompanyname {
+  font-size: 12px;
+  color: #4b5563;
+  font-weight: 600;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+/* Modal Styles */
+ .invoice-mango_seaoverlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.invoice-mango_seacontentmodal {
+  background: #ffffff;
+  border-radius: 14px;
+  width: 92%;
+  max-width: 480px;
+  max-height: 85vh;
+  overflow: auto;
+  border: 1px solid rgba(37, 99, 235, 0.12);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18), 0 4px 16px rgba(37, 99, 235, 0.1);
+  animation: invoiceSlideUp 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes invoiceSlideUp {
+  from { opacity: 0; transform: translateY(14px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.invoice-mango_seaheader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 18px;
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  border-radius: 14px 14px 0 0;
+}
+
+.invoice-mango_seaheader h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 0.03em;
+}
+
+.invoice-mango_seaclosebtn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background 0.15s;
+  padding: 0;
+}
+
+.invoice-mango_seaclosebtn:hover {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.invoice-mango_seabody {
+  padding: 16px 18px 10px;
+}
+
+.invoice-mango_seagroupmodal {
+  margin-bottom: 12px;
+}
+
+.invoice-mango_seagroupmodal label {
+  display: block;
+  margin-bottom: 4px;
+  font-weight: 600;
+  font-size: 11px;
+  color: #64748b;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.invoice-mango_seainputmodal {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f8fafc;
+  box-sizing: border-box;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+  height: 36px;
+}
+
+.invoice-mango_seainputmodal:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.invoice-mango_seainputmodal[readonly] {
+  background: #f1f5f9;
+  color: #94a3b8;
+  cursor: default;
+}
+
+.invoice-mango_seafooter {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  border-top: 1px solid #f1f5f9;
+  background: #f8fafc;
+  border-radius: 0 0 14px 14px;
+}
+
+.invoice-mango_seacancelbtn {
+  background: #fff;
+  color: #64748b;
+  border: 1px solid #e2e8f0;
+  padding: 7px 16px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.invoice-mango_seacancelbtn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #475569;
+}
+
+.invoice-mango_seasubmitbtn {
+  background: linear-gradient(135deg, #1d4ed8, #2563eb);
+  color: #fff;
+  border: none;
+  padding: 7px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  letter-spacing: 0.02em;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.invoice-mango_seasubmitbtn:hover {
+  background: linear-gradient(135deg, #1e40af, #1d4ed8);
+  box-shadow: 0 4px 14px rgba(37, 99, 235, 0.4);
+  transform: translateY(-1px);
+}
+
+.invoice-mango_seasubmitbtn:active {
+  transform: translateY(0);
+}
+
+/* Scrollbar Styling */
+.invoice-mango_seagrass::-webkit-scrollbar {
+  width: 6px;
+}
+
+.invoice-mango_seagrass::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 3px;
+}
+
+.invoice-mango_seagrass::-webkit-scrollbar-thumb {
+  background: #d1d5db;
+  border-radius: 3px;
+}
+
+.invoice-mango_seagrass::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
+}
+
+/* Toast Container */
+.Toastify__toast-container {
+  z-index: 9999 !important;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .invoice-mango_orca {
+    padding: 12px;
+  }
+
+  .invoice-mango_dolphin {
+    padding: 16px;
+  }
+
+  .invoice-mango_narwhal {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .invoice-mango_humpback {
+    font-size: 20px;
+  }
+
+  .invoice-mango_seal {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .invoice-mango_penguin {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .invoice-mango_beluga {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .invoice-mango_searowform {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .invoice-mango_seasignature {
+    justify-content: center;
+  }
+
+  .invoice-mango_seasignaturebox {
+    width: 100%;
+    max-width: 260px;
+  }
+
+  .invoice-mango_seawrapper {
+    font-size: 12px;
+  }
+
+  .invoice-mango_seatable th,
+  .invoice-mango_seatable td {
+    padding: 10px 8px;
+  }
+
+  .invoice-mango_seacontentmodal {
+    margin: 16px;
+    width: calc(100% - 32px);
+  }
+
+  .invoice-mango_seaheader,
+  .invoice-mango_seabody,
+  .invoice-mango_seafooter {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 480px) {
+  .invoice-mango_orca {
+    padding: 8px;
+  }
+
+  .invoice-mango_seahorse,
+  .invoice-mango_jellyfish,
+  .invoice-mango_starfish,
+  .invoice-mango_walrus,
+  .invoice-mango_coral {
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .invoice-mango_humpback {
+    font-size: 18px;
+  }
+
+  .invoice-mango_shark,
+  .invoice-mango_octopus {
+    min-width: 100px;
+    padding: 8px 16px;
+  }
+
+  .invoice-mango_kraken,
+  .invoice-mango_sealionbutton {
+    min-height: 44px;
+    padding: 10px 14px;
+  }
+
+  .invoice-mango_seatable {
+    font-size: 11px;
+  }
+
+  .invoice-mango_seatable th,
+  .invoice-mango_seatable td {
+    padding: 8px 6px;
+  }
+}
+
+
+.invoice-new-back-wrapper {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  background-image: linear-gradient(135deg, #0ea5e9, #0284c7);
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.invoice-new-back-wrapper:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+}

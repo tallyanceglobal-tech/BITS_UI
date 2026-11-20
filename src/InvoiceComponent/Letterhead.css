@@ -1,0 +1,251 @@
+/* A4 Page Setup */
+.letterhead-container {
+  width: 210mm;
+  height: 297mm;
+  margin: 0 auto;
+  background: white;
+  position: relative;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+/* Header Section */
+.header-section {
+  display: flex;
+  align-items: flex-start;
+  padding: 15mm 20mm 10mm 20mm;
+  background: white;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-and-cin {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-right: 20mm;
+  flex-shrink: 0;
+}
+
+.logo-container {
+  margin-bottom: 8mm;
+}
+
+.company-logo {
+  width: 120px;
+  height: auto;
+  max-height: 60px;
+  object-fit: contain;
+}
+
+.cin-number {
+  font-size: 11px;
+  color: #333;
+  font-weight: bold;
+}
+
+.company-details {
+  flex: 1;
+  padding-top: 3mm;
+}
+
+.company-name {
+  font-size: 15px;
+  font-weight: bold;
+  color: #1565c0;
+  margin: 0 0 5mm 0;
+  letter-spacing: 1.2px;
+  white-space: nowrap;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.address-info {
+  font-size: 13px;
+  color: #333;
+  line-height: 1.3;
+  margin-top: 3mm;
+}
+
+.address-info p {
+  margin: 2px 0;
+}
+
+/* Vertical Color Strips */
+.left-color-strips {
+  position: absolute;
+  left: 0;
+  top: 25mm;
+  bottom: 20mm;
+  width: 6mm;
+  display: flex;
+  flex-direction: column;
+  z-index: 1;
+}
+
+/* .blue-strip {
+  flex: 1;
+  background: linear-gradient(180deg, #1565c0 0%, #1976d2 50%, #42a5f5 100%);
+}
+
+.orange-strip {
+  flex: 1;
+  background: linear-gradient(180deg, #e65100 0%, #ff5722 50%, #ff7043 100%);
+} */
+
+/* Main Content Area */
+.content-area {
+  position: relative;
+  margin: 0 20mm 25mm 26mm;
+  min-height: 180mm;
+  z-index: 1;
+}
+
+/* Watermark Logo */
+.watermark-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.watermark-logo img {
+  width: 400px;
+  height: auto;
+  max-width: none;
+}
+
+/* Footer Section */
+.footer-section {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: #f8f9fa;
+  padding: 6mm 20mm;
+  z-index: 2;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  color: #333;
+}
+
+.footer-left,
+.footer-center,
+.footer-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.footer-center {
+  justify-content: center;
+}
+
+.footer-right {
+  justify-content: flex-end;
+}
+
+.phone-info,
+.website-info,
+.email-info {
+  display: flex;
+  align-items: center;
+  gap: 6mm;
+}
+
+.icon {
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.phone-numbers p,
+.email-addresses p {
+  margin: 1px 0;
+  line-height: 1.3;
+}
+
+.phone-numbers,
+.email-addresses {
+  text-align: left;
+}
+
+.website-info p {
+  margin: 0;
+}
+
+/* Print Styles */
+@media print {
+  .letterhead-container {
+    box-shadow: none;
+    margin: 0;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  .watermark-logo {
+    opacity: 0.05;
+  }
+}
+
+/* Responsive Design */
+@media screen and (max-width: 800px) {
+  .letterhead-container {
+    width: 100%;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .header-section {
+    flex-direction: column;
+    padding: 20px;
+  }
+
+  .logo-and-cin {
+    margin-right: 0;
+    margin-bottom: 20px;
+    align-items: center;
+  }
+
+  .company-name {
+    font-size: 20px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .left-color-strips {
+    display: none;
+  }
+
+  .content-area {
+    margin: 20px;
+    min-height: 400px;
+  }
+
+  .watermark-logo img {
+    width: 250px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .footer-left,
+  .footer-center,
+  .footer-right {
+    justify-content: center;
+  }
+}

@@ -1,0 +1,1241 @@
+.material_rose_tiger_lition {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0.25rem;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    min-height: 100vh;
+}
+.material_rose_data_row_hover:hover {
+  background-color: skyblue !important;
+}
+/* Compressed Report Detail View */
+.material_rose_deer_lition {
+    animation: materialRoseSlideIn 0.3s ease-out;
+}
+
+@keyframes materialRoseSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.material_rose_panther_lition {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding: 0.75rem 1rem;
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid #475569;
+}
+
+.material_rose_fox_lition {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.8rem;
+}
+
+.material_rose_fox_lition:hover {
+    background: linear-gradient(135deg, #0284c7, #0369a1);
+    transform: translateX(-1px);
+}
+
+.material_rose_bear_lition {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.material_rose_bear_lition h2 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: white;
+    margin: 0;
+}
+
+.material_rose_wolf_lition {
+    width: 32px;
+    height: 32px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: white;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+}
+
+/* Compressed Detail Section */
+.material_rose_lion_lition {
+    background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    border: 1px solid #475569;
+    overflow: visible;
+    position: relative;
+    z-index: 1;
+}
+
+/* Compressed Filter Section */
+.material_rose_zebra_lition {
+    padding: 1rem;
+    display: flex;
+    align-items: end;
+    gap: 0.75rem;
+    border-bottom: 1px solid #475569;
+    flex-wrap: wrap;
+    overflow: visible;
+    position: relative;
+    z-index: 5;
+    background: linear-gradient(135deg, #334155 0%, #475569 100%);
+    border-radius: 8px 8px 0 0;
+}
+
+.material_rose_giraffe_lition {
+    flex: 1;
+    min-width: 150px;
+    max-width: 200px;
+    position: relative;
+    z-index: 10;
+}
+
+.material_rose_giraffe_lition label {
+    display: block;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+
+    letter-spacing: 0.5px;
+}
+
+/* Compressed Multi-Select */
+.material_rose_monkey_lition {
+    position: relative;
+    z-index: 10;
+}
+
+.material_rose_cheetah_lition {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    padding-right: 2rem;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+.material_rose_cheetah_lition:hover {
+    border-color: #0ea5e9;
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
+
+.material_rose_snake_lition {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #cbd5e1;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.material_rose_leopard_lition {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f8fafc 100%);
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    z-index: 9999;
+    max-height: 200px;
+    overflow-y: auto;
+    display: none;
+    backdrop-filter: blur(12px);
+    animation: materialRoseDropdownSlideIn 0.2s ease-out;
+}
+
+@keyframes materialRoseDropdownSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-5px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.material_rose_monkey_lition:hover .material_rose_leopard_lition,
+.material_rose_monkey_lition:focus-within .material_rose_leopard_lition,
+.material_rose_monkey_lition.active .material_rose_leopard_lition {
+    display: block;
+}
+
+/* NEW: Search input in dropdown */
+.material_rose_hawk_lition {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+}
+
+.material_rose_eagle_lition {
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    background: white;
+    color: #374151;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.material_rose_eagle_lition:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+}
+
+.material_rose_jaguar_lition {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.75rem;
+    border-bottom: 1px solid #475569;
+    position: relative;
+    color: #374151;
+    font-weight: 500;
+}
+
+.material_rose_jaguar_lition:last-child {
+    border-bottom: none;
+}
+
+.material_rose_jaguar_lition:hover {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.material_rose_jaguar_lition:first-child {
+    font-weight: 700;
+    color: #0ea5e9;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: 8px 8px 0 0;
+}
+
+.material_rose_jaguar_lition input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+}
+
+.material_rose_jaguar_lition input[type="checkbox"]:checked {
+    transform: scale(1.1);
+}
+
+.material_rose_jaguar_lition span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: #374151;
+}
+
+.material_rose_jaguar_lition:hover span {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* NEW: No options message */
+.material_rose_owl_lition {
+    padding: 0.75rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+/* Enhanced dropdown arrow animation */
+.material_rose_monkey_lition:hover .material_rose_snake_lition,
+.material_rose_monkey_lition:focus-within .material_rose_snake_lition {
+    transform: translateY(-50%) rotate(180deg);
+    color: #0ea5e9;
+}
+
+/* Custom scrollbar for dropdown */
+.material_rose_leopard_lition::-webkit-scrollbar {
+    width: 8px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    border-radius: 4px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+}
+
+/* Compressed Buttons */
+.material_rose_crocodile_lition {
+    display: flex;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.material_rose_rhino_lition,
+.material_rose_hippo_lition,
+.material_rose_kangaroo_lition {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    font-size: 0.75rem;
+    height: 32px;
+
+}
+
+.material_rose_rhino_lition {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+}
+
+.material_rose_hippo_lition {
+    background: linear-gradient(135deg, #f97316, #ea580c);
+    color: white;
+}
+
+.material_rose_kangaroo_lition {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+}
+
+.material_rose_rhino_lition:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+.material_rose_hippo_lition:hover {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+}
+
+.material_rose_kangaroo_lition:hover {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+}
+
+.material_rose_rhino_lition:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Compressed Active Filters */
+.material_rose_wolverine_lition {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-bottom: 1px solid #475569;
+    padding: 0.75rem 1rem;
+    backdrop-filter: blur(12px);
+}
+
+.material_rose_eagle_lition_filters {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    font-size: 0.75rem;
+
+    letter-spacing: 0.75px;
+}
+
+.material_rose_eagle_lition_filters svg {
+    color: #0ea5e9;
+    background: rgba(14, 165, 233, 0.1);
+    padding: 6px;
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+}
+
+.material_rose_hawk_lition_filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.material_rose_lynx_lition {
+    background: linear-gradient(135deg, #f8fafc 0%, #f8fafc 100%);
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    padding: 0.25rem 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    font-size: 0.7rem;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.material_rose_lynx_lition::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+}
+
+.material_rose_lynx_lition:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-color: #0ea5e9;
+}
+
+.material_rose_cheetah_lition_filter {
+    color: #94a3b8;
+    font-weight: 600;
+
+    font-size: 0.75rem;
+    letter-spacing: 0.75px;
+}
+
+.material_rose_jaguar_lition_filter {
+    color: #1f2937;
+    font-weight: 600;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* Compressed Table */
+.material_rose_koala_lition {
+    border-top: 1px solid #475569;
+}
+
+.material_rose_octopus_lition {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1.5rem;
+    color: #94a3b8;
+}
+
+.material_rose_jellyfish_lition {
+    width: 16px;
+    height: 16px;
+    border: 2px solid #475569;
+    border-top: 2px solid #0ea5e9;
+    border-radius: 50%;
+    animation: materialRoseSpin 1s linear infinite;
+}
+
+@keyframes materialRoseSpin {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.material_rose_kangaroo_lition_table {
+    overflow-x: auto;
+    max-width: 100%;
+    border-radius: 0 0 8px 8px;
+}
+
+.material_rose_koala_lition_table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+    background: #1e293b;
+    font-size: 0.7rem;
+}
+
+.material_rose_koala_lition_table th {
+    background: linear-gradient(135deg, #1e293b, #1e293b);
+    color: #ffffff;
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+    border: 1px solid #475569;
+    font-weight: 600;
+    font-size: 0.65rem;
+    white-space: nowrap;
+
+    letter-spacing: 0.5px;
+}
+
+.material_rose_koala_lition_table th:first-child {
+    min-width: 80px;
+}
+
+.material_rose_koala_lition_table td {
+    padding: 0.4rem 0.25rem;
+    border: 1px solid #475569;
+    font-size: 0.65rem;
+    text-align: center;
+    white-space: nowrap;
+    color: #1e293b;
+    background: #ffffff;
+    font-weight: 500;
+}
+
+.material_rose_koala_lition_table tbody tr:hover {
+    background: #475569;
+    transform: scale(1.001);
+}
+
+.material_rose_total_lition {
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+    font-weight: 700 !important;
+    border-top: 3px solid #0ea5e9;
+    color: white !important;
+}
+
+.material_rose_total_lition td {
+    font-weight: 700;
+    color: white !important;
+    border-bottom: 3px solid #0ea5e9;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7) !important;
+}
+
+.material_rose_remarks_lition {
+    width: 100%;
+    padding: 0.25rem;
+    border: 1px solid #64748b;
+    border-radius: 4px;
+    font-size: 0.6rem;
+    background: #475569;
+    color: white;
+}
+
+.material_rose_remarks_lition:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    background: #64748b;
+}
+
+.material_rose_panda_lition {
+    text-align: center;
+    padding: 2rem !important;
+    white-space: normal;
+    color: #94a3b8;
+}
+
+.material_rose_flamingo_lition {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.material_rose_peacock_lition {
+    width: 24px;
+    height: 24px;
+    opacity: 0.5;
+}
+
+/* Compressed Additional Section */
+.material_rose_additional_lition {
+    margin-top: 1rem;
+    padding: 1rem;
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+    border-radius: 8px;
+    border: 1px solid #475569;
+}
+
+.material_rose_form_lition {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+}
+
+.material_rose_input_lition {
+    flex: 1;
+    min-width: 150px;
+}
+
+.material_rose_input_lition label {
+    display: block;
+    font-weight: 600;
+    color: #e2e8f0;
+    margin-bottom: 0.25rem;
+    font-size: 0.75rem;
+
+}
+
+.material_rose_text_lition,
+.material_rose_date_lition {
+    width: 100%;
+    padding: 0.5rem;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    background: #475569;
+    color: white;
+    height: 32px;
+}
+
+.material_rose_text_lition:focus,
+.material_rose_date_lition:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    background: #64748b;
+}
+
+.material_rose_vendor_lition {
+    margin-top: 1rem;
+    padding: 0.75rem;
+    background: linear-gradient(135deg, #334155 0%, #475569 100%);
+    border-radius: 6px;
+    border: 1px solid #64748b;
+    color: #e2e8f0;
+    font-size: 0.8rem;
+}
+
+/* Compressed Signature */
+.material_rose_signature_lition {
+    margin-top: 1.5rem;
+    text-align: center;
+    border-top: 2px solid #0ea5e9;
+    padding-top: 1rem;
+}
+
+.material_rose_company_lition {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e2e8f0;
+    margin-bottom: 1.5rem;
+
+    letter-spacing: 1px;
+}
+
+.material_rose_signature_line_lition {
+    margin: 2rem auto 0.5rem auto;
+    border-bottom: 1px solid #e2e8f0;
+    width: 150px;
+}
+
+.material_rose_signature_text_lition {
+    font-size: 0.7rem;
+    color: #94a3b8;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+    .material_rose_zebra_lition {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .material_rose_giraffe_lition {
+        max-width: none;
+    }
+
+    .material_rose_crocodile_lition {
+        justify-content: flex-end;
+    }
+
+    .material_rose_form_lition {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 768px) {
+    .material_rose_tiger_lition {
+        padding: 0.375rem;
+    }
+
+    .material_rose_zebra_lition {
+        padding: 1.5rem;
+        gap: 1rem;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .material_rose_giraffe_lition {
+        max-width: none;
+    }
+
+    .material_rose_panther_lition {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .material_rose_leopard_lition {
+        position: fixed;
+        top: auto;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        max-height: 50vh;
+        border-radius: 20px;
+        z-index: 99999;
+    }
+
+    .material_rose_jaguar_lition {
+        padding: 1.25rem 1.5rem;
+        font-size: 1rem;
+    }
+
+    .material_rose_jaguar_lition input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .material_rose_koala_lition_table th,
+    .material_rose_koala_lition_table td {
+        padding: 0.75rem 0.5rem;
+        font-size: 0.75rem;
+    }
+
+    .material_rose_leopard_lition {
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0.5rem;
+        max-height: 60vh;
+    }
+}
+
+/* Print Styles (Preview modal styles are in MaterialReconciliationpreview.css) */
+@media print {
+
+    /* Print styles for the main component, if needed */
+    .material_rose_tiger_lition {
+        background: none;
+    }
+}
+
+
+
+/* Compressed Preview Modal */
+.material_rose_preview_lition {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    backdrop-filter: blur(8px);
+}
+
+.material_rose_preview_content_lition {
+    background: white;
+    border-radius: 12px;
+    max-width: 95vw;
+    max-height: 95vh;
+    overflow: hidden;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+    border: 2px solid #e1e7ef;
+}
+
+.material_rose_preview_header_lition {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+    border-bottom: 1px solid #e5e7eb;
+    background: #f9fafb;
+}
+
+.material_rose_preview_title_lition {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin: 0;
+
+    letter-spacing: 0.5px;
+}
+
+.material_rose_preview_download_lition {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, #0ea5e9, #0284c7);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.material_rose_preview_close_lition {
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 700;
+    transition: all 0.3s ease;
+}
+
+.material_rose_preview_close_lition:hover {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    transform: scale(1.1);
+}
+
+.material_rose_preview_inner_lition {
+    padding: 1rem;
+    overflow-y: auto;
+    max-height: calc(95vh - 80px);
+}
+
+.material_rose_preview_report_header_lition {
+    text-align: center;
+    margin-bottom: 1rem;
+    border-bottom: 2px solid #0ea5e9;
+    padding-bottom: 1rem;
+}
+
+.material_rose_preview_report_title_lition {
+    font-size: 1.3rem;
+    font-weight: 800;
+    color: #1f2937;
+    margin: 0 0 0.25rem 0;
+
+    letter-spacing: 1px;
+}
+
+.material_rose_preview_report_subtitle_lition {
+    font-size: 0.9rem;
+    color: #6b7280;
+    margin: 0;
+    font-weight: 600;
+}
+
+.material_rose_preview_project_info_lition {
+    margin-bottom: 1rem;
+    background: #f9fafb;
+    padding: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.material_rose_preview_info_row_lition {
+    display: flex;
+    margin-bottom: 0.5rem;
+    align-items: center;
+    font-size: 0.8rem;
+}
+
+.material_rose_preview_info_row_lition:last-child {
+    margin-bottom: 0;
+}
+
+.material_rose_preview_info_label_lition {
+    font-weight: 700;
+    color: #1f2937;
+    min-width: 120px;
+
+    letter-spacing: 0.5px;
+    font-size: 0.75rem;
+}
+
+.material_rose_preview_info_value_lition {
+    color: #374151;
+    font-weight: 600;
+    flex: 1;
+}
+
+.material_rose_preview_table_container_lition {
+    overflow-x: auto;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.material_rose_preview_table_lition {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 1200px;
+    background: white;
+    font-size: 0.7rem;
+}
+
+.material_rose_preview_table_lition th {
+    background: linear-gradient(135deg, #1f2937, #111827);
+    color: white;
+    padding: 0.5rem 0.25rem;
+    text-align: center;
+    border: 1px solid #374151;
+    font-weight: 600;
+    font-size: 0.65rem;
+
+    letter-spacing: 0.5px;
+}
+
+.material_rose_preview_table_lition td {
+    padding: 0.4rem 0.25rem;
+    border: 1px solid #e5e7eb;
+    font-size: 0.65rem;
+    text-align: center;
+    white-space: nowrap;
+    font-weight: 500;
+}
+
+.material_rose_preview_table_lition tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+.material_rose_preview_footer_lition {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 3px solid #0ea5e9;
+}
+
+.material_rose_preview_contractor_info_lition {
+    flex: 1;
+}
+
+.material_rose_preview_contractor_label_lition {
+    font-weight: 700;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+
+    letter-spacing: 0.5px;
+    font-size: 0.875rem;
+}
+
+.material_rose_preview_contractor_value_lition {
+    color: #374151;
+    font-weight: 600;
+}
+
+.material_rose_preview_signature_lition {
+    text-align: center;
+    margin-top: 2rem;
+    border-top: 2px solid #0ea5e9;
+    padding-top: 1rem;
+    flex: 1;
+}
+
+.material_rose_preview_signature_company_lition {
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2937;
+    margin-bottom: 2rem;
+
+    letter-spacing: 1px;
+}
+
+.material_rose_preview_signature_line_lition {
+    margin: 2rem auto 0.5rem auto;
+    border-bottom: 1px solid #1f2937;
+    width: 150px;
+}
+
+.material_rose_preview_signature_text_lition {
+    font-size: 0.8rem;
+    color: #6b7280;
+    font-style: italic;
+    font-weight: 500;
+}
+
+/* Print Styles */
+@media print {
+    .material_rose_preview_lition {
+        position: static;
+        background: none;
+        backdrop-filter: none;
+    }
+
+    .material_rose_preview_content_lition {
+        box-shadow: none;
+        border: none;
+        max-width: none;
+        max-height: none;
+    }
+
+    .material_rose_preview_header_lition {
+        display: none;
+    }
+
+    .material_rose_preview_table_lition {
+        font-size: 10px;
+    }
+
+    .material_rose_preview_table_lition th,
+    .material_rose_preview_table_lition td {
+        padding: 0.5rem 0.25rem;
+        font-size: 10px;
+    }
+}
+
+
+
+/* Enhanced Dropdown Container */
+.material_rose_monkey_lition {
+    position: relative;
+    z-index: 10;
+}
+
+/* Dropdown Trigger */
+.material_rose_cheetah_lition {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    padding-right: 2rem;
+    border: 1px solid #64748b;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    background: linear-gradient(135deg, #475569 0%, #64748b 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 500;
+}
+
+.material_rose_cheetah_lition:hover {
+    border-color: #0ea5e9;
+    background: linear-gradient(135deg, #64748b 0%, #475569 100%);
+}
+
+/* Dropdown Arrow */
+.material_rose_snake_lition {
+    position: absolute;
+    right: 0.5rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #cbd5e1;
+    width: 14px;
+    height: 14px;
+    transition: transform 0.2s ease;
+}
+
+.material_rose_monkey_lition.active .material_rose_snake_lition {
+    transform: translateY(-50%) rotate(180deg);
+    color: #0ea5e9;
+}
+
+/* Dropdown Menu */
+.material_rose_leopard_lition {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #f8fafc 0%, #f8fafc 100%);
+    border: 1px solid #64748b;
+    border-radius: 8px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    z-index: 10000;
+    /* Increased z-index for overlap */
+    max-height: 300px;
+    /* Increased max-height for search + options */
+    overflow-y: auto;
+    display: none;
+    backdrop-filter: blur(12px);
+    animation: materialRoseDropdownSlideIn 0.2s ease-out;
+}
+
+.material_rose_monkey_lition.active .material_rose_leopard_lition {
+    display: block;
+    /* Show dropdown when active class is present */
+}
+
+/* Search Input in Dropdown */
+.material_rose_hawk_lition {
+    padding: 0.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    background: #f8fafc;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+.material_rose_eagle_lition {
+    width: 100%;
+    padding: 0.375rem 0.5rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    background: white;
+    color: #374151;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.material_rose_eagle_lition:focus {
+    border-color: #0ea5e9;
+    box-shadow: 0 0 0 2px rgba(14, 165, 233, 0.1);
+}
+
+/* Dropdown Options */
+.material_rose_jaguar_lition {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.75rem;
+    border-bottom: 1px solid #e2e8f0;
+    /* Lighter border for options */
+    color: #374151;
+    font-weight: 500;
+}
+
+.material_rose_jaguar_lition:last-child {
+    border-bottom: none;
+}
+
+.material_rose_jaguar_lition:hover {
+    background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%);
+}
+
+.material_rose_jaguar_lition input[type="checkbox"] {
+    width: 14px;
+    height: 14px;
+    accent-color: #0ea5e9;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+}
+
+.material_rose_jaguar_lition input[type="checkbox"]:checked {
+    transform: scale(1.1);
+}
+
+.material_rose_jaguar_lition span {
+    flex: 1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: 500;
+    color: #374151;
+}
+
+.material_rose_jaguar_lition:hover span {
+    color: #1f2937;
+    font-weight: 600;
+}
+
+/* No Options Message */
+.material_rose_owl_lition {
+    padding: 0.75rem;
+    text-align: center;
+    color: #6b7280;
+    font-size: 0.75rem;
+    font-style: italic;
+}
+
+/* Custom Scrollbar */
+.material_rose_leopard_lition::-webkit-scrollbar {
+    width: 8px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #cbd5e1, #94a3b8);
+    border-radius: 4px;
+}
+
+.material_rose_leopard_lition::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(135deg, #94a3b8, #64748b);
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .material_rose_leopard_lition {
+        position: fixed;
+        top: auto;
+        left: 1rem;
+        right: 1rem;
+        bottom: 1rem;
+        max-height: 50vh;
+        border-radius: 12px;
+        z-index: 10001;
+    }
+
+    .material_rose_jaguar_lition {
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+    }
+
+    .material_rose_jaguar_lition input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+    }
+
+    .material_rose_eagle_lition {
+        font-size: 0.875rem;
+        padding: 0.5rem;
+    }
+}

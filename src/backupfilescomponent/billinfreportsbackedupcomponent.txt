@@ -1,0 +1,4322 @@
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown, Search, X, Calendar, Filter, ArrowLeft, Eye, Download } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+import { FaRupeeSign } from "react-icons/fa";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
+import axios from "axios";
+
+const Base_Billing_Report = `${API_NATURAL.MAIN_API}/api/V2.0`;
+
+const BillingReports = ({ selectedReportId, onBack }) => {
+  const [currentView] = useState("detail");
+  const [selectedReport] = useState(selectedReportId);
+  const [loading, setLoading] = useState(false);
+  const [showTable, setShowTable] = useState(false);
+  const [tableLoading, setTableLoading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  const workOrderDropdownRef = useRef(null);
+  const projectDropdownRef = useRef(null);
+  const raNoDropdownRef = useRef(null);
+  const serviceDescDropdownRef = useRef(null);
+
+  const [workOrderSearchInput, setWorkOrderSearchInput] = useState("");
+  const [projectSearchInput, setProjectSearchInput] = useState("");
+  const [raNoSearchInput, setRaNoSearchInput] = useState("");
+  const [serviceDescSearchInput, setServiceDescSearchInput] = useState("");
+
+  const [selectedWorkOrder, setSelectedWorkOrder] = useState([]);
+  const [selectedProjectName, setSelectedProjectName] = useState([]);
+  const [selectedRANo, setSelectedRANo] = useState([]);
+  const [selectedServiceDesc, setSelectedServiceDesc] = useState([]);
+
+  const [workOrderOptions, setWorkOrderOptions] = useState([]);
+  const [projectNameOptions, setProjectNameOptions] = useState([]);
+  const [raNoOptions, setRaNoOptions] = useState([]);
+  const [serviceDescOptions, setServiceDescOptions] = useState([]);
+
+  const [erectionRawData, setErectionRawData] = useState([]);
+  const [alignmentRawData, setAlignmentRawData] = useState([]);
+
+
+  const [clientNameOptions, setClientNameOptions] = useState([]);
+const [selectedClientName, setSelectedClientName] = useState([]);
+const [clientSearchInput, setClientSearchInput] = useState("");
+
+  const [billingData, setBillingData] = useState([]);
+  const [billingTotals, setBillingTotals] = useState({
+    fabricationUptoPreviousQty: 0,
+    fabricationUptoPreviousWeight: 0,
+    fabricationPresentQty: 0,
+    fabricationPresentWeight: 0,
+    fabricationCumulativeQty: 0,
+    fabricationCumulativeWeight: 0,
+    erectionUptoPreviousQty: 0,
+    erectionUptoPreviousWeight: 0,
+    erectionPresentQty: 0,
+    erectionPresentWeight: 0,
+    erectionCumulativeQty: 0,
+    erectionCumulativeWeight: 0,
+    alignmentUptoPreviousQty: 0,
+    alignmentUptoPreviousWeight: 0,
+    alignmentPresentQty: 0,
+    alignmentPresentWeight: 0,
+    alignmentCumulativeQty: 0,
+    alignmentCumulativeWeight: 0,
+  });
+
+  const [serviceDescDataModuleMap, setServiceDescDataModuleMap] = useState({});
+
+  const reportBoxes = [
+    {
+      id: "billing-reports",
+      title: "Billing Reports",
+      icon: <FaRupeeSign />,
+      color: "red",
+    },
+  ];
+
+
+
+  /* -------------------------- FETCH ALL CLIENTS (plant_location) -------------------------- */
+useEffect(() => {
+  const fetchClientNames = async () => {
+    try {
+      setLoading(true);
+      const response = await axios.get(`${Base_Billing_Report}/getDistinctPlantLocationsAsClients/details`);
+      const data = Array.isArray(response.data)
+        ? response.data.map(loc => ({ value: loc, label: loc }))
+        : [];
+      setClientNameOptions(data);
+      if (data.length === 0) {
+        toast.warn("No clients found");
+      }
+    } catch (error) {
+      toast.error("Error fetching clients: " + (error.response?.data?.message || error.message));
+      console.error("Clients Error:", error);
+    } finally {
+      setLoading(false);
+    }
+  };
+  fetchClientNames();
+}, []);
+
+/* -------------------------- FETCH WORK ORDERS BASED ON SELECTED CLIENTS -------------------------- */
+useEffect(() => {
+  const fetchWorkOrdersByClients = async () => {
+    if (selectedClientName.length === 0) {
+      setWorkOrderOptions([]);
+      setSelectedWorkOrder([]);
+      return;
+    }
+    try {
+      setLoading(true);
+      const promises = selectedClientName.map(client =>
+        axios.get(`${Base_Billing_Report}/getWorkOrdersByPlantLocation/details?plantLocation=${encodeURIComponent(client)}`)
+          .then(res => Array.isArray(res.data) ? res.data : [])
+          .catch(() => [])
+      );
+      const results = await Promise.all(promises);
+      const allWOs = results.flat();
+      const uniqueWOs = [...new Set(allWOs)];
+      const formatted = uniqueWOs.map(wo => ({ value: wo, label: wo }));
+      setWorkOrderOptions(formatted);
+    } catch (error) {
+      toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+      console.error("Work Orders Error:", error);
+      setWorkOrderOptions([]);
+    } finally {
+      setLoading(false);
+    }
+  };
+  fetchWorkOrdersByClients();
+}, [selectedClientName]);
+
+
+  /* --------------------------------------------------------------------- */
+  /* --------------------------  FETCH WORK ORDERS  ----------------------- */
+  /* --------------------------------------------------------------------- */
+  useEffect(() => {
+    const fetchWorkOrders = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${Base_Billing_Report}/getworkorder/number`);
+        const workOrders = Array.isArray(response.data)
+          ? response.data.map((wo) => ({
+              value: wo,
+              label: wo,
+            }))
+          : [];
+        setWorkOrderOptions(workOrders);
+        if (workOrders.length === 0) {
+          toast.warn("No work orders found in API response");
+        }
+      } catch (error) {
+        toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+        console.error("Work Orders Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWorkOrders();
+  }, [selectedReportId]);
+
+  /* --------------------------------------------------------------------- */
+  /* -------------------  FETCH PROJECT NAMES & ORDER IDs  ---------------- */
+  /* --------------------------------------------------------------------- */
+  useEffect(() => {
+    const fetchProjectNamesAndOrderIds = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const projectNames = new Set();
+          const orderIds = new Set();
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getworkorder/number/${encodeURIComponent(workOrder)}`
+            );
+            const department = response.data.department || response.data.project_name;
+            const orderId = response.data.order_id || response.data.orderId;
+            if (department) projectNames.add(department);
+            if (orderId) orderIds.add(orderId);
+          }
+          const filteredProjects = Array.from(projectNames).map((dept) => ({
+            value: dept,
+            label: dept,
+          }));
+          setProjectNameOptions(filteredProjects);
+          setSelectedProjectName(filteredProjects.map((p) => p.value));
+          if (filteredProjects.length === 0) {
+            toast.warn("No project names found for selected work orders");
+          }
+          fetchServiceDescriptions(Array.from(orderIds));
+        } catch (error) {
+          toast.error("Error fetching project names: " + (error.response?.data?.message || error.message));
+          console.error("Project Names Error:", error);
+          setProjectNameOptions([]);
+          setSelectedProjectName([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setProjectNameOptions([]);
+        setSelectedProjectName([]);
+        setServiceDescOptions([]);
+        setSelectedServiceDesc([]);
+        setServiceDescDataModuleMap({});
+      }
+    };
+    fetchProjectNamesAndOrderIds();
+  }, [selectedWorkOrder]);
+
+  /* --------------------------------------------------------------------- */
+  /* ----------------------  FETCH SERVICE DESCRIPTIONS  ------------------ */
+  /* --------------------------------------------------------------------- */
+  const fetchServiceDescriptions = async (orderIds) => {
+    try {
+      setLoading(true);
+      const serviceDescs = new Set();
+      const dataModuleMap = {};
+      for (const orderId of orderIds) {
+        const response = await axios.get(`${Base_Billing_Report}/getBitsLinesByOrderId/details`, {
+          params: { orderId },
+        });
+        const lines = Array.isArray(response.data) ? response.data : [];
+        lines.forEach((line) => {
+          if (line.serviceDesc && line.serviceDesc.trim() !== "") {
+            serviceDescs.add(line.serviceDesc);
+            dataModuleMap[line.serviceDesc] = line.dataModule || "Unknown";
+          }
+        });
+      }
+      const filteredServiceDescs = Array.from(serviceDescs)
+        .sort()
+        .map((desc) => ({
+          value: desc,
+          label: desc,
+        }));
+      setServiceDescOptions(filteredServiceDescs);
+      setSelectedServiceDesc(filteredServiceDescs.map((desc) => desc.value));
+      setServiceDescDataModuleMap(dataModuleMap);
+      if (filteredServiceDescs.length === 0) {
+        toast.warn("No service descriptions found for selected work orders");
+      }
+    } catch (error) {
+      toast.error("Error fetching service descriptions: " + (error.response?.data?.message || error.message));
+      console.error("Service Descriptions Error:", error);
+      setServiceDescOptions([]);
+      setSelectedServiceDesc([]);
+      setServiceDescDataModuleMap({});
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* -------------------  FETCH RA NUMBERS (ALL MODULES)  ----------------- */
+  /* --------------------------------------------------------------------- */
+  useEffect(() => {
+    const fetchRANumbersFromAll = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const raNumbers = new Set();
+
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(`${Base_Billing_Report}/getRaNumbersByWorkOrder/all`, {
+              params: { workOrder },
+            });
+            const raList = Array.isArray(response.data) ? response.data : [];
+            raList.forEach((ra) => raNumbers.add(ra));
+
+            const alignResp = await axios.get(
+              `${Base_Billing_Report}/alignment-production/report/ra-nos`,
+              { params: { workOrders: workOrder } }
+            );
+            const alignRaList = Array.isArray(alignResp.data) ? alignResp.data : [];
+            alignRaList.forEach((ra) => raNumbers.add(ra));
+          }
+
+          const filteredRANos = Array.from(raNumbers)
+            .sort((a, b) => {
+              const aNum = parseInt(a.replace("RA.", ""));
+              const bNum = parseInt(b.replace("RA.", ""));
+              return aNum - bNum;
+            })
+            .map((ra) => ({
+              value: ra,
+              label: ra,
+            }));
+          setRaNoOptions(filteredRANos);
+          setSelectedRANo([]);
+          if (filteredRANos.length === 0) {
+            toast.warn("No RA numbers found for selected work orders");
+          }
+        } catch (error) {
+          toast.error("Error fetching RA numbers: " + (error.response?.data?.message || error.message));
+          console.error("RA Numbers Error:", error);
+          setRaNoOptions([]);
+          setSelectedRANo([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setRaNoOptions([]);
+        setSelectedRANo([]);
+      }
+    };
+    fetchRANumbersFromAll();
+  }, [selectedWorkOrder]);
+
+  /* --------------------------------------------------------------------- */
+  /* --------------------------  FETCH ERECTION DATA  --------------------- */
+  /* --------------------------------------------------------------------- */
+  const fetchErectionData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/erection-production/report/erection-data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching erection data:", error);
+      toast.error("Failed to fetch erection data");
+      return [];
+    }
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* --------------------------  FETCH ALIGNMENT DATA  -------------------- */
+  /* --------------------------------------------------------------------- */
+  const fetchAlignmentData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/alignment-production/report/data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching alignment data:", error);
+      toast.error("Failed to fetch alignment data");
+      return [];
+    }
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* --------------------------  PROCESS BILLING DATA  -------------------- */
+  /* --------------------------------------------------------------------- */
+  const processBillingReportsData = async () => {
+    if (selectedWorkOrder.length === 0 || selectedRANo.length === 0 || selectedServiceDesc.length === 0) {
+      toast.error("Please select at least one Work Order, RA Number, and Service Description");
+      return;
+    }
+
+    try {
+      setTableLoading(true);
+
+      let allFabData = [];
+      let erectionData = [];
+      let alignmentData = [];
+      let raNumbersToFetch = [...selectedRANo];
+
+      const selectedRaNo = selectedRANo[0];
+      if (selectedRaNo !== "RA.01") {
+        const raNumber = parseInt(selectedRaNo.replace("RA.", ""));
+        raNumbersToFetch = Array.from({ length: raNumber }, (_, i) => `RA.${String(i + 1).padStart(2, "0")}`);
+      }
+
+      for (const workOrder of selectedWorkOrder) {
+        for (const raNo of raNumbersToFetch) {
+          try {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getRawFabricationDataByWorkOrderAndRaNo/details`,
+              { params: { workOrder, raNo } }
+            );
+            if (response.data.success && Array.isArray(response.data.data)) {
+              allFabData.push(...response.data.data);
+            }
+          } catch (error) {
+            console.error(`Error fetching fab data for WO: ${workOrder}, RA: ${raNo}`, error);
+          }
+        }
+      }
+
+      erectionData = await fetchErectionData(selectedWorkOrder, raNumbersToFetch);
+      setErectionRawData(erectionData);
+
+      alignmentData = await fetchAlignmentData(selectedWorkOrder, raNumbersToFetch);
+      setAlignmentRawData(alignmentData);
+
+      if (allFabData.length === 0 && erectionData.length === 0 && alignmentData.length === 0) {
+        toast.warn("No data found for selected filters");
+        setBillingData([]);
+        setShowTable(true);
+        return;
+      }
+
+      const fabGrouped = allFabData.reduce((acc, entry) => {
+        const drawingNo = entry.drawingNo || entry.drawing_no || "-";
+        const markNo = entry.markNo || entry.mark_no || "-";
+        const raNo = entry.raNo || entry.ra_no || "-";
+        const key = `${drawingNo}_${markNo}`;
+
+        if (!acc[key]) acc[key] = { drawingNo, markNo, raData: {} };
+        if (!acc[key].raData[raNo]) {
+          acc[key].raData[raNo] = {
+            totalItemWeight: 0,
+            markedQty: parseFloat(entry.markedQty || entry.marked_qty || 0),
+            totalMarkedWgt: 0,
+            entryCount: 0,
+          };
+        }
+        acc[key].raData[raNo].totalItemWeight += parseFloat(entry.totalItemWeight || entry.total_item_weight || 0);
+        acc[key].raData[raNo].totalMarkedWgt += parseFloat(entry.totalMarkedWgt || entry.total_marked_wgt || 0);
+        acc[key].raData[raNo].entryCount += 1;
+        return acc;
+      }, {});
+
+      const erectionGrouped = erectionData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const alignmentGrouped = alignmentData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const raNo = selectedRANo[0];
+      const raNumber = parseInt(raNo.replace("RA.", "")) || 1;
+
+      const allKeys = new Set([
+        ...Object.keys(fabGrouped),
+        ...Object.keys(erectionGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+        ...Object.keys(alignmentGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+      ]);
+
+      const finalData = [];
+      let index = 1;
+
+      for (const key of allKeys) {
+        const [drawingNo, markNo] = key.split("_");
+        const fab = fabGrouped[key] || { raData: {} };
+        const erecEntries = Object.values(erectionGrouped).filter(
+          e => e.drawingNo === drawingNo && e.markNo === markNo
+        );
+        const alignEntries = Object.values(alignmentGrouped).filter(
+          e => e.drawingNo === drawingNo && (e.markNo || e.mark_no) === markNo
+        );
+
+        let fabItemWeight = "0.000";
+        let fabUptoPrevQty = 0, fabUptoPrevWgt = 0;
+        let fabPresentQty = 0, fabPresentWgt = 0;
+
+        if (raNo === "RA.01") {
+          const fabRa = fab.raData[raNo] || {};
+          fabItemWeight = (fabRa.totalItemWeight || 0).toFixed(3);
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = (fabRa.totalMarkedWgt || 0);
+        } else {
+          for (const r in fab.raData) {
+            if (parseInt(r.replace("RA.", "")) < raNumber) {
+              fabUptoPrevQty += fab.raData[r].markedQty || 0;
+              fabUptoPrevWgt += parseFloat(fab.raData[r].totalMarkedWgt || 0);
+            }
+          }
+          const fabRa = fab.raData[raNo] || {};
+          fabItemWeight = (fabRa.totalItemWeight || 0).toFixed(3);
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = (fabRa.totalMarkedWgt || 0);
+        }
+
+        const presentErec = erecEntries.find(e => e.raNo === raNo);
+        const prevErec = erecEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+
+        const erecPresentQty = presentErec ? presentErec.markQty : 0;
+        const erecPresentWgt = presentErec ? (presentErec.totalMarkWeight || 0) : 0;
+
+        let erecUptoPrevQty = 0;
+        let erecUptoPrevWgt = 0;
+        prevErec.forEach(e => {
+          erecUptoPrevQty += e.markQty;
+          erecUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        const presentAlign = alignEntries.find(e => e.raNo === raNo);
+        const prevAlign = alignEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+
+        const alignPresentQty = presentAlign ? presentAlign.markQty : 0;
+        const alignPresentWgt = presentAlign ? (presentAlign.totalMarkWeight || 0) : 0;
+
+        let alignUptoPrevQty = 0;
+        let alignUptoPrevWgt = 0;
+        prevAlign.forEach(e => {
+          alignUptoPrevQty += e.markQty;
+          alignUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        // Convert individual weight to MT
+        const itemWeightMT = (parseFloat(fabItemWeight) / 1000).toFixed(3);
+
+        finalData.push({
+          sNo: index++,
+          drawingNo,
+          markNo,
+          itemWeight: itemWeightMT, // ← Now in MT
+          uptoPreviousQty: fabUptoPrevQty,
+          uptoPreviousTotalWgt: (fabUptoPrevWgt / 1000).toFixed(3),
+          presentQty: fabPresentQty,
+          presentTotalWgt: (fabPresentWgt / 1000).toFixed(3),
+          cumulativeQty: fabUptoPrevQty + fabPresentQty,
+          cumulativeTotalWgt: ((fabUptoPrevWgt + fabPresentWgt) / 1000).toFixed(3),
+
+          erectionUptoPreviousQty: erecUptoPrevQty,
+          erectionUptoPreviousTotalWgt: (erecUptoPrevWgt / 1000).toFixed(3),
+          erectionPresentQty: erecPresentQty,
+          erectionPresentTotalWgt: (erecPresentWgt / 1000).toFixed(3),
+          erectionCumulativeQty: erecUptoPrevQty + erecPresentQty,
+          erectionCumulativeTotalWgt: ((erecUptoPrevWgt + erecPresentWgt) / 1000).toFixed(3),
+
+          alignmentUptoPreviousQty: alignUptoPrevQty,
+          alignmentUptoPreviousTotalWgt: (alignUptoPrevWgt / 1000).toFixed(3),
+          alignmentPresentQty: alignPresentQty,
+          alignmentPresentTotalWgt: (alignPresentWgt / 1000).toFixed(3),
+          alignmentCumulativeQty: alignUptoPrevQty + alignPresentQty,
+          alignmentCumulativeTotalWgt: ((alignUptoPrevWgt + alignPresentWgt) / 1000).toFixed(3),
+
+          raNo
+        });
+      }
+
+      const totals = finalData.reduce((acc, r) => ({
+        ...acc,
+        fabricationUptoPreviousQty: acc.fabricationUptoPreviousQty + r.uptoPreviousQty,
+        fabricationUptoPreviousWeight: acc.fabricationUptoPreviousWeight + parseFloat(r.uptoPreviousTotalWgt),
+        fabricationPresentQty: acc.fabricationPresentQty + r.presentQty,
+        fabricationPresentWeight: acc.fabricationPresentWeight + parseFloat(r.presentTotalWgt),
+        fabricationCumulativeQty: acc.fabricationCumulativeQty + r.cumulativeQty,
+        fabricationCumulativeWeight: acc.fabricationCumulativeWeight + parseFloat(r.cumulativeTotalWgt),
+
+        erectionUptoPreviousQty: acc.erectionUptoPreviousQty + r.erectionUptoPreviousQty,
+        erectionUptoPreviousWeight: acc.erectionUptoPreviousWeight + parseFloat(r.erectionUptoPreviousTotalWgt),
+        erectionPresentQty: acc.erectionPresentQty + r.erectionPresentQty,
+        erectionPresentWeight: acc.erectionPresentWeight + parseFloat(r.erectionPresentTotalWgt),
+        erectionCumulativeQty: acc.erectionCumulativeQty + r.erectionCumulativeQty,
+        erectionCumulativeWeight: acc.erectionCumulativeWeight + parseFloat(r.erectionCumulativeTotalWgt),
+
+        alignmentUptoPreviousQty: acc.alignmentUptoPreviousQty + r.alignmentUptoPreviousQty,
+        alignmentUptoPreviousWeight: acc.alignmentUptoPreviousWeight + parseFloat(r.alignmentUptoPreviousTotalWgt),
+        alignmentPresentQty: acc.alignmentPresentQty + r.alignmentPresentQty,
+        alignmentPresentWeight: acc.alignmentPresentWeight + parseFloat(r.alignmentPresentTotalWgt),
+        alignmentCumulativeQty: acc.alignmentCumulativeQty + r.alignmentCumulativeQty,
+        alignmentCumulativeWeight: acc.alignmentCumulativeWeight + parseFloat(r.alignmentCumulativeTotalWgt),
+      }), {
+        fabricationUptoPreviousQty: 0, fabricationUptoPreviousWeight: 0,
+        fabricationPresentQty: 0, fabricationPresentWeight: 0,
+        fabricationCumulativeQty: 0, fabricationCumulativeWeight: 0,
+        erectionUptoPreviousQty: 0, erectionUptoPreviousWeight: 0,
+        erectionPresentQty: 0, erectionPresentWeight: 0,
+        erectionCumulativeQty: 0, erectionCumulativeWeight: 0,
+        alignmentUptoPreviousQty: 0, alignmentUptoPreviousWeight: 0,
+        alignmentPresentQty: 0, alignmentPresentWeight: 0,
+        alignmentCumulativeQty: 0, alignmentCumulativeWeight: 0,
+      });
+
+      setBillingData(finalData);
+      setBillingTotals(totals);
+      setShowTable(true);
+    } catch (error) {
+      toast.error("Error processing data: " + (error.response?.data?.message || error.message));
+      setBillingData([]);
+      setShowTable(true);
+    } finally {
+      setTableLoading(false);
+    }
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* ---------------------------  RESET STATES  --------------------------- */
+  /* --------------------------------------------------------------------- */
+  const resetAllStates = () => {
+    setSelectedClientName([]);
+    setSelectedWorkOrder([]);
+    setSelectedProjectName([]);
+    setSelectedRANo([]);
+    setSelectedServiceDesc([]);
+    setBillingData([]);
+    setErectionRawData([]);
+    setAlignmentRawData([]);
+    setBillingTotals({
+      fabricationUptoPreviousQty: 0, fabricationUptoPreviousWeight: 0,
+      fabricationPresentQty: 0, fabricationPresentWeight: 0,
+      fabricationCumulativeQty: 0, fabricationCumulativeWeight: 0,
+      erectionUptoPreviousQty: 0, erectionUptoPreviousWeight: 0,
+      erectionPresentQty: 0, erectionPresentWeight: 0,
+      erectionCumulativeQty: 0, erectionCumulativeWeight: 0,
+      alignmentUptoPreviousQty: 0, alignmentUptoPreviousWeight: 0,
+      alignmentPresentQty: 0, alignmentPresentWeight: 0,
+      alignmentCumulativeQty: 0, alignmentCumulativeWeight: 0,
+    });
+    setWorkOrderSearchInput("");
+    setProjectSearchInput("");
+    setRaNoSearchInput("");
+    setServiceDescSearchInput("");
+    setOpenDropdown(null);
+    setShowPreview(false);
+    
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* -----------------------  MULTI-SELECT HANDLERS  ---------------------- */
+  /* --------------------------------------------------------------------- */
+  const handleMultiSelectChange = (value, currentValues, setter, type) => {
+    const options = getOptionsForDropdown(type);
+    if (value === "select-all") {
+      if (currentValues.length === options.length) {
+        setter([]);
+      } else {
+        setter(options.map((opt) => opt.value));
+      }
+    } else {
+      const newValues = currentValues.includes(value)
+        ? currentValues.filter((v) => v !== value)
+        : [...currentValues, value];
+      setter(newValues);
+    }
+  };
+
+  const getOptionsForDropdown = (type) => {
+  switch (type) {
+    case "client":
+      return clientNameOptions.filter((option) =>
+        option.label.toLowerCase().includes(clientSearchInput.toLowerCase())
+      );
+    case "workOrder":
+      return workOrderOptions.filter((option) =>
+        option.label.toLowerCase().includes(workOrderSearchInput.toLowerCase())
+      );
+    case "project":
+      return projectNameOptions.filter((option) =>
+        option.label.toLowerCase().includes(projectSearchInput.toLowerCase())
+      );
+    case "ra":
+      return raNoOptions.filter((option) =>
+        option.label.toLowerCase().includes(raNoSearchInput.toLowerCase())
+      );
+    case "serviceDesc":
+      return serviceDescOptions.filter((option) =>
+        option.label.toLowerCase().includes(serviceDescSearchInput.toLowerCase())
+      );
+    default:
+      return [];
+  }
+};
+  const handleShowTable = () => {
+    if (selectedClientName.length === 0 || selectedWorkOrder.length === 0 || selectedProjectName.length === 0 || selectedRANo.length === 0 || selectedServiceDesc.length === 0) {
+  toast.error("Please select at least one Client Name, Work Order, Project Name, RA Number, and Service Description");
+  return;
+}
+    processBillingReportsData();
+  };
+
+  const handleClearSearch = () => {
+    setShowTable(false);
+    resetAllStates();
+    setTableLoading(false);
+  };
+
+ const canShowSearchButton = () => {
+  return selectedClientName.length > 0 && selectedWorkOrder.length > 0 && selectedProjectName.length > 0 && selectedRANo.length > 0 && selectedServiceDesc.length > 0;
+};
+
+  const getActiveFilters = () => {
+    const filters = [];
+    if (selectedClientName.length > 0) filters.push({ label: "Client Name", value: selectedClientName.join(", ") });
+    if (selectedWorkOrder.length > 0) filters.push({ label: "Work Order", value: selectedWorkOrder.join(", ") });
+    if (selectedProjectName.length > 0) filters.push({ label: "Project Name", value: selectedProjectName.join(", ") });
+    if (selectedRANo.length > 0) filters.push({ label: "RA No", value: selectedRANo.join(", ") });
+    if (selectedServiceDesc.length > 0) filters.push({ label: "Service Description", value: selectedServiceDesc.join(", ") });
+    return filters;
+  };
+
+  /* --------------------------------------------------------------------- */
+  /* -----------------------------  DOWNLOAD  ----------------------------- */
+  /* --------------------------------------------------------------------- */
+  const handleDownload = () => {
+    const htmlContent = generateReportHTML();
+    const blob = new Blob([htmlContent], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Billing-Report-${new Date().toISOString().split("T")[0]}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const getServiceDescriptionsByModule = () => {
+    const fabricationDescs = [];
+    const erectionDescs = [];
+    const alignmentDescs = [];
+
+    selectedServiceDesc.forEach((desc) => {
+      const module = serviceDescDataModuleMap[desc]?.toLowerCase();
+      if (module === "fabrication") fabricationDescs.push(desc);
+      else if (module === "erection") erectionDescs.push(desc);
+      else if (module === "alignment") alignmentDescs.push(desc);
+    });
+
+    return { fabricationDescs, erectionDescs, alignmentDescs };
+  };
+
+  const generateReportHTML = () => {
+    const { fabricationDescs, erectionDescs, alignmentDescs } = getServiceDescriptionsByModule();
+
+    return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: white; color: #000; }
+        .report-header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #0ea5e9; padding-bottom: 20px; }
+        .report-title { font-size: 28px; font-weight: 800; color: #1f2937; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 2px; }
+        .report-subtitle { font-size: 18px; color: #6b7280; margin: 0; font-weight: 600; }
+        .project-info { margin-bottom: 30px; background: #f9fafb; padding: 20px; border-radius: 8px; border: 2px solid #e5e7eb; }
+        .info-row { display: flex; margin-bottom: 12px; align-items: center; font-size: 14px; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { font-weight: 700; color: #1f2937; min-width: 180px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px; }
+        .info-value { color: #374151; font-weight: 600; flex: 1; }
+        .table-container { overflow-x: auto; margin-bottom: 30px; border-radius: 8px; border: 2px solid #e5e7eb; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; min-width: 1600px; background: white; font-size: 12px; }
+        th { background: linear-gradient(135deg, #1f2937, #111827); color: white; padding: 6px 3px; text-align: center; border: 1px solid #374151; font-weight: 600; font-size: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .billing-subheader-row th { background: #f8fafc; color: #1e293b; font-size: 8px; }
+        td { padding: 8px 4px; border: 1px solid #e5e7eb; font-size: 11px; text-align: center; white-space: nowrap; font-weight: 500; }
+        .total-row { background: #f3f4f6; font-weight: bold; border-top: 3px solid #0ea5e9; }
+        .total-row td { font-size: 12px; color: #0ea5e9; }
+        .signature-section { text-align: center; margin-top: 50px; border-top: 3px solid #0ea5e9; padding-top: 30px; }
+        .company-name { font-size: 18px; font-weight: 700; color: #1f2937; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; }
+        .signature-line { margin: 40px auto 10px auto; border-bottom: 2px solid #1f2937; width: 200px; }
+        .signature-text { font-size: 14px; color: #6b7280; font-style: italic; font-weight: 500; }
+        @media print { body { margin: 0; } .table-container { box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <h1 class="report-title">BILLING REPORT</h1>
+        <p class="report-subtitle">Bellary Infrastructure Pvt Ltd</p>
+    </div>
+    <div class="project-info">
+        ${getActiveFilters()
+          .map(
+            (filter) => `
+            <div class="info-row">
+                <span class="info-label">${filter.label}:</span>
+                <span class="info-value">${filter.value}</span>
+            </div>
+        `
+          )
+          .join("")}
+        <div class="info-row">
+            <span class="info-label">Date:</span>
+            <span class="info-value">${new Date().toISOString().split("T")[0]}</span>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th colSpan="4">DESCRIPTION</th>
+                    ${fabricationDescs
+                      .map(
+                        (desc) => `
+                        <th colSpan="7">${desc.toUpperCase()}</th>
+                    `
+                      )
+                      .join("")}
+                    ${erectionDescs
+                      .map(
+                        (desc) => `
+                        <th colSpan="7">${desc.toUpperCase()}</th>
+                    `
+                      )
+                      .join("")}
+                    ${alignmentDescs
+                      .map(
+                        (desc) => `
+                        <th colSpan="7">${desc.toUpperCase()}</th>
+                    `
+                      )
+                      .join("")}
+                </tr>
+                <tr>
+                    <th rowSpan="2">S No</th>
+                    <th rowSpan="2">Drawing No</th>
+                    <th rowSpan="2">Mark No</th>
+                    <th rowSpan="2">Indv Wgt  </th>
+                    ${[...fabricationDescs, ...erectionDescs, ...alignmentDescs]
+                      .map(
+                        () => `
+                        <th colSpan="2">Upto Previous</th>
+                        <th colSpan="2">Present</th>
+                        <th colSpan="2">Cumulative</th>
+                        <th rowSpan="2">RA NO</th>
+                    `
+                      )
+                      .join("")}
+                </tr>
+                <tr class="billing-subheader-row">
+                    ${[...fabricationDescs, ...erectionDescs, ...alignmentDescs]
+                      .map(
+                        () => `
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                    `
+                      )
+                      .join("")}
+                </tr>
+            </thead>
+            <tbody>
+                ${billingData.length > 0
+                  ? billingData
+                      .map(
+                        (row) => `
+                    <tr>
+                        <td>${row.sNo}</td>
+                        <td>${row.drawingNo || "-"}</td>
+                        <td>${row.markNo || "-"}</td>
+                        <td>${row.itemWeight}</td>
+                        ${fabricationDescs
+                          .map(
+                            () => `
+                            <td>${row.uptoPreviousQty}</td>
+                            <td>${row.uptoPreviousTotalWgt}</td>
+                            <td>${row.presentQty}</td>
+                            <td>${row.presentTotalWgt}</td>
+                            <td>${row.cumulativeQty}</td>
+                            <td>${row.cumulativeTotalWgt}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `
+                          )
+                          .join("")}
+                        ${erectionDescs
+                          .map(
+                            () => `
+                            <td>${row.erectionUptoPreviousQty}</td>
+                            <td>${row.erectionUptoPreviousTotalWgt}</td>
+                            <td>${row.erectionPresentQty}</td>
+                            <td>${row.erectionPresentTotalWgt}</td>
+                            <td>${row.erectionCumulativeQty}</td>
+                            <td>${row.erectionCumulativeTotalWgt}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `
+                          )
+                          .join("")}
+                        ${alignmentDescs
+                          .map(
+                            () => `
+                            <td>${row.alignmentUptoPreviousQty}</td>
+                            <td>${row.alignmentUptoPreviousTotalWgt}</td>
+                            <td>${row.alignmentPresentQty}</td>
+                            <td>${row.alignmentPresentTotalWgt}</td>
+                            <td>${row.alignmentCumulativeQty}</td>
+                            <td>${row.alignmentCumulativeTotalWgt}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `
+                          )
+                          .join("")}
+                    </tr>
+                `
+                      )
+                      .join("") +
+                    `
+                    <tr class="total-row">
+                        <td colspan="4" style="text-align: right; padding: 15px; font-size: 14px; font-weight: bold;">TOTAL:</td>
+                        ${fabricationDescs
+                          .map(
+                            () => `
+                            <td>${billingTotals.fabricationUptoPreviousQty || 0}</td>
+                            <td>${billingTotals.fabricationUptoPreviousWeight.toFixed(3)}</td>
+                            <td>${billingTotals.fabricationPresentQty}</td>
+                            <td>${billingTotals.fabricationPresentWeight.toFixed(3)}</td>
+                            <td>${billingTotals.fabricationCumulativeQty}</td>
+                            <td>${billingTotals.fabricationCumulativeWeight.toFixed(3)}</td>
+                            <td>-</td>
+                        `
+                          )
+                          .join("")}
+                        ${erectionDescs
+                          .map(
+                            () => `
+                            <td>${billingTotals.erectionUptoPreviousQty || 0}</td>
+                            <td>${billingTotals.erectionUptoPreviousWeight.toFixed(3)}</td>
+                            <td>${billingTotals.erectionPresentQty}</td>
+                            <td>${billingTotals.erectionPresentWeight.toFixed(3)}</td>
+                            <td>${billingTotals.erectionCumulativeQty}</td>
+                            <td>${billingTotals.erectionCumulativeWeight.toFixed(3)}</td>
+                            <td>-</td>
+                        `
+                          )
+                          .join("")}
+                        ${alignmentDescs
+                          .map(
+                            () => `
+                            <td>${billingTotals.alignmentUptoPreviousQty || 0}</td>
+                            <td>${billingTotals.alignmentUptoPreviousWeight.toFixed(3)}</td>
+                            <td>${billingTotals.alignmentPresentQty}</td>
+                            <td>${billingTotals.alignmentPresentWeight.toFixed(3)}</td>
+                            <td>${billingTotals.alignmentCumulativeQty}</td>
+                            <td>${billingTotals.alignmentCumulativeWeight.toFixed(3)}</td>
+                            <td>-</td>
+                        `
+                          )
+                          .join("")}
+                    </tr>
+                `
+                  : `
+                    <tr>
+                        <td colspan="${
+                          4 +
+                          fabricationDescs.length * 7 +
+                          erectionDescs.length * 7 +
+                          alignmentDescs.length * 7
+                        }" style="text-align: center; padding: 40px; color: #6b7280;">No data available</td>
+                    </tr>
+                `}
+            </tbody>
+        </table>
+    </div>
+    <div class="signature-section">
+        <div class="company-name">For Bellary Infrastructure Pvt Ltd</div>
+        <div class="signature-line"></div>
+        <div class="signature-text">Authorized Signature</div>
+    </div>
+</body>
+</html>
+    `;
+  };
+
+  const PreviewModal = () => {
+    const { fabricationDescs, erectionDescs, alignmentDescs } = getServiceDescriptionsByModule();
+
+    return (
+      <div className="billing_lotus_preview_terran">
+        <div className="billing_lotus_preview_content_terran">
+          <div className="billing_lotus_preview_header_terran">
+            <h3 className="billing_lotus_preview_title_terran">Billing Report - Preview</h3>
+            <div style={{ display: "flex", gap: "8px" }}>
+              <button className="billing_lotus_preview_download_terran" onClick={handleDownload}>
+                <Download size={14} /> Download
+              </button>
+              <button className="billing_lotus_preview_close_terran" onClick={() => setShowPreview(false)}>
+                ×
+              </button>
+            </div>
+          </div>
+          <div className="billing_lotus_preview_inner_terran">
+            <div className="billing_lotus_preview_report_header_terran">
+              <h1 className="billing_lotus_preview_report_title_terran">BILLING REPORT</h1>
+              <p className="billing_lotus_preview_report_subtitle_terran">Bellary Infrastructure Pvt Ltd</p>
+            </div>
+            <div className="billing_lotus_preview_project_info_terran">
+              {getActiveFilters().map((filter, index) => (
+                <div key={index} className="billing_lotus_preview_info_row_terran">
+                  <span className="billing_lotus_preview_info_label_terran">{filter.label}:</span>
+                  <span className="billing_lotus_preview_info_value_terran">{filter.value}</span>
+                </div>
+              ))}
+              <div className="billing_lotus_preview_info_row_terran">
+                <span className="billing_lotus_preview_info_label_terran">Date:</span>
+                <span className="billing_lotus_preview_info_value_terran">
+                  {new Date().toISOString().split("T")[0]}
+                </span>
+              </div>
+            </div>
+            <div className="billing_lotus_preview_table_container_terran">
+              <table className="billing_lotus_preview_table_terran">
+                <thead>
+                  <tr>
+                    <th colSpan="4">DESCRIPTION</th>
+                    {fabricationDescs.map((desc) => (
+                      <th colSpan="7" key={`fab-${desc}`}>
+                        {desc.toUpperCase()}
+                      </th>
+                    ))}
+                    {erectionDescs.map((desc) => (
+                      <th colSpan="7" key={`erection-${desc}`}>
+                        {desc.toUpperCase()}
+                      </th>
+                    ))}
+                    {alignmentDescs.map((desc) => (
+                      <th colSpan="7" key={`alignment-${desc}`}>
+                        {desc.toUpperCase()}
+                      </th>
+                    ))}
+                  </tr>
+                  <tr>
+                    <th rowSpan="2">S No</th>
+                    <th rowSpan="2">Drawing No</th>
+                    <th rowSpan="2">Mark No</th>
+                    <th rowSpan="2">Indv Wgt  </th>
+                    {[...fabricationDescs, ...erectionDescs, ...alignmentDescs].map(() => (
+                      <>
+                        <th colSpan="2">Upto Previous</th>
+                        <th colSpan="2">Present</th>
+                        <th colSpan="2">Cumulative</th>
+                        <th rowSpan="2">RA NO</th>
+                      </>
+                    ))}
+                  </tr>
+                  <tr className="billing-subheader-row">
+                    {[...fabricationDescs, ...erectionDescs, ...alignmentDescs].map(() => (
+                      <>
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                        <th>Qty</th>
+                        <th>Total Wgt  </th>
+                      </>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {billingData.length > 0 ? (
+                    <>
+                      {billingData.map((row) => (
+                        <tr key={row.sNo} className="billing-data-row">
+                          <td>{row.sNo}</td>
+                          <td>{row.drawingNo || "-"}</td>
+                          <td>{row.markNo || "-"}</td>
+                          <td>{row.itemWeight}</td>
+                          {fabricationDescs.map(() => (
+                            <>
+                              <td>{row.uptoPreviousQty}</td>
+                              <td>{row.uptoPreviousTotalWgt}</td>
+                              <td>{row.presentQty}</td>
+                              <td>{row.presentTotalWgt}</td>
+                              <td>{row.cumulativeQty}</td>
+                              <td>{row.cumulativeTotalWgt}</td>
+                              <td>{row.raNo || "-"}</td>
+                            </>
+                          ))}
+                          {erectionDescs.map(() => (
+                            <>
+                              <td>{row.erectionUptoPreviousQty}</td>
+                              <td>{row.erectionUptoPreviousTotalWgt}</td>
+                              <td>{row.erectionPresentQty}</td>
+                              <td>{row.erectionPresentTotalWgt}</td>
+                              <td>{row.erectionCumulativeQty}</td>
+                              <td>{row.erectionCumulativeTotalWgt}</td>
+                              <td>{row.raNo || "-"}</td>
+                            </>
+                          ))}
+                          {alignmentDescs.map(() => (
+                            <>
+                              <td>{row.alignmentUptoPreviousQty}</td>
+                              <td>{row.alignmentUptoPreviousTotalWgt}</td>
+                              <td>{row.alignmentPresentQty}</td>
+                              <td>{row.alignmentPresentTotalWgt}</td>
+                              <td>{row.alignmentCumulativeQty}</td>
+                              <td>{row.alignmentCumulativeTotalWgt}</td>
+                              <td>{row.raNo || "-"}</td>
+                            </>
+                          ))}
+                        </tr>
+                      ))}
+                      <tr className="billing-total-row">
+                        <td colSpan="4">
+                          <strong>TOTAL</strong>
+                        </td>
+                        {fabricationDescs.map(() => (
+                          <>
+                            <td>
+                              <strong>{billingTotals.fabricationUptoPreviousQty || 0}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.fabricationUptoPreviousWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.fabricationPresentQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.fabricationPresentWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.fabricationCumulativeQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.fabricationCumulativeWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>-</td>
+                          </>
+                        ))}
+                        {erectionDescs.map(() => (
+                          <>
+                            <td>
+                              <strong>{billingTotals.erectionUptoPreviousQty || 0}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.erectionUptoPreviousWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.erectionPresentQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.erectionPresentWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.erectionCumulativeQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.erectionCumulativeWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>-</td>
+                          </>
+                        ))}
+                        {alignmentDescs.map(() => (
+                          <>
+                            <td>
+                              <strong>{billingTotals.alignmentUptoPreviousQty || 0}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.alignmentUptoPreviousWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.alignmentPresentQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.alignmentPresentWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.alignmentCumulativeQty}</strong>
+                            </td>
+                            <td>
+                              <strong>{billingTotals.alignmentCumulativeWeight.toFixed(3)}</strong>
+                            </td>
+                            <td>-</td>
+                          </>
+                        ))}
+                      </tr>
+                    </>
+                  ) : (
+                    <tr>
+                      <td
+                        colSpan={
+                          4 +
+                          fabricationDescs.length * 7 +
+                          erectionDescs.length * 7 +
+                          alignmentDescs.length * 7
+                        }
+                        className="billing_lotus_panda_terran"
+                      >
+                        <div className="billing_lotus_flamingo_terran">
+                          <Calendar className="billing_lotus_peacock_terran" />
+                          <span>No data available. Please check your selections and try again.</span>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+            <div className="billing_lotus_preview_signature_terran">
+              <div className="billing_lotus_preview_signature_company_terran">
+                For Bellary Infrastructure Pvt Ltd
+              </div>
+              <div className="billing_lotus_preview_signature_line_terran"></div>
+              <div className="billing_lotus_preview_signature_text_terran">Authorized Signature</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  return (
+    <div className="billing_lotus_tiger_terran">
+      <div className="billing_lotus_deer_terran">
+        <div className="billing_lotus_panther_terran">
+          <button className="billing_lotus_fox_terran" onClick={onBack}>
+            <ArrowLeft size={20} style={{ color: "#000000" }} />
+            <span style={{ color: "#000000" }}>Back to Reports</span>
+          </button>
+          <div className="billing_lotus_bear_terran">
+            <div className={`billing_lotus_wolf_terran ${reportBoxes[0]?.color}`}>
+              {reportBoxes[0]?.icon}
+            </div>
+            <h2>{reportBoxes[0]?.title}</h2>
+          </div>
+        </div>
+
+
+
+ 
+
+
+        <div className="billing_lotus_lion_terran">
+        
+          <div className="billing_lotus_zebra_terran">
+          <div className="billing_lotus_giraffe_terran">
+  <label htmlFor="clientName">Select Client Name</label>
+  <div className="billing_lotus_monkey_terran">
+    <div
+      className="billing_lotus_cheetah_terran"
+      onClick={(e) => {
+        e.stopPropagation();
+        setOpenDropdown(openDropdown === "client" ? null : "client");
+      }}
+    >
+      {selectedClientName.length === 0 ? "Choose client name..." : `${selectedClientName.length} selected`}
+      <ChevronDown className="billing_lotus_snake_terran" />
+    </div>
+    {openDropdown === "client" && (
+      <div className="billing_lotus_leopard_terran">
+        <div className="billing_lotus_hawk_terran">
+          <input
+            type="text"
+            placeholder="Search clients..."
+            value={clientSearchInput}
+            onChange={(e) => setClientSearchInput(e.target.value)}
+            onClick={(e) => e.stopPropagation()}
+            className="billing_lotus_eagle_terran"
+          />
+        </div>
+        <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+          <input
+            type="checkbox"
+            checked={selectedClientName.length === clientNameOptions.filter(opt =>
+              opt.label.toLowerCase().includes(clientSearchInput.toLowerCase())
+            ).length}
+            onChange={(e) => {
+              e.stopPropagation();
+              const filtered = clientNameOptions.filter(opt =>
+                opt.label.toLowerCase().includes(clientSearchInput.toLowerCase())
+              );
+              if (selectedClientName.length === filtered.length) {
+                setSelectedClientName([]);
+              } else {
+                setSelectedClientName(filtered.map(o => o.value));
+              }
+            }}
+          />
+          <span>Select All</span>
+        </label>
+        {clientNameOptions
+          .filter(opt => opt.label.toLowerCase().includes(clientSearchInput.toLowerCase()))
+          .map((option) => (
+            <label
+              key={option.value}
+              className="billing_lotus_jaguar_terran"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <input
+                type="checkbox"
+                checked={selectedClientName.includes(option.value)}
+                onChange={(e) => {
+                  e.stopPropagation();
+                  handleMultiSelectChange(option.value, selectedClientName, setSelectedClientName, "client");
+                }}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        {clientNameOptions.length === 0 && (
+          <div className="billing_lotus_owl_terran">No clients found</div>
+        )}
+      </div>
+    )}
+  </div>
+</div>
+            <div className="billing_lotus_giraffe_terran" ref={workOrderDropdownRef}>
+              <label htmlFor="workOrder">Select Work Order</label>
+              <div className="billing_lotus_monkey_terran">
+                <div
+                  className="billing_lotus_cheetah_terran"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenDropdown(openDropdown === "workOrder" ? null : "workOrder");
+                  }}
+                >
+                  {selectedWorkOrder.length === 0 ? "Choose work order..." : `${selectedWorkOrder.length} selected`}
+                  <ChevronDown className="billing_lotus_snake_terran" />
+                </div>
+                {openDropdown === "workOrder" && (
+                  <div className="billing_lotus_leopard_terran">
+                    <div className="billing_lotus_hawk_terran">
+                      <input
+                        type="text"
+                        placeholder="Search work orders..."
+                        value={workOrderSearchInput}
+                        onChange={(e) => setWorkOrderSearchInput(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="billing_lotus_eagle_terran"
+                      />
+                    </div>
+                    <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={selectedWorkOrder.length === getOptionsForDropdown("workOrder").length}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          handleMultiSelectChange("select-all", selectedWorkOrder, setSelectedWorkOrder, "workOrder");
+                        }}
+                      />
+                      <span>Select All</span>
+                    </label>
+                    {getOptionsForDropdown("workOrder").map((option) => (
+                      <label
+                        key={option.value}
+                        className="billing_lotus_jaguar_terran"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedWorkOrder.includes(option.value)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            handleMultiSelectChange(option.value, selectedWorkOrder, setSelectedWorkOrder, "workOrder");
+                          }}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                    {getOptionsForDropdown("workOrder").length === 0 && (
+                      <div className="billing_lotus_owl_terran">No work orders found</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="billing_lotus_giraffe_terran" ref={projectDropdownRef}>
+              <label htmlFor="projectName">Select Project Name</label>
+              <div className="billing_lotus_monkey_terran">
+                <div
+                  className="billing_lotus_cheetah_terran"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenDropdown(openDropdown === "project" ? null : "project");
+                  }}
+                >
+                  {selectedProjectName.length === 0 ? "Choose project..." : `${selectedProjectName.length} selected`}
+                  <ChevronDown className="billing_lotus_snake_terran" />
+                </div>
+                {openDropdown === "project" && (
+                  <div className="billing_lotus_leopard_terran">
+                    <div className="billing_lotus_hawk_terran">
+                      <input
+                        type="text"
+                        placeholder="Search projects..."
+                        value={projectSearchInput}
+                        onChange={(e) => setProjectSearchInput(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="billing_lotus_eagle_terran"
+                      />
+                    </div>
+                    <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={selectedProjectName.length === getOptionsForDropdown("project").length}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          handleMultiSelectChange("select-all", selectedProjectName, setSelectedProjectName, "project");
+                        }}
+                      />
+                      <span>Select All</span>
+                    </label>
+                    {getOptionsForDropdown("project").map((option) => (
+                      <label
+                        key={option.value}
+                        className="billing_lotus_jaguar_terran"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedProjectName.includes(option.value)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            handleMultiSelectChange(option.value, selectedProjectName, setSelectedProjectName, "project");
+                          }}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                    {getOptionsForDropdown("project").length === 0 && (
+                      <div className="billing_lotus_owl_terran">No projects found</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="billing_lotus_giraffe_terran" ref={serviceDescDropdownRef}>
+              <label htmlFor="serviceDesc">Select Service Description</label>
+              <div className="billing_lotus_monkey_terran">
+                <div
+                  className="billing_lotus_cheetah_terran"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenDropdown(openDropdown === "serviceDesc" ? null : "serviceDesc");
+                  }}
+                >
+                  {selectedServiceDesc.length === 0 ? "Choose service description..." : `${selectedServiceDesc.length} selected`}
+                  <ChevronDown className="billing_lotus_snake_terran" />
+                </div>
+                {openDropdown === "serviceDesc" && (
+                  <div className="billing_lotus_leopard_terran">
+                    <div className="billing_lotus_hawk_terran">
+                      <input
+                        type="text"
+                        placeholder="Search service descriptions..."
+                        value={serviceDescSearchInput}
+                        onChange={(e) => setServiceDescSearchInput(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="billing_lotus_eagle_terran"
+                      />
+                    </div>
+                    <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={selectedServiceDesc.length === getOptionsForDropdown("serviceDesc").length}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          handleMultiSelectChange("select-all", selectedServiceDesc, setSelectedServiceDesc, "serviceDesc");
+                        }}
+                      />
+                      <span>Select All</span>
+                    </label>
+                    {getOptionsForDropdown("serviceDesc").map((option) => (
+                      <label
+                        key={option.value}
+                        className="billing_lotus_jaguar_terran"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedServiceDesc.includes(option.value)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            handleMultiSelectChange(option.value, selectedServiceDesc, setSelectedServiceDesc, "serviceDesc");
+                          }}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                    {getOptionsForDropdown("serviceDesc").length === 0 && (
+                      <div className="billing_lotus_owl_terran">No service descriptions found</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="billing_lotus_giraffe_terran" ref={raNoDropdownRef}>
+              <label htmlFor="raNo">Select RA No</label>
+              <div className="billing_lotus_monkey_terran">
+                <div
+                  className="billing_lotus_cheetah_terran"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setOpenDropdown(openDropdown === "ra" ? null : "ra");
+                  }}
+                >
+                  {selectedRANo.length === 0 ? "Choose RA No..." : `${selectedRANo.length} selected`}
+                  <ChevronDown className="billing_lotus_snake_terran" />
+                </div>
+                {openDropdown === "ra" && (
+                  <div className="billing_lotus_leopard_terran">
+                    <div className="billing_lotus_hawk_terran">
+                      <input
+                        type="text"
+                        placeholder="Search RA numbers..."
+                        value={raNoSearchInput}
+                        onChange={(e) => setRaNoSearchInput(e.target.value)}
+                        onClick={(e) => e.stopPropagation()}
+                        className="billing_lotus_eagle_terran"
+                      />
+                    </div>
+                    <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={selectedRANo.length === getOptionsForDropdown("ra").length}
+                        onChange={(e) => {
+                          e.stopPropagation();
+                          handleMultiSelectChange("select-all", selectedRANo, setSelectedRANo, "ra");
+                        }}
+                      />
+                      <span>Select All</span>
+                    </label>
+                    {getOptionsForDropdown("ra").map((option) => (
+                      <label
+                        key={option.value}
+                        className="billing_lotus_jaguar_terran"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={selectedRANo.includes(option.value)}
+                          onChange={(e) => {
+                            e.stopPropagation();
+                            handleMultiSelectChange(option.value, selectedRANo, setSelectedRANo, "ra");
+                          }}
+                        />
+                        <span>{option.label}</span>
+                      </label>
+                    ))}
+                    {getOptionsForDropdown("ra").length === 0 && (
+                      <div className="billing_lotus_owl_terran">No RA numbers found</div>
+                    )}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            <div className="billing_lotus_crocodile_terran">
+              {canShowSearchButton() && (
+                <button className="billing_lotus_rhino_terran" onClick={handleShowTable}>
+                  <Search size={14} />
+                  Search
+                </button>
+              )}
+              {showTable && (
+                <>
+                  <button className="billing_lotus_hippo_terran" onClick={handleClearSearch}>
+                    <X size={14} />
+                    Clear
+                  </button>
+                  {billingData.length > 0 && (
+                    <button className="billing_lotus_kangaroo_terran" onClick={() => setShowPreview(true)}>
+                      <Eye size={14} />
+                      Preview
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+
+          {showTable && getActiveFilters().length > 0 && (
+            <div className="billing_lotus_wolverine_terran">
+              <div className="billing_lotus_eagle_terran_filters">
+                <Filter size={16} />
+                <span>Active Filters</span>
+              </div>
+              <div className="billing_lotus_hawk_terran_filters">
+                {getActiveFilters().map((filter, index) => (
+                  <div key={index} className="billing_lotus_lynx_terran">
+                    <span className="billing_lotus_cheetah_terran_filter">{filter.label}:</span>
+                    <span className="billing_lotus_jaguar_terran_filter">{filter.value}</span>
+                  </div>
+                ))}
+                <div className="billing_lotus_lynx_terran">
+                <span className="billing_lotus_jaguar_terran_filter">UOM :  MT</span>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {showTable && (
+            <div className="billing_lotus_koala_terran">
+              {tableLoading ? (
+                <div className="billing_lotus_octopus_terran">
+                  <div className="billing_lotus_jellyfish_terran"></div>
+                  <span>Loading data...</span>
+                </div>
+              ) : (
+                <>
+                  <div className="billing_lotus_kangaroo_terran_table">
+                    <table className="billing_lotus_koala_lition_table">
+                      <thead>
+                        <tr>
+                          <th colSpan="4" className="billing_lotus_service_header_terran">
+                            <span>DESCRIPTION</span>
+                          </th>
+                          {getServiceDescriptionsByModule().fabricationDescs.map((desc) => (
+                            <th colSpan="7" className="billing_lotus_service_header_terran" key={`fab-${desc}`}>
+                              <span>{desc.toUpperCase()}</span>
+                            </th>
+                          ))}
+                          {getServiceDescriptionsByModule().erectionDescs.map((desc) => (
+                            <th colSpan="7" className="billing_lotus_service_header_terran" key={`erection-${desc}`}>
+                              <span>{desc.toUpperCase()}</span>
+                            </th>
+                          ))}
+                          {getServiceDescriptionsByModule().alignmentDescs.map((desc) => (
+                            <th colSpan="7" className="billing_lotus_service_header_terran" key={`alignment-${desc}`}>
+                              <span>{desc.toUpperCase()}</span>
+                            </th>
+                          ))}
+                        </tr>
+                        <tr>
+                          <th rowSpan="2" className="billing-sno">S No</th>
+                          <th rowSpan="2" className="billing-drawing">Drawing No</th>
+                          <th rowSpan="2" className="billing-mark">Mark No</th>
+                          <th rowSpan="2" className="billing-indv">Indv Wgt  </th>
+                          {[...getServiceDescriptionsByModule().fabricationDescs,
+                            ...getServiceDescriptionsByModule().erectionDescs,
+                            ...getServiceDescriptionsByModule().alignmentDescs].map(() => (
+                            <>
+                              <th colSpan="2" className="billing_lotus_service_header_terran"><span>Upto Previous</span></th>
+                              <th colSpan="2" className="billing_lotus_service_header_terran"><span>Present</span></th>
+                              <th colSpan="2" className="billing_lotus_service_header_terran"><span>Cumulative</span></th>
+                              <th rowSpan="2" className="billing-ra">RA NO</th>
+                            </>
+                          ))}
+                        </tr>
+                        <tr className="billing-subheader-row">
+                          {[...getServiceDescriptionsByModule().fabricationDescs,
+                            ...getServiceDescriptionsByModule().erectionDescs,
+                            ...getServiceDescriptionsByModule().alignmentDescs].map(() => (
+                            <>
+                              <th className="billing-subheader">Qty</th>
+                              <th className="billing-subheader">Total Wgt  </th>
+                              <th className="billing-subheader">Qty</th>
+                              <th className="billing-subheader">Total Wgt  </th>
+                              <th className="billing-subheader">Qty</th>
+                              <th className="billing-subheader">Total Wgt  </th>
+                            </>
+                          ))}
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {billingData.length > 0 ? (
+                          <>
+                            {billingData.map((row) => (
+                              <tr key={row.sNo} className="billing-data-row">
+                                <td className="billing-sno">{row.sNo}</td>
+                                <td className="billing-drawing">{row.drawingNo || "-"}</td>
+                                <td className="billing-mark">{row.markNo || "-"}</td>
+                                <td className="billing-indv">{row.itemWeight}</td>
+
+                                {getServiceDescriptionsByModule().fabricationDescs.map(() => (
+                                  <>
+                                    <td>{row.uptoPreviousQty}</td>
+                                    <td>{row.uptoPreviousTotalWgt}</td>
+                                    <td>{row.presentQty}</td>
+                                    <td>{row.presentTotalWgt}</td>
+                                    <td>{row.cumulativeQty}</td>
+                                    <td>{row.cumulativeTotalWgt}</td>
+                                    <td>{row.raNo || "-"}</td>
+                                  </>
+                                ))}
+
+                                {getServiceDescriptionsByModule().erectionDescs.map(() => (
+                                  <>
+                                    <td>{row.erectionUptoPreviousQty}</td>
+                                    <td>{row.erectionUptoPreviousTotalWgt}</td>
+                                    <td>{row.erectionPresentQty}</td>
+                                    <td>{row.erectionPresentTotalWgt}</td>
+                                    <td>{row.erectionCumulativeQty}</td>
+                                    <td>{row.erectionCumulativeTotalWgt}</td>
+                                    <td>{row.raNo || "-"}</td>
+                                  </>
+                                ))}
+
+                                {getServiceDescriptionsByModule().alignmentDescs.map(() => (
+                                  <>
+                                    <td>{row.alignmentUptoPreviousQty}</td>
+                                    <td>{row.alignmentUptoPreviousTotalWgt}</td>
+                                    <td>{row.alignmentPresentQty}</td>
+                                    <td>{row.alignmentPresentTotalWgt}</td>
+                                    <td>{row.alignmentCumulativeQty}</td>
+                                    <td>{row.alignmentCumulativeTotalWgt}</td>
+                                    <td>{row.raNo || "-"}</td>
+                                  </>
+                                ))}
+                              </tr>
+                            ))}
+
+                            <tr className="billing-total-row">
+                              <td colSpan="4"><strong>TOTAL</strong></td>
+
+                              {getServiceDescriptionsByModule().fabricationDescs.map(() => (
+                                <>
+                                  <td><strong>{billingTotals.fabricationUptoPreviousQty || 0}</strong></td>
+                                  <td><strong>{billingTotals.fabricationUptoPreviousWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.fabricationPresentQty}</strong></td>
+                                  <td><strong>{billingTotals.fabricationPresentWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.fabricationCumulativeQty}</strong></td>
+                                  <td><strong>{billingTotals.fabricationCumulativeWeight.toFixed(3)}</strong></td>
+                                  <td>-</td>
+                                </>
+                              ))}
+
+                              {getServiceDescriptionsByModule().erectionDescs.map(() => (
+                                <>
+                                  <td><strong>{billingTotals.erectionUptoPreviousQty || 0}</strong></td>
+                                  <td><strong>{billingTotals.erectionUptoPreviousWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.erectionPresentQty}</strong></td>
+                                  <td><strong>{billingTotals.erectionPresentWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.erectionCumulativeQty}</strong></td>
+                                  <td><strong>{billingTotals.erectionCumulativeWeight.toFixed(3)}</strong></td>
+                                  <td>-</td>
+                                </>
+                              ))}
+
+                              {getServiceDescriptionsByModule().alignmentDescs.map(() => (
+                                <>
+                                  <td><strong>{billingTotals.alignmentUptoPreviousQty || 0}</strong></td>
+                                  <td><strong>{billingTotals.alignmentUptoPreviousWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.alignmentPresentQty}</strong></td>
+                                  <td><strong>{billingTotals.alignmentPresentWeight.toFixed(3)}</strong></td>
+                                  <td><strong>{billingTotals.alignmentCumulativeQty}</strong></td>
+                                  <td><strong>{billingTotals.alignmentCumulativeWeight.toFixed(3)}</strong></td>
+                                  <td>-</td>
+                                </>
+                              ))}
+                            </tr>
+                          </>
+                        ) : (
+                          <tr>
+                            <td
+                              colSpan={
+                                4 +
+                                getServiceDescriptionsByModule().fabricationDescs.length * 7 +
+                                getServiceDescriptionsByModule().erectionDescs.length * 7 +
+                                getServiceDescriptionsByModule().alignmentDescs.length * 7
+                              }
+                              className="billing_lotus_panda_terran"
+                            >
+                              <div className="billing_lotus_flamingo_terran">
+                                <Calendar className="billing_lotus_peacock_terran" />
+                                <span>No data available. Please check your selections and try again.</span>
+                              </div>
+                            </td>
+                          </tr>
+                        )}
+                      </tbody>
+                    </table>
+                  </div>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {showPreview && <PreviewModal />}
+      <ToastContainer />
+    </div>
+  );
+};
+
+export default BillingReports;
+
+ 
+
+
+ //========================================================
+ import { useState, useEffect } from "react";
+import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
+import axios from "axios";
+
+const Base_Billing_Report = `${API_NATURAL.MAIN_API}/api/V2.0`;
+
+const ApiHandler = ({
+  selectedClientName,
+  selectedWorkOrder,
+  selectedReportId,
+  selectedRANo,
+  selectedServiceDesc,
+  setClientNameOptions,
+  setWorkOrderOptions,
+  setSelectedWorkOrder,
+  setProjectNameOptions,
+  setSelectedProjectName,
+  setServiceDescOptions,
+  setSelectedServiceDesc,
+  setServiceDescDataModuleMap,
+  setRaNoOptions,
+  setSelectedRANo,
+  setErectionRawData,
+  setAlignmentRawData,
+  setBillingData,
+  setBillingTotals,
+  setLoading,
+  setTableLoading,
+  processTrigger,
+  setProcessTrigger
+}) => {
+  useEffect(() => {
+    const fetchClientNames = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${Base_Billing_Report}/getDistinctPlantLocationsAsClients/details`);
+        const data = Array.isArray(response.data)
+          ? response.data.map(loc => ({ value: loc, label: loc }))
+          : [];
+        setClientNameOptions(data);
+        if (data.length === 0) {
+          toast.warn("No clients found");
+        }
+      } catch (error) {
+        toast.error("Error fetching clients: " + (error.response?.data?.message || error.message));
+        console.error("Clients Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchClientNames();
+  }, []);
+
+  useEffect(() => {
+    const fetchWorkOrdersByClients = async () => {
+      if (selectedClientName.length === 0) {
+        setWorkOrderOptions([]);
+        setSelectedWorkOrder([]);
+        return;
+      }
+      try {
+        setLoading(true);
+        const promises = selectedClientName.map(client =>
+          axios.get(`${Base_Billing_Report}/getWorkOrdersByPlantLocation/details?plantLocation=${encodeURIComponent(client)}`)
+            .then(res => Array.isArray(res.data) ? res.data : [])
+            .catch(() => [])
+        );
+        const results = await Promise.all(promises);
+        const allWOs = results.flat();
+        const uniqueWOs = [...new Set(allWOs)];
+        const formatted = uniqueWOs.map(wo => ({ value: wo, label: wo }));
+        setWorkOrderOptions(formatted);
+      } catch (error) {
+        toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+        console.error("Work Orders Error:", error);
+        setWorkOrderOptions([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWorkOrdersByClients();
+  }, [selectedClientName]);
+
+  useEffect(() => {
+    const fetchWorkOrders = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${Base_Billing_Report}/getworkorder/number`);
+        const workOrders = Array.isArray(response.data)
+          ? response.data.map((wo) => ({
+              value: wo,
+              label: wo,
+            }))
+          : [];
+        setWorkOrderOptions(workOrders);
+        if (workOrders.length === 0) {
+          toast.warn("No work orders found in API response");
+        }
+      } catch (error) {
+        toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+        console.error("Work Orders Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWorkOrders();
+  }, [selectedReportId]);
+
+  useEffect(() => {
+    const fetchProjectNamesAndOrderIds = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const projectNames = new Set();
+          const orderIds = new Set();
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getworkorder/number/${encodeURIComponent(workOrder)}`
+            );
+            const department = response.data.department || response.data.project_name;
+            const orderId = response.data.order_id || response.data.orderId;
+            if (department) projectNames.add(department);
+            if (orderId) orderIds.add(orderId);
+          }
+          const filteredProjects = Array.from(projectNames).map((dept) => ({
+            value: dept,
+            label: dept,
+          }));
+          setProjectNameOptions(filteredProjects);
+          setSelectedProjectName(filteredProjects.map((p) => p.value));
+          if (filteredProjects.length === 0) {
+            toast.warn("No project names found for selected work orders");
+          }
+          await fetchServiceDescriptions(Array.from(orderIds));
+        } catch (error) {
+          toast.error("Error fetching project names: " + (error.response?.data?.message || error.message));
+          console.error("Project Names Error:", error);
+          setProjectNameOptions([]);
+          setSelectedProjectName([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setProjectNameOptions([]);
+        setSelectedProjectName([]);
+        setServiceDescOptions([]);
+        setSelectedServiceDesc([]);
+        setServiceDescDataModuleMap({});
+      }
+    };
+    fetchProjectNamesAndOrderIds();
+  }, [selectedWorkOrder]);
+
+  const fetchServiceDescriptions = async (orderIds) => {
+    try {
+      setLoading(true);
+      const serviceDescs = new Set();
+      const dataModuleMap = {};
+      for (const orderId of orderIds) {
+        const response = await axios.get(`${Base_Billing_Report}/getBitsLinesByOrderId/details`, {
+          params: { orderId },
+        });
+        const lines = Array.isArray(response.data) ? response.data : [];
+        lines.forEach((line) => {
+          if (line.serviceDesc && line.serviceDesc.trim() !== "") {
+            serviceDescs.add(line.serviceDesc);
+            dataModuleMap[line.serviceDesc] = line.dataModule || "Unknown";
+          }
+        });
+      }
+      const filteredServiceDescs = Array.from(serviceDescs)
+        .sort()
+        .map((desc) => ({
+          value: desc,
+          label: desc,
+        }));
+      setServiceDescOptions(filteredServiceDescs);
+      setSelectedServiceDesc(filteredServiceDescs.map((desc) => desc.value));
+      setServiceDescDataModuleMap(dataModuleMap);
+      if (filteredServiceDescs.length === 0) {
+        toast.warn("No service descriptions found for selected work orders");
+      }
+    } catch (error) {
+      toast.error("Error fetching service descriptions: " + (error.response?.data?.message || error.message));
+      console.error("Service Descriptions Error:", error);
+      setServiceDescOptions([]);
+      setSelectedServiceDesc([]);
+      setServiceDescDataModuleMap({});
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchRANumbersFromAll = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const raNumbers = new Set();
+
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(`${Base_Billing_Report}/getRaNumbersByWorkOrder/all`, {
+              params: { workOrder },
+            });
+            const raList = Array.isArray(response.data) ? response.data : [];
+            raList.forEach((ra) => raNumbers.add(ra));
+
+            const alignResp = await axios.get(
+              `${Base_Billing_Report}/alignment-production/report/ra-nos`,
+              { params: { workOrders: workOrder } }
+            );
+            const alignRaList = Array.isArray(alignResp.data) ? alignResp.data : [];
+            alignRaList.forEach((ra) => raNumbers.add(ra));
+          }
+
+          const filteredRANos = Array.from(raNumbers)
+            .sort((a, b) => {
+              const aNum = parseInt(a.replace("RA.", ""));
+              const bNum = parseInt(b.replace("RA.", ""));
+              return aNum - bNum;
+            })
+            .map((ra) => ({
+              value: ra,
+              label: ra,
+            }));
+          setRaNoOptions(filteredRANos);
+          setSelectedRANo([]);
+          if (filteredRANos.length === 0) {
+            toast.warn("No RA numbers found for selected work orders");
+          }
+        } catch (error) {
+          toast.error("Error fetching RA numbers: " + (error.response?.data?.message || error.message));
+          console.error("RA Numbers Error:", error);
+          setRaNoOptions([]);
+          setSelectedRANo([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setRaNoOptions([]);
+        setSelectedRANo([]);
+      }
+    };
+    fetchRANumbersFromAll();
+  }, [selectedWorkOrder]);
+
+  const fetchErectionData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/erection-production/report/erection-data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching erection data:", error);
+      toast.error("Failed to fetch erection data");
+      return [];
+    }
+  };
+
+  const fetchAlignmentData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/alignment-production/report/data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching alignment data:", error);
+      toast.error("Failed to fetch alignment data");
+      return [];
+    }
+  };
+
+  useEffect(() => {
+    if (processTrigger) {
+      processBillingReportsData();
+      setProcessTrigger(false);
+    }
+  }, [processTrigger]);
+
+  const processBillingReportsData = async () => {
+    if (selectedWorkOrder.length === 0 || selectedRANo.length === 0 || selectedServiceDesc.length === 0) {
+      toast.error("Please select at least one Work Order, RA Number, and Service Description");
+      return;
+    }
+
+    try {
+      setTableLoading(true);
+
+      let allFabData = [];
+      let erectionData = [];
+      let alignmentData = [];
+      let raNumbersToFetch = [...selectedRANo];
+
+      const selectedRaNo = selectedRANo[0];
+      if (selectedRaNo !== "RA.01") {
+        const raNumber = parseInt(selectedRaNo.replace("RA.", ""));
+        raNumbersToFetch = Array.from({ length: raNumber }, (_, i) => `RA.${String(i + 1).padStart(2, "0")}`);
+      }
+
+      for (const workOrder of selectedWorkOrder) {
+        for (const raNo of raNumbersToFetch) {
+          try {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getRawFabricationDataByWorkOrderAndRaNo/details`,
+              { params: { workOrder, raNo } }
+            );
+            if (response.data.success && Array.isArray(response.data.data)) {
+              allFabData.push(...response.data.data);
+            }
+          } catch (error) {
+            console.error(`Error fetching fab data for WO: ${workOrder}, RA: ${raNo}`, error);
+          }
+        }
+      }
+
+      erectionData = await fetchErectionData(selectedWorkOrder, raNumbersToFetch);
+      setErectionRawData(erectionData);
+
+      alignmentData = await fetchAlignmentData(selectedWorkOrder, raNumbersToFetch);
+      setAlignmentRawData(alignmentData);
+
+      if (allFabData.length === 0 && erectionData.length === 0 && alignmentData.length === 0) {
+        toast.warn("No data found for selected filters");
+        setBillingData([]);
+        return;
+      }
+
+      const fabGrouped = allFabData.reduce((acc, entry) => {
+        const drawingNo = entry.drawingNo || entry.drawing_no || "-";
+        const markNo = entry.markNo || entry.mark_no || "-";
+        const raNo = entry.raNo || entry.ra_no || "-";
+        const key = `${drawingNo}_${markNo}`;
+
+        if (!acc[key]) acc[key] = { drawingNo, markNo, raData: {} };
+        if (!acc[key].raData[raNo]) {
+          acc[key].raData[raNo] = {
+            totalItemWeight: 0,
+            markedQty: parseFloat(entry.markedQty || entry.marked_qty || 0),
+            totalMarkedWgt: 0,
+            entryCount: 0,
+          };
+        }
+        acc[key].raData[raNo].totalItemWeight += parseFloat(entry.totalItemWeight || entry.total_item_weight || 0);
+        acc[key].raData[raNo].totalMarkedWgt += parseFloat(entry.totalMarkedWgt || entry.total_marked_wgt || 0);
+        acc[key].raData[raNo].entryCount += 1;
+        return acc;
+      }, {});
+
+      const erectionGrouped = erectionData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const alignmentGrouped = alignmentData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const raNo = selectedRANo[0];
+      const raNumber = parseInt(raNo.replace("RA.", "")) || 1;
+
+      const allKeys = new Set([
+        ...Object.keys(fabGrouped),
+        ...Object.keys(erectionGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+        ...Object.keys(alignmentGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+      ]);
+
+      const finalData = [];
+      let index = 1;
+
+      for (const key of allKeys) {
+        const [drawingNo, markNo] = key.split("_");
+        const fab = fabGrouped[key] || { raData: {} };
+        const erecEntries = Object.values(erectionGrouped).filter(
+          e => e.drawingNo === drawingNo && e.markNo === markNo
+        );
+        const alignEntries = Object.values(alignmentGrouped).filter(
+          e => e.drawingNo === drawingNo && (e.markNo || e.mark_no) === markNo
+        );
+
+        let fabItemWeight = "0.000";
+        let fabUptoPrevQty = 0, fabUptoPrevWgt = 0;
+        let fabPresentQty = 0, fabPresentWgt = 0;
+
+        if (raNo === "RA.01") {
+          const fabRa = fab.raData[raNo] || {};
+          fabItemWeight = (fabRa.totalItemWeight || 0).toFixed(3);
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = (fabRa.totalMarkedWgt || 0);
+        } else {
+          for (const r in fab.raData) {
+            if (parseInt(r.replace("RA.", "")) < raNumber) {
+              fabUptoPrevQty += fab.raData[r].markedQty || 0;
+              fabUptoPrevWgt += parseFloat(fab.raData[r].totalMarkedWgt || 0);
+            }
+          }
+          const fabRa = fab.raData[raNo] || {};
+          fabItemWeight = (fabRa.totalItemWeight || 0).toFixed(3);
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = (fabRa.totalMarkedWgt || 0);
+        }
+
+        const presentErec = erecEntries.find(e => e.raNo === raNo);
+        const prevErec = erecEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+
+        const erecPresentQty = presentErec ? presentErec.markQty : 0;
+        const erecPresentWgt = presentErec ? (presentErec.totalMarkWeight || 0) : 0;
+
+        let erecUptoPrevQty = 0;
+        let erecUptoPrevWgt = 0;
+        prevErec.forEach(e => {
+          erecUptoPrevQty += e.markQty;
+          erecUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        const presentAlign = alignEntries.find(e => e.raNo === raNo);
+        const prevAlign = alignEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+
+        const alignPresentQty = presentAlign ? presentAlign.markQty : 0;
+        const alignPresentWgt = presentAlign ? (presentAlign.totalMarkWeight || 0) : 0;
+
+        let alignUptoPrevQty = 0;
+        let alignUptoPrevWgt = 0;
+        prevAlign.forEach(e => {
+          alignUptoPrevQty += e.markQty;
+          alignUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        const itemWeightMT = (parseFloat(fabItemWeight) / 1000).toFixed(3);
+
+        finalData.push({
+          sNo: index++,
+          drawingNo,
+          markNo,
+          itemWeight: itemWeightMT,
+          uptoPreviousQty: fabUptoPrevQty,
+          uptoPreviousTotalWgt: (fabUptoPrevWgt / 1000).toFixed(3),
+          presentQty: fabPresentQty,
+          presentTotalWgt: (fabPresentWgt / 1000).toFixed(3),
+          cumulativeQty: fabUptoPrevQty + fabPresentQty,
+          cumulativeTotalWgt: ((fabUptoPrevWgt + fabPresentWgt) / 1000).toFixed(3),
+
+          erectionUptoPreviousQty: erecUptoPrevQty,
+          erectionUptoPreviousTotalWgt: (erecUptoPrevWgt / 1000).toFixed(3),
+          erectionPresentQty: erecPresentQty,
+          erectionPresentTotalWgt: (erecPresentWgt / 1000).toFixed(3),
+          erectionCumulativeQty: erecUptoPrevQty + erecPresentQty,
+          erectionCumulativeTotalWgt: ((erecUptoPrevWgt + erecPresentWgt) / 1000).toFixed(3),
+
+          alignmentUptoPreviousQty: alignUptoPrevQty,
+          alignmentUptoPreviousTotalWgt: (alignUptoPrevWgt / 1000).toFixed(3),
+          alignmentPresentQty: alignPresentQty,
+          alignmentPresentTotalWgt: (alignPresentWgt / 1000).toFixed(3),
+          alignmentCumulativeQty: alignUptoPrevQty + alignPresentQty,
+          alignmentCumulativeTotalWgt: ((alignUptoPrevWgt + alignPresentWgt) / 1000).toFixed(3),
+
+          raNo
+        });
+      }
+
+      const totals = finalData.reduce((acc, r) => ({
+        ...acc,
+        fabricationUptoPreviousQty: acc.fabricationUptoPreviousQty + r.uptoPreviousQty,
+        fabricationUptoPreviousWeight: acc.fabricationUptoPreviousWeight + parseFloat(r.uptoPreviousTotalWgt),
+        fabricationPresentQty: acc.fabricationPresentQty + r.presentQty,
+        fabricationPresentWeight: acc.fabricationPresentWeight + parseFloat(r.presentTotalWgt),
+        fabricationCumulativeQty: acc.fabricationCumulativeQty + r.cumulativeQty,
+        fabricationCumulativeWeight: acc.fabricationCumulativeWeight + parseFloat(r.cumulativeTotalWgt),
+
+        erectionUptoPreviousQty: acc.erectionUptoPreviousQty + r.erectionUptoPreviousQty,
+        erectionUptoPreviousWeight: acc.erectionUptoPreviousWeight + parseFloat(r.erectionUptoPreviousTotalWgt),
+        erectionPresentQty: acc.erectionPresentQty + r.erectionPresentQty,
+        erectionPresentWeight: acc.erectionPresentWeight + parseFloat(r.erectionPresentTotalWgt),
+        erectionCumulativeQty: acc.erectionCumulativeQty + r.erectionCumulativeQty,
+        erectionCumulativeWeight: acc.erectionCumulativeWeight + parseFloat(r.erectionCumulativeTotalWgt),
+
+        alignmentUptoPreviousQty: acc.alignmentUptoPreviousQty + r.alignmentUptoPreviousQty,
+        alignmentUptoPreviousWeight: acc.alignmentUptoPreviousWeight + parseFloat(r.alignmentUptoPreviousTotalWgt),
+        alignmentPresentQty: acc.alignmentPresentQty + r.alignmentPresentQty,
+        alignmentPresentWeight: acc.alignmentPresentWeight + parseFloat(r.alignmentPresentTotalWgt),
+        alignmentCumulativeQty: acc.alignmentCumulativeQty + r.alignmentCumulativeQty,
+        alignmentCumulativeWeight: acc.alignmentCumulativeWeight + parseFloat(r.alignmentCumulativeTotalWgt),
+      }), {
+        fabricationUptoPreviousQty: 0, fabricationUptoPreviousWeight: 0,
+        fabricationPresentQty: 0, fabricationPresentWeight: 0,
+        fabricationCumulativeQty: 0, fabricationCumulativeWeight: 0,
+        erectionUptoPreviousQty: 0, erectionUptoPreviousWeight: 0,
+        erectionPresentQty: 0, erectionPresentWeight: 0,
+        erectionCumulativeQty: 0, erectionCumulativeWeight: 0,
+        alignmentUptoPreviousQty: 0, alignmentUptoPreviousWeight: 0,
+        alignmentPresentQty: 0, alignmentPresentWeight: 0,
+        alignmentCumulativeQty: 0, alignmentCumulativeWeight: 0,
+      });
+
+      setBillingData(finalData);
+      setBillingTotals(totals);
+    } catch (error) {
+      toast.error("Error processing data: " + (error.response?.data?.message || error.message));
+      setBillingData([]);
+    } finally {
+      setTableLoading(false);
+    }
+  };
+
+  return null;
+};
+
+export default ApiHandler;
+
+
+
+
+
+import { Filter } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+
+const ActiveFilters = ({ getActiveFilters }) => {
+  return (
+    <div className="billing_lotus_wolverine_terran">
+      <div className="billing_lotus_eagle_terran_filters">
+        <Filter size={16} />
+        <span>Active Filters</span>
+      </div>
+      <div className="billing_lotus_hawk_terran_filters">
+        {getActiveFilters().map((filter, index) => (
+          <div key={index} className="billing_lotus_lynx_terran">
+            <span className="billing_lotus_cheetah_terran_filter">{filter.label}:</span>
+            <span className="billing_lotus_jaguar_terran_filter">{filter.value}</span>
+          </div>
+        ))}
+        <div className="billing_lotus_lynx_terran">
+          <span className="billing_lotus_jaguar_terran_filter">UOM :  MT</span>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ActiveFilters;
+
+
+import { useState, useEffect, useRef } from "react";
+import { ChevronDown } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+
+const MultiSelectDropdown = ({ label, id, options, selected, setSelected, searchInput, setSearchInput, openDropdown, setOpenDropdown, dropdownType, dropdownRef, getOptionsForDropdown, handleMultiSelectChange }) => {
+  return (
+    <div className="billing_lotus_giraffe_terran" ref={dropdownRef}>
+      <label htmlFor={id}>{label}</label>
+      <div className="billing_lotus_monkey_terran">
+        <div
+          className="billing_lotus_cheetah_terran"
+          onClick={(e) => {
+            e.stopPropagation();
+            setOpenDropdown(openDropdown === dropdownType ? null : dropdownType);
+          }}
+        >
+          {selected.length === 0 ? `Choose ${dropdownType}...` : `${selected.length} selected`}
+          <ChevronDown className="billing_lotus_snake_terran" />
+        </div>
+        {openDropdown === dropdownType && (
+          <div className="billing_lotus_leopard_terran">
+            <div className="billing_lotus_hawk_terran">
+              <input
+                type="text"
+                placeholder={`Search ${dropdownType}s...`}
+                value={searchInput}
+                onChange={(e) => setSearchInput(e.target.value)}
+                onClick={(e) => e.stopPropagation()}
+                className="billing_lotus_eagle_terran"
+              />
+            </div>
+            <label className="billing_lotus_jaguar_terran" onClick={(e) => e.stopPropagation()}>
+              <input
+                type="checkbox"
+                checked={selected.length === getOptionsForDropdown(dropdownType).length}
+                onChange={(e) => {
+                  e.stopPropagation();
+                  handleMultiSelectChange("select-all", selected, setSelected, dropdownType);
+                }}
+              />
+              <span>Select All</span>
+            </label>
+            {getOptionsForDropdown(dropdownType).map((option) => (
+              <label
+                key={option.value}
+                className="billing_lotus_jaguar_terran"
+                onClick={(e) => e.stopPropagation()}
+              >
+                <input
+                  type="checkbox"
+                  checked={selected.includes(option.value)}
+                  onChange={(e) => {
+                    e.stopPropagation();
+                    handleMultiSelectChange(option.value, selected, setSelected, dropdownType);
+                  }}
+                />
+                <span>{option.label}</span>
+              </label>
+            ))}
+            {getOptionsForDropdown(dropdownType).length === 0 && (
+              <div className="billing_lotus_owl_terran">No {dropdownType}s found</div>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
+
+export default MultiSelectDropdown;
+
+
+
+import { Download, Calendar } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+
+const PreviewModal = ({
+  showPreview,
+  setShowPreview,
+  handleDownload,
+  getActiveFilters,
+  billingData,
+  getServiceDescriptionsByModule,
+  billingTotals,
+  displayValue,  
+}) => {
+  const hideZero = (value) => {
+    if (value === null || value === undefined || value === "") return "";
+    const num = parseFloat(value);
+    return isNaN(num) || num === 0 ? "" : value;
+  };
+
+  const { fabricationDescs, erectionDescs, alignmentDescs } = getServiceDescriptionsByModule();
+
+  return (
+    <div className="billing_lotus_preview_terran">
+      <div className="billing_lotus_preview_content_terran">
+        <div className="billing_lotus_preview_header_terran">
+          <h3 className="billing_lotus_preview_title_terran">Billing Report - Preview</h3>
+          <div style={{ display: "flex", gap: "8px" }}>
+            <button className="billing_lotus_preview_download_terran" onClick={handleDownload}>
+              <Download size={14} /> Download
+            </button>
+            <button className="billing_lotus_preview_close_terran" onClick={() => setShowPreview(false)}>
+              ×
+            </button>
+          </div>
+        </div>
+
+        <div className="billing_lotus_preview_inner_terran">
+          <div className="billing_lotus_preview_report_header_terran">
+            <h1 className="billing_lotus_preview_report_title_terran">BILLING REPORT</h1>
+            <p className="billing_lotus_preview_report_subtitle_terran">Bellary Infrastructure Pvt Ltd</p>
+          </div>
+
+          <div className="billing_lotus_preview_project_info_terran">
+            {getActiveFilters().map((filter, index) => (
+              <div key={index} className="billing_lotus_preview_info_row_terran">
+                <span className="billing_lotus_preview_info_label_terran">{filter.label}:</span>
+                <span className="billing_lotus_preview_info_value_terran">{filter.value}</span>
+              </div>
+            ))}
+            <div className="billing_lotus_preview_info_row_terran">
+              <span className="billing_lotus_preview_info_label_terran">Date:</span>
+              <span className="billing_lotus_preview_info_value_terran">
+                {new Date().toISOString().split("T")[0]}
+              </span>
+            </div>
+          </div>
+
+          <div className="billing_lotus_preview_table_container_terran">
+            <table className="billing_lotus_preview_table_terran">
+              <thead>
+                <tr>
+                  <th colSpan="4">DESCRIPTION</th>
+                  {fabricationDescs.map((desc) => (
+                    <th colSpan="7" key={`fab-${desc}`}>
+                      {desc.toUpperCase()}
+                    </th>
+                  ))}
+                  {erectionDescs.map((desc) => (
+                    <th colSpan="7" key={`erection-${desc}`}>
+                      {desc.toUpperCase()}
+                    </th>
+                  ))}
+                  {alignmentDescs.map((desc) => (
+                    <th colSpan="7" key={`alignment-${desc}`}>
+                      {desc.toUpperCase()}
+                    </th>
+                  ))}
+                </tr>
+                <tr>
+                  <th rowSpan="2">S No</th>
+                  <th rowSpan="2">Drawing No</th>
+                  <th rowSpan="2">Mark No</th>
+                  <th rowSpan="2">Indv Wgt</th>
+                  {[...fabricationDescs, ...erectionDescs, ...alignmentDescs].map(() => (
+                    <>
+                      <th colSpan="2">Upto Previous</th>
+                      <th colSpan="2">Present</th>
+                      <th colSpan="2">Cumulative</th>
+                      <th rowSpan="2">RA NO</th>
+                    </>
+                  ))}
+                </tr>
+                <tr className="billing-subheader-row">
+                  {[...fabricationDescs, ...erectionDescs, ...alignmentDescs].map(() => (
+                    <>
+                      <th>Qty</th>
+                      <th>Total Wgt</th>
+                      <th>Qty</th>
+                      <th>Total Wgt</th>
+                      <th>Qty</th>
+                      <th>Total Wgt</th>
+                    </>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {billingData.length > 0 ? (
+                  <>
+                    {billingData.map((row) => (
+                      <tr key={row.sNo} className="billing-data-row">
+                        <td>{row.sNo}</td>
+                        <td>{row.drawingNo || "-"}</td>
+                        <td>{row.markNo || "-"}</td>
+                        <td>{hideZero(row.itemWeight)}</td>
+
+                        {/* Fabrication Columns */}
+                        {fabricationDescs.map(() => (
+                          <>
+                            <td>{hideZero(row.uptoPreviousQty)}</td>
+                            <td>{hideZero(row.uptoPreviousTotalWgt)}</td>
+                            <td>{hideZero(row.presentQty)}</td>
+                            <td>{hideZero(row.presentTotalWgt)}</td>
+                            <td>{hideZero(row.cumulativeQty)}</td>
+                            <td>{hideZero(row.cumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+
+                        {/* Erection Columns */}
+                        {erectionDescs.map(() => (
+                          <>
+                            <td>{hideZero(row.erectionUptoPreviousQty)}</td>
+                            <td>{hideZero(row.erectionUptoPreviousTotalWgt)}</td>
+                            <td>{hideZero(row.erectionPresentQty)}</td>
+                            <td>{hideZero(row.erectionPresentTotalWgt)}</td>
+                            <td>{hideZero(row.erectionCumulativeQty)}</td>
+                            <td>{hideZero(row.erectionCumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+
+                        {/* Alignment Columns */}
+                        {alignmentDescs.map(() => (
+                          <>
+                            <td>{hideZero(row.alignmentUptoPreviousQty)}</td>
+                            <td>{hideZero(row.alignmentUptoPreviousTotalWgt)}</td>
+                            <td>{hideZero(row.alignmentPresentQty)}</td>
+                            <td>{hideZero(row.alignmentPresentTotalWgt)}</td>
+                            <td>{hideZero(row.alignmentCumulativeQty)}</td>
+                            <td>{hideZero(row.alignmentCumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+                      </tr>
+                    ))}
+
+                    {/* TOTAL ROW */}
+                    <tr className="billing-total-row">
+                      <td colSpan="4">
+                        <strong>TOTAL</strong>
+                      </td>
+
+                      {/* Fabrication Totals */}
+                      {fabricationDescs.map(() => (
+                        <>
+                          <td><strong>{hideZero(billingTotals.fabricationUptoPreviousQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.fabricationUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.fabricationPresentQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.fabricationPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.fabricationCumulativeQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.fabricationCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+
+                      {/* Erection Totals */}
+                      {erectionDescs.map(() => (
+                        <>
+                          <td><strong>{hideZero(billingTotals.erectionUptoPreviousQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.erectionUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.erectionPresentQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.erectionPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.erectionCumulativeQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.erectionCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+
+                      {/* Alignment Totals */}
+                      {alignmentDescs.map(() => (
+                        <>
+                          <td><strong>{hideZero(billingTotals.alignmentUptoPreviousQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.alignmentUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.alignmentPresentQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.alignmentPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{hideZero(billingTotals.alignmentCumulativeQty)}</strong></td>
+                          <td><strong>{hideZero(billingTotals.alignmentCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+                    </tr>
+                  </>
+                ) : (
+                  <tr>
+                    <td
+                      colSpan={
+                        4 +
+                        fabricationDescs.length * 7 +
+                        erectionDescs.length * 7 +
+                        alignmentDescs.length * 7
+                      }
+                      className="billing_lotus_panda_terran"
+                    >
+                      <div className="billing_lotus_flamingo_terran">
+                        <Calendar className="billing_lotus_peacock_terran" />
+                        <span>No data available. Please check your selections and try again.</span>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="billing_lotus_preview_signature_terran">
+            <div className="billing_lotus_preview_signature_company_terran">
+              For Bellary Infrastructure Pvt Ltd
+            </div>
+            <div className="billing_lotus_preview_signature_line_terran"></div>
+            <div className="billing_lotus_preview_signature_text_terran">Authorized Signature</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default PreviewModal;
+
+just observe this code if you understood then reply yes i understood not more so that i can give you the next prompt and code
+
+
+
+
+import { useState, useEffect, useRef } from "react";
+import { ArrowLeft, Search, X, Eye } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+import { FaRupeeSign } from "react-icons/fa";
+import "react-toastify/dist/ReactToastify.css";
+import { ToastContainer, toast } from "react-toastify";
+import MultiSelectDropdown from "../ReportsNewComponent/multiselectdropdown";
+import BillingTable from "../ReportsNewComponent/billingtable";
+import PreviewModal from "../ReportsNewComponent/previewmodel";
+import ActiveFilters from "../ReportsNewComponent/activefilters";
+import ApiHandler from "../ReportsNewComponent/billingreportapihandler";
+import BillingReportDocument from "../ReportsNewComponent/Billingreportdocumenttype";
+
+const BillingReports = ({ selectedReportId, onBack }) => {
+  const [currentView] = useState("detail");
+  const [selectedReport] = useState(selectedReportId);
+  const [loading, setLoading] = useState(false);
+  const [showTable, setShowTable] = useState(false);
+  const [tableLoading, setTableLoading] = useState(false);
+  const [showPreview, setShowPreview] = useState(false);
+  const [openDropdown, setOpenDropdown] = useState(null);
+
+  const workOrderDropdownRef = useRef(null);
+  const projectDropdownRef = useRef(null);
+  const raNoDropdownRef = useRef(null);
+  const serviceDescDropdownRef = useRef(null);
+  const clientDropdownRef = useRef(null);
+
+  const [workOrderSearchInput, setWorkOrderSearchInput] = useState("");
+  const [projectSearchInput, setProjectSearchInput] = useState("");
+  const [raNoSearchInput, setRaNoSearchInput] = useState("");
+  const [serviceDescSearchInput, setServiceDescSearchInput] = useState("");
+
+  const [selectedWorkOrder, setSelectedWorkOrder] = useState([]);
+  const [selectedProjectName, setSelectedProjectName] = useState([]);
+  const [selectedRANo, setSelectedRANo] = useState([]);
+  const [selectedServiceDesc, setSelectedServiceDesc] = useState([]);
+
+  const [workOrderOptions, setWorkOrderOptions] = useState([]);
+  const [projectNameOptions, setProjectNameOptions] = useState([]);
+  const [raNoOptions, setRaNoOptions] = useState([]);
+  const [serviceDescOptions, setServiceDescOptions] = useState([]);
+
+  const [erectionRawData, setErectionRawData] = useState([]);
+  const [alignmentRawData, setAlignmentRawData] = useState([]);
+
+  const [clientNameOptions, setClientNameOptions] = useState([]);
+  const [selectedClientName, setSelectedClientName] = useState([]);
+  const [clientSearchInput, setClientSearchInput] = useState("");
+
+  const [billingData, setBillingData] = useState([]);
+  const [billingTotals, setBillingTotals] = useState({
+    fabricationUptoPreviousQty: 0,
+    fabricationUptoPreviousWeight: 0,
+    fabricationPresentQty: 0,
+    fabricationPresentWeight: 0,
+    fabricationCumulativeQty: 0,
+    fabricationCumulativeWeight: 0,
+    erectionUptoPreviousQty: 0,
+    erectionUptoPreviousWeight: 0,
+    erectionPresentQty: 0,
+    erectionPresentWeight: 0,
+    erectionCumulativeQty: 0,
+    erectionCumulativeWeight: 0,
+    alignmentUptoPreviousQty: 0,
+    alignmentUptoPreviousWeight: 0,
+    alignmentPresentQty: 0,
+    alignmentPresentWeight: 0,
+    alignmentCumulativeQty: 0,
+    alignmentCumulativeWeight: 0,
+  });
+
+  const [serviceDescDataModuleMap, setServiceDescDataModuleMap] = useState({});
+  const [processTrigger, setProcessTrigger] = useState(false);
+
+  // Hide 0 and 0.000 → show blank
+  const displayValue = (value) => {
+    if (value === null || value === undefined || value === "") return "";
+    const num = parseFloat(value);
+    return isNaN(num) || num === 0 ? "" : value;
+  };
+
+  const reportBoxes = [
+    {
+      id: "billing-reports",
+      title: "Billing Reports",
+      icon: <FaRupeeSign />,
+      color: "red",
+    },
+  ];
+
+  const resetAllStates = () => {
+    setSelectedClientName([]);
+    setSelectedWorkOrder([]);
+    setSelectedProjectName([]);
+    setSelectedRANo([]);
+    setSelectedServiceDesc([]);
+    setBillingData([]);
+    setErectionRawData([]);
+    setAlignmentRawData([]);
+    setBillingTotals({
+      fabricationUptoPreviousQty: 0,
+      fabricationUptoPreviousWeight: 0,
+      fabricationPresentQty: 0,
+      fabricationPresentWeight: 0,
+      fabricationCumulativeQty: 0,
+      fabricationCumulativeWeight: 0,
+      erectionUptoPreviousQty: 0,
+      erectionUptoPreviousWeight: 0,
+      erectionPresentQty: 0,
+      erectionPresentWeight: 0,
+      erectionCumulativeQty: 0,
+      erectionCumulativeWeight: 0,
+      alignmentUptoPreviousQty: 0,
+      alignmentUptoPreviousWeight: 0,
+      alignmentPresentQty: 0,
+      alignmentPresentWeight: 0,
+      alignmentCumulativeQty: 0,
+      alignmentCumulativeWeight: 0,
+    });
+    setWorkOrderSearchInput("");
+    setProjectSearchInput("");
+    setRaNoSearchInput("");
+    setServiceDescSearchInput("");
+    setOpenDropdown(null);
+    setShowPreview(false);
+  };
+
+  const handleMultiSelectChange = (value, currentValues, setter, type) => {
+    const options = getOptionsForDropdown(type);
+    if (value === "select-all") {
+      if (currentValues.length === options.length) {
+        setter([]);
+      } else {
+        setter(options.map((opt) => opt.value));
+      }
+    } else {
+      const newValues = currentValues.includes(value)
+        ? currentValues.filter((v) => v !== value)
+        : [...currentValues, value];
+      setter(newValues);
+    }
+  };
+
+  const getOptionsForDropdown = (type) => {
+    switch (type) {
+      case "client":
+        return clientNameOptions.filter((option) =>
+          option.label.toLowerCase().includes(clientSearchInput.toLowerCase())
+        );
+      case "workOrder":
+        return workOrderOptions.filter((option) =>
+          option.label.toLowerCase().includes(workOrderSearchInput.toLowerCase())
+        );
+      case "project":
+        return projectNameOptions.filter((option) =>
+          option.label.toLowerCase().includes(projectSearchInput.toLowerCase())
+        );
+      case "ra":
+        return raNoOptions.filter((option) =>
+          option.label.toLowerCase().includes(raNoSearchInput.toLowerCase())
+        );
+      case "serviceDesc":
+        return serviceDescOptions.filter((option) =>
+          option.label.toLowerCase().includes(serviceDescSearchInput.toLowerCase())
+        );
+      default:
+        return [];
+    }
+  };
+
+  const handleShowTable = () => {
+    if (selectedClientName.length === 0 || selectedWorkOrder.length === 0 || selectedProjectName.length === 0 || selectedRANo.length === 0 || selectedServiceDesc.length === 0) {
+      toast.error("Please select at least one Client Name, Work Order, Project Name, RA Number, and Service Description");
+      return;
+    }
+    setShowTable(true);
+    setProcessTrigger(true);
+  };
+
+  const handleClearSearch = () => {
+    setShowTable(false);
+    resetAllStates();
+    setTableLoading(false);
+  };
+
+  const canShowSearchButton = () => {
+    return selectedClientName.length > 0 && selectedWorkOrder.length > 0 && selectedProjectName.length > 0 && selectedRANo.length > 0 && selectedServiceDesc.length > 0;
+  };
+
+  const getActiveFilters = () => {
+    const filters = [];
+    if (selectedClientName.length > 0) filters.push({ label: "Client Name", value: selectedClientName.join(", ") });
+    if (selectedWorkOrder.length > 0) filters.push({ label: "Work Order", value: selectedWorkOrder.join(", ") });
+    if (selectedProjectName.length > 0) filters.push({ label: "Project Name", value: selectedProjectName.join(", ") });
+    if (selectedRANo.length > 0) filters.push({ label: "RA No", value: selectedRANo.join(", ") });
+    if (selectedServiceDesc.length > 0) filters.push({ label: "Service Description", value: selectedServiceDesc.join(", ") });
+    return filters;
+  };
+
+  const handleDownload = () => {
+    const htmlContent = generateReportHTML();
+    const blob = new Blob([htmlContent], { type: "text/html" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `Billing-Report-${new Date().toISOString().split("T")[0]}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const getServiceDescriptionsByModule = () => {
+    const fabricationDescs = [];
+    const erectionDescs = [];
+    const alignmentDescs = [];
+    const paintingDescs = [];
+
+    selectedServiceDesc.forEach((desc) => {
+      const module = (serviceDescDataModuleMap[desc] || "").toLowerCase();
+      if (module.includes("fabrication")) {
+        fabricationDescs.push(desc);
+      } else if (module.includes("erection")) {
+        erectionDescs.push(desc);
+      } else if (module.includes("alignment")) {
+        alignmentDescs.push(desc);
+      } else if (module.includes("painting")) {
+        paintingDescs.push(desc);
+      } else {
+        // fallback — show under fabrication if unknown module
+        fabricationDescs.push(desc);
+      }
+    });
+
+    return { fabricationDescs, erectionDescs, alignmentDescs, paintingDescs };
+  };
+
+   // FIXED: This is now correct — no nested function!
+  const generateReportHTML = () => {
+    return BillingReportDocument({
+      getActiveFilters,
+      billingData,
+      billingTotals,
+      getServiceDescriptionsByModule,
+    });
+   };
+  return (
+    <div className="billing_lotus_tiger_terran">
+      <ApiHandler
+        selectedClientName={selectedClientName}
+        selectedWorkOrder={selectedWorkOrder}
+        selectedReportId={selectedReportId}
+        selectedRANo={selectedRANo}
+        selectedServiceDesc={selectedServiceDesc}
+        setClientNameOptions={setClientNameOptions}
+        setWorkOrderOptions={setWorkOrderOptions}
+        setSelectedWorkOrder={setSelectedWorkOrder}
+        setProjectNameOptions={setProjectNameOptions}
+        setSelectedProjectName={setSelectedProjectName}
+        setServiceDescOptions={setServiceDescOptions}
+        setSelectedServiceDesc={setSelectedServiceDesc}
+        setServiceDescDataModuleMap={setServiceDescDataModuleMap}
+        setRaNoOptions={setRaNoOptions}
+        setSelectedRANo={setSelectedRANo}
+        setErectionRawData={setErectionRawData}
+        setAlignmentRawData={setAlignmentRawData}
+        setBillingData={setBillingData}
+        setBillingTotals={setBillingTotals}
+        setLoading={setLoading}
+        setTableLoading={setTableLoading}
+        processTrigger={processTrigger}
+        setProcessTrigger={setProcessTrigger}
+      />
+      <div className="billing_lotus_deer_terran">
+        <div className="billing_lotus_panther_terran">
+          <button className="billing_lotus_fox_terran" onClick={onBack}>
+            <ArrowLeft size={20} style={{ color: "#000000" }} />
+            <span style={{ color: "#000000" }}>Back to Reports</span>
+          </button>
+          <div className="billing_lotus_bear_terran">
+            <div className={`billing_lotus_wolf_terran ${reportBoxes[0]?.color}`}>
+              {reportBoxes[0]?.icon}
+            </div>
+            <h2>{reportBoxes[0]?.title}</h2>
+          </div>
+        </div>
+
+        <div className="billing_lotus_lion_terran">
+          <div className="billing_lotus_zebra_terran">
+            <MultiSelectDropdown
+              label="Select Client Name"
+              id="clientName"
+              options={clientNameOptions}
+              selected={selectedClientName}
+              setSelected={setSelectedClientName}
+              searchInput={clientSearchInput}
+              setSearchInput={setClientSearchInput}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              dropdownType="client"
+              dropdownRef={clientDropdownRef}
+              getOptionsForDropdown={getOptionsForDropdown}
+              handleMultiSelectChange={handleMultiSelectChange}
+            />
+            <MultiSelectDropdown
+              label="Select Work Order"
+              id="workOrder"
+              options={workOrderOptions}
+              selected={selectedWorkOrder}
+              setSelected={setSelectedWorkOrder}
+              searchInput={workOrderSearchInput}
+              setSearchInput={setWorkOrderSearchInput}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              dropdownType="workOrder"
+              dropdownRef={workOrderDropdownRef}
+              getOptionsForDropdown={getOptionsForDropdown}
+              handleMultiSelectChange={handleMultiSelectChange}
+            />
+            <MultiSelectDropdown
+              label="Select Project Name"
+              id="projectName"
+              options={projectNameOptions}
+              selected={selectedProjectName}
+              setSelected={setSelectedProjectName}
+              searchInput={projectSearchInput}
+              setSearchInput={setProjectSearchInput}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              dropdownType="project"
+              dropdownRef={projectDropdownRef}
+              getOptionsForDropdown={getOptionsForDropdown}
+              handleMultiSelectChange={handleMultiSelectChange}
+            />
+            <MultiSelectDropdown
+              label="Select Service Description"
+              id="serviceDesc"
+              options={serviceDescOptions}
+              selected={selectedServiceDesc}
+              setSelected={setSelectedServiceDesc}
+              searchInput={serviceDescSearchInput}
+              setSearchInput={setServiceDescSearchInput}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              dropdownType="serviceDesc"
+              dropdownRef={serviceDescDropdownRef}
+              getOptionsForDropdown={getOptionsForDropdown}
+              handleMultiSelectChange={handleMultiSelectChange}
+            />
+            <MultiSelectDropdown
+              label="Select RA No"
+              id="raNo"
+              options={raNoOptions}
+              selected={selectedRANo}
+              setSelected={setSelectedRANo}
+              searchInput={raNoSearchInput}
+              setSearchInput={setRaNoSearchInput}
+              openDropdown={openDropdown}
+              setOpenDropdown={setOpenDropdown}
+              dropdownType="ra"
+              dropdownRef={raNoDropdownRef}
+              getOptionsForDropdown={getOptionsForDropdown}
+              handleMultiSelectChange={handleMultiSelectChange}
+            />
+            <div className="billing_lotus_crocodile_terran">
+              {canShowSearchButton() && (
+                <button className="billing_lotus_rhino_terran" onClick={handleShowTable}>
+                  <Search size={14} />
+                  Search
+                </button>
+              )}
+              {showTable && (
+                <>
+                  <button className="billing_lotus_hippo_terran" onClick={handleClearSearch}>
+                    <X size={14} />
+                    Clear
+                  </button>
+                  {billingData.length > 0 && (
+                    <button className="billing_lotus_kangaroo_terran" onClick={() => setShowPreview(true)}>
+                      <Eye size={14} />
+                      Preview
+                    </button>
+                  )}
+                </>
+              )}
+            </div>
+          </div>
+
+          {showTable && getActiveFilters().length > 0 && (
+            <ActiveFilters getActiveFilters={getActiveFilters} />
+          )}
+
+          {showTable && (
+            <BillingTable
+              showTable={showTable}
+              tableLoading={tableLoading}
+              billingData={billingData}
+              getServiceDescriptionsByModule={getServiceDescriptionsByModule}
+              billingTotals={billingTotals}
+              displayValue={displayValue}
+            />
+          )}
+        </div>
+      </div>
+
+      {showPreview && (
+        <PreviewModal
+          showPreview={showPreview}
+          setShowPreview={setShowPreview}
+          handleDownload={handleDownload}
+          getActiveFilters={getActiveFilters}
+          billingData={billingData}
+          getServiceDescriptionsByModule={getServiceDescriptionsByModule}
+          billingTotals={billingTotals}
+          displayValue={displayValue}
+          
+        />
+      )}
+      <ToastContainer />
+    </div>
+  );
+};
+
+export default BillingReports;
+
+
+const BillingReportDocument = ({
+  getActiveFilters,
+  billingData,
+  billingTotals,
+  getServiceDescriptionsByModule,
+}) => {
+  const hideZero = (val) => {
+    if (val === null || val === undefined || val === "") return "";
+    const n = parseFloat(val);
+    return isNaN(n) || n === 0 ? "" : val;
+  };
+
+  const { fabricationDescs, erectionDescs, alignmentDescs, paintingDescs } =
+    getServiceDescriptionsByModule();
+
+  const allServiceDescs = [
+    ...fabricationDescs,
+    ...erectionDescs,
+    ...alignmentDescs,
+    ...paintingDescs,
+  ];
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Billing Report</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; background: white; color: #000; }
+        .report-header { text-align: center; margin-bottom: 30px; border-bottom: 3px solid #0ea5e9; padding-bottom: 20px; }
+        .report-title { font-size: 28px; font-weight: 800; color: #1f2937; margin: 0 0 10px 0; text-transform: uppercase; letter-spacing: 2px; }
+        .report-subtitle { font-size: 18px; color: #6b7280; margin: 0; font-weight: 600; }
+        .project-info { margin-bottom: 30px; background: #f9fafb; padding: 20px; border-radius: 8px; border: 2px solid #e5e7eb; }
+        .info-row { display: flex; margin-bottom: 12px; align-items: center; font-size: 14px; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { font-weight: 700; color: #1f2937; min-width: 180px; text-transform: uppercase; letter-spacing: 0.5px; font-size: 13px; }
+        .info-value { color: #374151; font-weight: 600; flex: 1; }
+        .table-container { overflow-x: auto; margin-bottom: 30px; border-radius: 8px; border: 2px solid #e5e7eb; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; min-width: 1600px; background: white; font-size: 12px; }
+        th { background: linear-gradient(135deg, #1f2937, #111827); color: white; padding: 6px 3px; text-align: center; border: 1px solid #374151; font-weight: 600; font-size: 8px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .billing-subheader-row th { background: #f8fafc; color: #1e293b; font-size: 8px; }
+        td { padding: 8px 4px; border: 1px solid #e5e7eb; font-size: 11px; text-align: center; white-space: nowrap; font-weight: 500; }
+        .total-row { background: #f3f4f6; font-weight: bold; border-top: 3px solid #0ea5e9; }
+        .total-row td { font-size: 12px; color: #0ea5e9; }
+        .signature-section { text-align: center; margin-top: 50px; border-top: 3px solid #0ea5e9; padding-top: 30px; }
+        .company-name { font-size: 18px; font-weight: 700; color: #1f2937; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 1px; }
+        .signature-line { margin: 40px auto 10px auto; border-bottom: 2px solid #1f2937; width: 200px; }
+        .signature-text { font-size: 14px; color: #6b7280; font-style: italic; font-weight: 500; }
+        @media print { body { margin: 0; } .table-container { box-shadow: none; } }
+    </style>
+</head>
+<body>
+    <div class="report-header">
+        <h1 class="report-title">BILLING REPORT</h1>
+        <p class="report-subtitle">Bellary Infrastructure Pvt Ltd</p>
+    </div>
+    <div class="project-info">
+        ${getActiveFilters()
+          .map(
+            (filter) => `
+            <div class="info-row">
+                <span class="info-label">${filter.label}:</span>
+                <span class="info-value">${filter.value}</span>
+            </div>
+          `
+          )
+          .join("")}
+        <div class="info-row">
+            <span class="info-label">Date:</span>
+            <span class="info-value">${new Date().toISOString().split("T")[0]}</span>
+        </div>
+    </div>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th colSpan="4">DESCRIPTION</th>
+                    ${allServiceDescs
+                      .map((desc) => `<th colSpan="7">${desc.toUpperCase()}</th>`)
+                      .join("")}
+                </tr>
+                <tr>
+                    <th rowSpan="2">S No</th>
+                    <th rowSpan="2">Drawing No</th>
+                    <th rowSpan="2">Mark No</th>
+                    <th rowSpan="2">Indv Wgt</th>
+                    ${allServiceDescs
+                      .map(
+                        () => `
+                        <th colSpan="2">Upto Previous</th>
+                        <th colSpan="2">Present</th>
+                        <th colSpan="2">Cumulative</th>
+                        <th rowSpan="2">RA NO</th>
+                      `
+                      )
+                      .join("")}
+                </tr>
+                <tr class="billing-subheader-row">
+                    ${allServiceDescs
+                      .map(
+                        () => `
+                        <th>Qty</th>
+                        <th>Total Wgt</th>
+                        <th>Qty</th>
+                        <th>Total Wgt</th>
+                        <th>Qty</th>
+                        <th>Total Wgt</th>
+                      `
+                      )
+                      .join("")}
+                </tr>
+            </thead>
+            <tbody>
+                ${billingData.length > 0
+                  ? billingData
+                      .map(
+                        (row) => `
+                    <tr>
+                        <td>${row.sNo}</td>
+                        <td>${row.drawingNo || "-"}</td>
+                        <td>${row.markNo || "-"}</td>
+                        <td>${hideZero(row.itemWeight)}</td>
+                        ${fabricationDescs.map(() => `
+                            <td>${hideZero(row.uptoPreviousQty)}</td>
+                            <td>${hideZero(row.uptoPreviousTotalWgt)}</td>
+                            <td>${hideZero(row.presentQty)}</td>
+                            <td>${hideZero(row.presentTotalWgt)}</td>
+                            <td>${hideZero(row.cumulativeQty)}</td>
+                            <td>${hideZero(row.cumulativeTotalWgt)}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `).join("")}
+                        ${erectionDescs.map(() => `
+                            <td>${hideZero(row.erectionUptoPreviousQty)}</td>
+                            <td>${hideZero(row.erectionUptoPreviousTotalWgt)}</td>
+                            <td>${hideZero(row.erectionPresentQty)}</td>
+                            <td>${hideZero(row.erectionPresentTotalWgt)}</td>
+                            <td>${hideZero(row.erectionCumulativeQty)}</td>
+                            <td>${hideZero(row.erectionCumulativeTotalWgt)}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `).join("")}
+                        ${alignmentDescs.map(() => `
+                            <td>${hideZero(row.alignmentUptoPreviousQty)}</td>
+                            <td>${hideZero(row.alignmentUptoPreviousTotalWgt)}</td>
+                            <td>${hideZero(row.alignmentPresentQty)}</td>
+                            <td>${hideZero(row.alignmentPresentTotalWgt)}</td>
+                            <td>${hideZero(row.alignmentCumulativeQty)}</td>
+                            <td>${hideZero(row.alignmentCumulativeTotalWgt)}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `).join("")}
+                        ${paintingDescs.map(() => `
+                            <td>${hideZero(row.paintingUptoPreviousQty)}</td>
+                            <td>${hideZero(row.paintingUptoPreviousTotalWgt)}</td>
+                            <td>${hideZero(row.paintingPresentQty)}</td>
+                            <td>${hideZero(row.paintingPresentTotalWgt)}</td>
+                            <td>${hideZero(row.paintingCumulativeQty)}</td>
+                            <td>${hideZero(row.paintingCumulativeTotalWgt)}</td>
+                            <td>${row.raNo || "-"}</td>
+                        `).join("")}
+                    </tr>
+                    `
+                      )
+                      .join("") +
+                    `
+                    <tr class="total-row">
+                        <td colspan="4" style="text-align: right; padding: 15px; font-size: 14px; font-weight: bold;">TOTAL:</td>
+                        ${fabricationDescs.map(() => `
+                            <td>${hideZero(billingTotals.fabricationUptoPreviousQty)}</td>
+                            <td>${hideZero(billingTotals.fabricationUptoPreviousWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.fabricationPresentQty)}</td>
+                            <td>${hideZero(billingTotals.fabricationPresentWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.fabricationCumulativeQty)}</td>
+                            <td>${hideZero(billingTotals.fabricationCumulativeWeight.toFixed(3))}</td>
+                            <td>-</td>
+                        `).join("")}
+                        ${erectionDescs.map(() => `
+                            <td>${hideZero(billingTotals.erectionUptoPreviousQty)}</td>
+                            <td>${hideZero(billingTotals.erectionUptoPreviousWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.erectionPresentQty)}</td>
+                            <td>${hideZero(billingTotals.erectionPresentWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.erectionCumulativeQty)}</td>
+                            <td>${hideZero(billingTotals.erectionCumulativeWeight.toFixed(3))}</td>
+                            <td>-</td>
+                        `).join("")}
+                        ${alignmentDescs.map(() => `
+                            <td>${hideZero(billingTotals.alignmentUptoPreviousQty)}</td>
+                            <td>${hideZero(billingTotals.alignmentUptoPreviousWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.alignmentPresentQty)}</td>
+                            <td>${hideZero(billingTotals.alignmentPresentWeight.toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.alignmentCumulativeQty)}</td>
+                            <td>${hideZero(billingTotals.alignmentCumulativeWeight.toFixed(3))}</td>
+                            <td>-</td>
+                        `).join("")}
+                        ${paintingDescs.map(() => `
+                            <td>${hideZero(billingTotals.paintingUptoPreviousQty || 0)}</td>
+                            <td>${hideZero((billingTotals.paintingUptoPreviousWeight || 0).toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.paintingPresentQty || 0)}</td>
+                            <td>${hideZero((billingTotals.paintingPresentWeight || 0).toFixed(3))}</td>
+                            <td>${hideZero(billingTotals.paintingCumulativeQty || 0)}</td>
+                            <td>${hideZero((billingTotals.paintingCumulativeWeight || 0).toFixed(3))}</td>
+                            <td>-</td>
+                        `).join("")}
+                    </tr>
+                    `
+                  : `<tr><td colspan="${4 + allServiceDescs.length * 7}" style="text-align: center; padding: 40px; color: #6b7280;">No data available</td></tr>`}
+            </tbody>
+        </table>
+    </div>
+    <div class="signature-section">
+        <div class="company-name">For Bellary Infrastructure Pvt Ltd</div>
+        <div class="signature-line"></div>
+        <div class="signature-text">Authorized Signature</div>
+    </div>
+</body>
+</html>
+  `;
+};
+
+export default BillingReportDocument;
+
+
+import { useState, useEffect } from "react";
+import "react-toastify/dist/ReactToastify.css";
+import { toast } from "react-toastify";
+import axios from "axios";
+
+const Base_Billing_Report =`${API_NATURAL.MAIN_API}/api/V2.0`;
+
+const ApiHandler = ({
+  selectedClientName,
+  selectedWorkOrder,
+  selectedReportId,
+  selectedRANo,
+  selectedServiceDesc,
+  setClientNameOptions,
+  setWorkOrderOptions,
+  setSelectedWorkOrder,
+  setProjectNameOptions,
+  setSelectedProjectName,
+  setServiceDescOptions,
+  setSelectedServiceDesc,
+  setServiceDescDataModuleMap,
+  setRaNoOptions,
+  setSelectedRANo,
+  setErectionRawData,
+  setAlignmentRawData,
+  setBillingData,
+  setBillingTotals,
+  setLoading,
+  setTableLoading,
+  processTrigger,
+  setProcessTrigger
+}) => {
+
+  // NEW: For pre_fabricated_drawing_entry (Prefabricated Erection)
+  const [prefabErectionData, setPrefabErectionData] = useState([]);
+  const [paintingAssignedData, setPaintingAssignedData] = useState([]);
+  const [paintingProductionData, setPaintingProductionData] = useState([]);
+
+  // NEW STATE: To hold the correct Indv Weight (total_item_weight sum) from bits_drawing_entry
+  const [indvWeightMap, setIndvWeightMap] = useState({}); // key: drawingNo_markNo → totalItemWeight (in MT)
+
+  useEffect(() => {
+    const fetchClientNames = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${Base_Billing_Report}/getDistinctPlantLocationsAsClients/details`);
+        const data = Array.isArray(response.data)
+          ? response.data.map(loc => ({ value: loc, label: loc }))
+          : [];
+        setClientNameOptions(data);
+        if (data.length === 0) {
+          toast.warn("No clients found");
+        }
+      } catch (error) {
+        toast.error("Error fetching clients: " + (error.response?.data?.message || error.message));
+        console.error("Clients Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchClientNames();
+  }, []);
+
+  useEffect(() => {
+    const fetchWorkOrdersByClients = async () => {
+      if (selectedClientName.length === 0) {
+        setWorkOrderOptions([]);
+        setSelectedWorkOrder([]);
+        return;
+      }
+      try {
+        setLoading(true);
+        const promises = selectedClientName.map(client =>
+          axios.get(`${Base_Billing_Report}/getWorkOrdersByPlantLocation/details?plantLocation=${encodeURIComponent(client)}`)
+            .then(res => Array.isArray(res.data) ? res.data : [])
+            .catch(() => [])
+        );
+        const results = await Promise.all(promises);
+        const allWOs = results.flat();
+        const uniqueWOs = [...new Set(allWOs)];
+        const formatted = uniqueWOs.map(wo => ({ value: wo, label: wo }));
+        setWorkOrderOptions(formatted);
+      } catch (error) {
+        toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+        console.error("Work Orders Error:", error);
+        setWorkOrderOptions([]);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWorkOrdersByClients();
+  }, [selectedClientName]);
+
+  useEffect(() => {
+    const fetchWorkOrders = async () => {
+      try {
+        setLoading(true);
+        const response = await axios.get(`${Base_Billing_Report}/getworkorder/number`);
+        const workOrders = Array.isArray(response.data)
+          ? response.data.map((wo) => ({ value: wo, label: wo }))
+          : [];
+        setWorkOrderOptions(workOrders);
+        if (workOrders.length === 0) {
+          toast.warn("No work orders found in API response");
+        }
+      } catch (error) {
+        toast.error("Error fetching work orders: " + (error.response?.data?.message || error.message));
+        console.error("Work Orders Error:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchWorkOrders();
+  }, [selectedReportId]);
+
+  useEffect(() => {
+    const fetchProjectNamesAndOrderIds = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const projectNames = new Set();
+          const orderIds = new Set();
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getworkorder/number/${encodeURIComponent(workOrder)}`
+            );
+            const department = response.data.department || response.data.project_name;
+            const orderId = response.data.order_id || response.data.orderId;
+            if (department) projectNames.add(department);
+            if (orderId) orderIds.add(orderId);
+          }
+          const filteredProjects = Array.from(projectNames).map((dept) => ({
+            value: dept,
+            label: dept,
+          }));
+          setProjectNameOptions(filteredProjects);
+          setSelectedProjectName(filteredProjects.map((p) => p.value));
+          if (filteredProjects.length === 0) {
+            toast.warn("No project names found for selected work orders");
+          }
+          await fetchServiceDescriptions(Array.from(orderIds));
+        } catch (error) {
+          toast.error("Error fetching project names: " + (error.response?.data?.message || error.message));
+          console.error("Project Names Error:", error);
+          setProjectNameOptions([]);
+          setSelectedProjectName([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setProjectNameOptions([]);
+        setSelectedProjectName([]);
+        setServiceDescOptions([]);
+        setSelectedServiceDesc([]);
+        setServiceDescDataModuleMap({});
+      }
+    };
+    fetchProjectNamesAndOrderIds();
+  }, [selectedWorkOrder]);
+
+  const fetchServiceDescriptions = async (orderIds) => {
+    try {
+      setLoading(true);
+      const serviceDescs = new Set();
+      const dataModuleMap = {};
+      for (const orderId of orderIds) {
+        const response = await axios.get(`${Base_Billing_Report}/getBitsLinesByOrderId/details`, {
+          params: { orderId },
+        });
+        const lines = Array.isArray(response.data) ? response.data : [];
+        lines.forEach((line) => {
+          if (line.serviceDesc && line.serviceDesc.trim() !== "") {
+            serviceDescs.add(line.serviceDesc);
+            dataModuleMap[line.serviceDesc] = line.dataModule || "Unknown";
+          }
+        });
+      }
+      const filteredServiceDescs = Array.from(serviceDescs)
+        .sort()
+        .map((desc) => ({
+          value: desc,
+          label: desc,
+        }));
+      setServiceDescOptions(filteredServiceDescs);
+      setSelectedServiceDesc(filteredServiceDescs.map((desc) => desc.value));
+      setServiceDescDataModuleMap(dataModuleMap);
+      if (filteredServiceDescs.length === 0) {
+        toast.warn("No service descriptions found for selected work orders");
+      }
+    } catch (error) {
+      toast.error("Error fetching service descriptions: " + (error.response?.data?.message || error.message));
+      console.error("Service Descriptions Error:", error);
+      setServiceDescOptions([]);
+      setSelectedServiceDesc([]);
+      setServiceDescDataModuleMap({});
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchRANumbersFromAll = async () => {
+      if (selectedWorkOrder.length > 0) {
+        try {
+          setLoading(true);
+          const raNumbers = new Set();
+
+          for (const workOrder of selectedWorkOrder) {
+            const response = await axios.get(`${Base_Billing_Report}/getRaNumbersByWorkOrder/all`, {
+              params: { workOrder },
+            });
+            const raList = Array.isArray(response.data) ? response.data : [];
+            raList.forEach((ra) => raNumbers.add(ra));
+
+            const alignResp = await axios.get(
+              `${Base_Billing_Report}/alignment-production/report/ra-nos`,
+              { params: { workOrders: workOrder } }
+            );
+            const alignRaList = Array.isArray(alignResp.data) ? alignResp.data : [];
+            alignRaList.forEach((ra) => raNumbers.add(ra));
+
+            const paintingRaResp = await axios.get(
+              `${Base_Billing_Report}/painting-production/report/ra-nos`,
+              { params: { workOrders: workOrder } }
+            );
+            const paintingRaList = Array.isArray(paintingRaResp.data) ? paintingRaResp.data : [];
+            paintingRaList.forEach((ra) => raNumbers.add(ra));
+          }
+
+          const filteredRANos = Array.from(raNumbers)
+            .sort((a, b) => {
+              const aNum = parseInt(a.replace("RA.", ""));
+              const bNum = parseInt(b.replace("RA.", ""));
+              return aNum - bNum;
+            })
+            .map((ra) => ({
+              value: ra,
+              label: ra,
+            }));
+          setRaNoOptions(filteredRANos);
+          setSelectedRANo([]);
+          if (filteredRANos.length === 0) {
+            toast.warn("No RA numbers found for selected work orders");
+          }
+        } catch (error) {
+          toast.error("Error fetching RA numbers: " + (error.response?.data?.message || error.message));
+          console.error("RA Numbers Error:", error);
+          setRaNoOptions([]);
+          setSelectedRANo([]);
+        } finally {
+          setLoading(false);
+        }
+      } else {
+        setRaNoOptions([]);
+        setSelectedRANo([]);
+      }
+    };
+    fetchRANumbersFromAll();
+  }, [selectedWorkOrder]);
+
+  const fetchErectionData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/erection-production/report/erection-data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching erection data:", error);
+      toast.error("Failed to fetch erection data");
+      return [];
+    }
+  };
+
+  const fetchAlignmentData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/alignment-production/report/data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching alignment data:", error);
+      toast.error("Failed to fetch alignment data");
+      return [];
+    }
+  };
+
+  const fetchPaintingData = async (workOrders, raNumbers) => {
+    try {
+      const response = await axios.get(`${Base_Billing_Report}/painting-production/report/painting-data`, {
+        params: {
+          workOrders: workOrders.join(","),
+          raNos: raNumbers.join(","),
+        },
+      });
+      return Array.isArray(response.data) ? response.data : [];
+    } catch (error) {
+      console.error("Error fetching painting data:", error);
+      toast.error("Failed to fetch painting data");
+      return [];
+    }
+  };
+
+  const fetchErectionAssignedRaNoData = async (workOrders) => {
+    try {
+      const promises = workOrders.map(wo =>
+        axios.get(`${Base_Billing_Report}/erection-assigned-ra-no/searchAssignedRaNoByWorkOrder/details`, {
+          params: { workOrder: wo }
+        }).catch(() => ({ data: [] }))
+      );
+      const results = await Promise.all(promises);
+      return results.flatMap(r => r.data);
+    } catch (error) {
+      console.error("Error fetching erection_assigned_ra_no:", error);
+      return [];
+    }
+  };
+
+  const fetchAlignmentAssignedRaNoData = async (workOrders) => {
+    try {
+      const promises = workOrders.map(wo =>
+        axios.get(`${Base_Billing_Report}/alignment-assigned-ra-no/searchAssignedRaNoByWorkOrder/details`, {
+          params: { workOrder: wo }
+        }).catch(() => ({ data: [] }))
+      );
+      const results = await Promise.all(promises);
+      return results.flatMap(r => r.data);
+    } catch (error) {
+      console.error("Error fetching alignment_assigned_ra_no:", error);
+      return [];
+    }
+  };
+
+  const fetchPaintingAssignedRaNoData = async (workOrders) => {
+    try {
+      const promises = workOrders.map(wo =>
+        axios.get(`${Base_Billing_Report}/painting-assigned/searchAssignedRaNoByWorkOrder/details`, {
+          params: { workOrder: wo }
+        }).catch(() => ({ data: [] }))
+      );
+      const results = await Promise.all(promises);
+      return results.flatMap(r => r.data);
+    } catch (error) {
+      console.error("Error fetching painting_assigned_ra_no:", error);
+      return [];
+    }
+  };
+
+  const fetchPrefabErectionData = async (workOrders) => {
+    try {
+      const promises = workOrders.map(wo =>
+        axios.get(`${Base_Billing_Report}/getPreFabricatedEntriesByWorkOrder/details`, {
+          params: { workOrder: wo }
+        }).then(res => Array.isArray(res.data) ? res.data : [])
+         .catch(() => [])
+      );
+      const results = await Promise.all(promises);
+      return results.flat();
+    } catch (error) {
+      console.error("Error fetching pre_fabricated_drawing_entry data:", error);
+      return [];
+    }
+  };
+
+  // NEW: Fetch correct total_item_weight sum from bits_drawing_entry for selected work orders
+  const fetchIndvWeightFromDrawingEntry = async (workOrders) => {
+    try {
+      const weightMap = {};
+      for (const workOrder of workOrders) {
+        const response = await axios.get(`${Base_Billing_Report}/getTotalItemWeightByWorkOrder/details`, {
+          params: { workOrder }
+        });
+        const data = Array.isArray(response.data) ? response.data : [];
+        data.forEach(item => {
+          const key = `${item.drawingNo}_${item.markNo}`;
+          if (!weightMap[key]) {
+            weightMap[key] = 0;
+          }
+          weightMap[key] += parseFloat(item.totalItemWeight || 0) / 1000; // convert to MT and sum
+        });
+      }
+      setIndvWeightMap(weightMap);
+    } catch (error) {
+      console.error("Error fetching total_item_weight from bits_drawing_entry:", error);
+      toast.warn("Could not fetch individual weights from drawing entry");
+      setIndvWeightMap({});
+    }
+  };
+
+  useEffect(() => {
+    if (processTrigger) {
+      processBillingReportsData();
+      setProcessTrigger(false);
+    }
+  }, [processTrigger]);
+
+  const processBillingReportsData = async () => {
+    if (selectedWorkOrder.length === 0 || selectedRANo.length === 0 || selectedServiceDesc.length === 0) {
+      toast.error("Please select at least one Work Order, RA Number, and Service Description");
+      return;
+    }
+
+    try {
+      setTableLoading(true);
+
+      // NEW: Fetch correct Indv Weight first
+      await fetchIndvWeightFromDrawingEntry(selectedWorkOrder);
+
+      let allFabData = [];
+      let erectionData = [];
+      let alignmentData = [];
+      let paintingData = [];
+      let erectionAssignedData = [];
+      let alignmentAssignedData = [];
+      let paintingAssignedData = [];
+      let prefabErectionRawData = [];
+      let raNumbersToFetch = [...selectedRANo];
+
+      const selectedRaNo = selectedRANo[0];
+      const currentRaNumber = parseInt(selectedRaNo.replace("RA.", "")) || 1;
+
+      if (selectedRaNo !== "RA.01") {
+        raNumbersToFetch = Array.from({ length: currentRaNumber }, (_, i) => `RA.${String(i + 1).padStart(2, "0")}`);
+      }
+
+      // Fetch normal fabrication data
+      for (const workOrder of selectedWorkOrder) {
+        for (const raNo of raNumbersToFetch) {
+          try {
+            const response = await axios.get(
+              `${Base_Billing_Report}/getRawFabricationDataByWorkOrderAndRaNo/details`,
+              { params: { workOrder, raNo } }
+            );
+            if (response.data.success && Array.isArray(response.data.data)) {
+              allFabData.push(...response.data.data);
+            }
+          } catch (error) {
+            console.error(`Error fetching fab data for WO: ${workOrder}, RA: ${raNo}`, error);
+          }
+        }
+      }
+
+      erectionData = await fetchErectionData(selectedWorkOrder, raNumbersToFetch);
+      setErectionRawData(erectionData);
+
+      alignmentData = await fetchAlignmentData(selectedWorkOrder, raNumbersToFetch);
+      setAlignmentRawData(alignmentData);
+
+      paintingData = await fetchPaintingData(selectedWorkOrder, raNumbersToFetch);
+
+      erectionAssignedData = await fetchErectionAssignedRaNoData(selectedWorkOrder);
+      alignmentAssignedData = await fetchAlignmentAssignedRaNoData(selectedWorkOrder);
+      paintingAssignedData = await fetchPaintingAssignedRaNoData(selectedWorkOrder);
+      prefabErectionRawData = await fetchPrefabErectionData(selectedWorkOrder);
+
+      if (allFabData.length === 0 && erectionData.length === 0 && alignmentData.length === 0 && paintingData.length === 0 &&
+          erectionAssignedData.length === 0 && alignmentAssignedData.length === 0 && paintingAssignedData.length === 0 && prefabErectionRawData.length === 0) {
+        toast.warn("No data found for selected filters");
+        setBillingData([]);
+        return;
+      }
+
+      const assignedRaNoMap = {};
+
+      erectionAssignedData.forEach(item => {
+        const key = `${item.drawing_no || item.drawingNo}_${item.mark_no || item.markNo}`;
+        if (!assignedRaNoMap[key]) {
+          assignedRaNoMap[key] = { drawingNo: item.drawing_no || item.drawingNo, markNo: item.mark_no || item.markNo, markWeight: 0 };
+        }
+        assignedRaNoMap[key].markWeight += parseFloat(item.mark_weight || item.markWeight || 0);
+      });
+
+      alignmentAssignedData.forEach(item => {
+        const key = `${item.drawing_no || item.drawingNo}_${item.mark_no || item.markNo}`;
+        if (!assignedRaNoMap[key]) {
+          assignedRaNoMap[key] = { drawingNo: item.drawing_no || item.drawingNo, markNo: item.mark_no || item.markNo, markWeight: 0 };
+        }
+        assignedRaNoMap[key].markWeight += parseFloat(item.mark_weight || item.markWeight || 0);
+      });
+
+      paintingAssignedData.forEach(item => {
+        const key = `${item.drawing_no || item.drawingNo}_${item.mark_no || item.markNo}`;
+        if (!assignedRaNoMap[key]) {
+          assignedRaNoMap[key] = { drawingNo: item.drawing_no || item.drawingNo, markNo: item.mark_no || item.markNo, markWeight: 0 };
+        }
+        assignedRaNoMap[key].markWeight += parseFloat(item.mark_weight || item.markWeight || 0);
+      });
+
+      prefabErectionRawData.forEach(item => {
+        const key = `${item.drawingNo}_${item.markNo}`;
+        assignedRaNoMap[key] = {
+          drawingNo: item.drawingNo,
+          markNo: item.markNo,
+          markWeight: parseFloat(item.markWeight || 0)
+        };
+      });
+
+      const fabGrouped = allFabData.reduce((acc, entry) => {
+        const drawingNo = entry.drawingNo || entry.drawing_no || "-";
+        const markNo = entry.markNo || entry.mark_no || "-";
+        const raNo = entry.raNo || entry.ra_no || "-";
+        const key = `${drawingNo}_${markNo}`;
+
+        if (!acc[key]) acc[key] = { drawingNo, markNo, raData: {} };
+        if (!acc[key].raData[raNo]) {
+          acc[key].raData[raNo] = {
+            totalItemWeight: 0,
+            markedQty: parseFloat(entry.markedQty || entry.marked_qty || 0),
+            totalMarkedWgt: 0,
+            entryCount: 0,
+          };
+        }
+        acc[key].raData[raNo].totalItemWeight += parseFloat(entry.totalItemWeight || entry.total_item_weight || 0);
+        acc[key].raData[raNo].totalMarkedWgt += parseFloat(entry.totalMarkedWgt || entry.total_marked_wgt || 0);
+        acc[key].raData[raNo].entryCount += 1;
+        return acc;
+      }, {});
+
+      const erectionGrouped = erectionData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const alignmentGrouped = alignmentData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const paintingGrouped = paintingData.reduce((acc, e) => {
+        const key = `${e.drawingNo}_${e.markNo}_${e.raNo}`;
+        if (!acc[key]) {
+          acc[key] = {
+            drawingNo: e.drawingNo,
+            markNo: e.markNo,
+            raNo: e.raNo,
+            markQty: parseFloat(e.markQty || 0),
+            totalMarkWeight: parseFloat(e.totalMarkWeight || 0),
+          };
+        }
+        return acc;
+      }, {});
+
+      const raNo = selectedRANo[0];
+      const raNumber = parseInt(raNo.replace("RA.", "")) || 1;
+
+      const allKeys = new Set([
+        ...Object.keys(fabGrouped),
+        ...Object.keys(erectionGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+        ...Object.keys(alignmentGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+        ...Object.keys(paintingGrouped).map(k => k.split('_').slice(0, 2).join('_')),
+        ...Object.keys(assignedRaNoMap),
+      ]);
+
+      const finalData = [];
+      let index = 1;
+
+      for (const key of allKeys) {
+        const [drawingNo, markNo] = key.split("_");
+
+        // FIXED: Use correct total_item_weight sum from bits_drawing_entry
+        let sourceItemWeight = "0.000";
+        if (indvWeightMap[key]) {
+          sourceItemWeight = indvWeightMap[key].toFixed(3);
+        } else if (assignedRaNoMap[key]) {
+          sourceItemWeight = (assignedRaNoMap[key].markWeight / 1000).toFixed(3);
+        }
+
+        const fab = fabGrouped[key] || { raData: {} };
+        const erecEntries = Object.values(erectionGrouped).filter(
+          e => e.drawingNo === drawingNo && e.markNo === markNo
+        );
+        const alignEntries = Object.values(alignmentGrouped).filter(
+          e => e.drawingNo === drawingNo && (e.markNo || e.mark_no) === markNo
+        );
+        const paintEntries = Object.values(paintingGrouped).filter(
+          e => e.drawingNo === drawingNo && e.markNo === markNo
+        );
+
+        let fabUptoPrevQty = 0, fabUptoPrevWgt = 0;
+        let fabPresentQty = 0, fabPresentWgt = 0;
+
+        if (raNo === "RA.01") {
+          const fabRa = fab.raData[raNo] || {};
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = fabRa.totalMarkedWgt || 0;
+        } else {
+          for (const r in fab.raData) {
+            if (parseInt(r.replace("RA.", "")) < raNumber) {
+              fabUptoPrevQty += fab.raData[r].markedQty || 0;
+              fabUptoPrevWgt += parseFloat(fab.raData[r].totalMarkedWgt || 0);
+            }
+          }
+          const fabRa = fab.raData[raNo] || {};
+          fabPresentQty = fabRa.markedQty || 0;
+          fabPresentWgt = fabRa.totalMarkedWgt || 0;
+        }
+
+        const presentErec = erecEntries.find(e => e.raNo === raNo);
+        const prevErec = erecEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+        const erecPresentQty = presentErec ? presentErec.markQty : 0;
+        const erecPresentWgt = presentErec ? (presentErec.totalMarkWeight || 0) : 0;
+        let erecUptoPrevQty = 0, erecUptoPrevWgt = 0;
+        prevErec.forEach(e => {
+          erecUptoPrevQty += e.markQty;
+          erecUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        const presentAlign = alignEntries.find(e => e.raNo === raNo);
+        const prevAlign = alignEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+        const alignPresentQty = presentAlign ? presentAlign.markQty : 0;
+        const alignPresentWgt = presentAlign ? (presentAlign.totalMarkWeight || 0) : 0;
+        let alignUptoPrevQty = 0, alignUptoPrevWgt = 0;
+        prevAlign.forEach(e => {
+          alignUptoPrevQty += e.markQty;
+          alignUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        const presentPaint = paintEntries.find(e => e.raNo === raNo);
+        const prevPaint = paintEntries.filter(e => parseInt(e.raNo.replace("RA.", "")) < raNumber);
+        const paintPresentQty = presentPaint ? presentPaint.markQty : 0;
+        const paintPresentWgt = presentPaint ? (presentPaint.totalMarkWeight || 0) : 0;
+        let paintUptoPrevQty = 0, paintUptoPrevWgt = 0;
+        prevPaint.forEach(e => {
+          paintUptoPrevQty += e.markQty;
+          paintUptoPrevWgt += parseFloat(e.totalMarkWeight || 0);
+        });
+
+        finalData.push({
+          sNo: index++,
+          drawingNo,
+          markNo,
+          itemWeight: sourceItemWeight,
+          uptoPreviousQty: fabUptoPrevQty,
+          uptoPreviousTotalWgt: (fabUptoPrevWgt / 1000).toFixed(3),
+          presentQty: fabPresentQty,
+          presentTotalWgt: (fabPresentWgt / 1000).toFixed(3),
+          cumulativeQty: fabUptoPrevQty + fabPresentQty,
+          cumulativeTotalWgt: ((fabUptoPrevWgt + fabPresentWgt) / 1000).toFixed(3),
+
+          erectionUptoPreviousQty: erecUptoPrevQty,
+          erectionUptoPreviousTotalWgt: (erecUptoPrevWgt / 1000).toFixed(3),
+          erectionPresentQty: erecPresentQty,
+          erectionPresentTotalWgt: (erecPresentWgt / 1000).toFixed(3),
+          erectionCumulativeQty: erecUptoPrevQty + erecPresentQty,
+          erectionCumulativeTotalWgt: ((erecUptoPrevWgt + erecPresentWgt) / 1000).toFixed(3),
+
+          alignmentUptoPreviousQty: alignUptoPrevQty,
+          alignmentUptoPreviousTotalWgt: (alignUptoPrevWgt / 1000).toFixed(3),
+          alignmentPresentQty: alignPresentQty,
+          alignmentPresentTotalWgt: (alignPresentWgt / 1000).toFixed(3),
+          alignmentCumulativeQty: alignUptoPrevQty + alignPresentQty,
+          alignmentCumulativeTotalWgt: ((alignUptoPrevWgt + alignPresentWgt) / 1000).toFixed(3),
+
+          paintingUptoPreviousQty: paintUptoPrevQty,
+          paintingUptoPreviousTotalWgt: (paintUptoPrevWgt / 1000).toFixed(3),
+          paintingPresentQty: paintPresentQty,
+          paintingPresentTotalWgt: (paintPresentWgt / 1000).toFixed(3),
+          paintingCumulativeQty: paintUptoPrevQty + paintPresentQty,
+          paintingCumulativeTotalWgt: ((paintUptoPrevWgt + paintPresentWgt) / 1000).toFixed(3),
+
+          raNo
+        });
+      }
+
+      const totals = finalData.reduce((acc, r) => ({
+        ...acc,
+        fabricationUptoPreviousQty: acc.fabricationUptoPreviousQty + r.uptoPreviousQty,
+        fabricationUptoPreviousWeight: acc.fabricationUptoPreviousWeight + parseFloat(r.uptoPreviousTotalWgt),
+        fabricationPresentQty: acc.fabricationPresentQty + r.presentQty,
+        fabricationPresentWeight: acc.fabricationPresentWeight + parseFloat(r.presentTotalWgt),
+        fabricationCumulativeQty: acc.fabricationCumulativeQty + r.cumulativeQty,
+        fabricationCumulativeWeight: acc.fabricationCumulativeWeight + parseFloat(r.cumulativeTotalWgt),
+
+        erectionUptoPreviousQty: acc.erectionUptoPreviousQty + r.erectionUptoPreviousQty,
+        erectionUptoPreviousWeight: acc.erectionUptoPreviousWeight + parseFloat(r.erectionUptoPreviousTotalWgt),
+        erectionPresentQty: acc.erectionPresentQty + r.erectionPresentQty,
+        erectionPresentWeight: acc.erectionPresentWeight + parseFloat(r.erectionPresentTotalWgt),
+        erectionCumulativeQty: acc.erectionCumulativeQty + r.erectionCumulativeQty,
+        erectionCumulativeWeight: acc.erectionCumulativeWeight + parseFloat(r.erectionCumulativeTotalWgt),
+
+        alignmentUptoPreviousQty: acc.alignmentUptoPreviousQty + r.alignmentUptoPreviousQty,
+        alignmentUptoPreviousWeight: acc.alignmentUptoPreviousWeight + parseFloat(r.alignmentUptoPreviousTotalWgt),
+        alignmentPresentQty: acc.alignmentPresentQty + r.alignmentPresentQty,
+        alignmentPresentWeight: acc.alignmentPresentWeight + parseFloat(r.alignmentPresentTotalWgt),
+        alignmentCumulativeQty: acc.alignmentCumulativeQty + r.alignmentCumulativeQty,
+        alignmentCumulativeWeight: acc.alignmentCumulativeWeight + parseFloat(r.alignmentCumulativeTotalWgt),
+
+        paintingUptoPreviousQty: acc.paintingUptoPreviousQty + r.paintingUptoPreviousQty,
+        paintingUptoPreviousWeight: acc.paintingUptoPreviousWeight + parseFloat(r.paintingUptoPreviousTotalWgt),
+        paintingPresentQty: acc.paintingPresentQty + r.paintingPresentQty,
+        paintingPresentWeight: acc.paintingPresentWeight + parseFloat(r.paintingPresentTotalWgt),
+        paintingCumulativeQty: acc.paintingCumulativeQty + r.paintingCumulativeQty,
+        paintingCumulativeWeight: acc.paintingCumulativeWeight + parseFloat(r.paintingCumulativeTotalWgt),
+      }), {
+        fabricationUptoPreviousQty: 0, fabricationUptoPreviousWeight: 0,
+        fabricationPresentQty: 0, fabricationPresentWeight: 0,
+        fabricationCumulativeQty: 0, fabricationCumulativeWeight: 0,
+        erectionUptoPreviousQty: 0, erectionUptoPreviousWeight: 0,
+        erectionPresentQty: 0, erectionPresentWeight: 0,
+        erectionCumulativeQty: 0, erectionCumulativeWeight: 0,
+        alignmentUptoPreviousQty: 0, alignmentUptoPreviousWeight: 0,
+        alignmentPresentQty: 0, alignmentPresentWeight: 0,
+        alignmentCumulativeQty: 0, alignmentCumulativeWeight: 0,
+        paintingUptoPreviousQty: 0, paintingUptoPreviousWeight: 0,
+        paintingPresentQty: 0, paintingPresentWeight: 0,
+        paintingCumulativeQty: 0, paintingCumulativeWeight: 0,
+      });
+
+      setBillingData(finalData);
+      setBillingTotals(totals);
+    } catch (error) {
+      toast.error("Error processing data: " + (error.response?.data?.message || error.message));
+      setBillingData([]);
+    } finally {
+      setTableLoading(false);
+    }
+  };
+
+  return null;
+};
+
+export default ApiHandler;
+
+
+import { Calendar } from "lucide-react";
+import "../ReportsNewComponent/designbillingreport.css";
+
+const BillingTable = ({
+  showTable,
+  tableLoading,
+  billingData,
+  getServiceDescriptionsByModule,
+  billingTotals,
+  displayValue,
+}) => {
+  const { fabricationDescs, erectionDescs, alignmentDescs, paintingDescs } = getServiceDescriptionsByModule();
+
+  return (
+    <div className="billing_lotus_koala_terran">
+      {tableLoading ? (
+        <div className="billing_lotus_octopus_terran">
+          <div className="billing_lotus_jellyfish_terran"></div>
+          <span>Loading data...</span>
+        </div>
+      ) : (
+        <>
+          <div className="billing_lotus_kangaroo_terran_table">
+            <table className="billing_lotus_koala_lition_table">
+              <thead>
+                <tr>
+                  <th colSpan="4" className="billing_lotus_service_header_terran">
+                    <span>DESCRIPTION</span>
+                  </th>
+                  {fabricationDescs.map((desc) => (
+                    <th
+                      colSpan="7"
+                      className="billing_lotus_service_header_terran"
+                      key={`fab-${desc}`}
+                    >
+                      <span>{desc.toUpperCase()}</span>
+                    </th>
+                  ))}
+                  {erectionDescs.map((desc) => (
+                    <th
+                      colSpan="7"
+                      className="billing_lotus_service_header_terran"
+                      key={`ere-${desc}`}
+                    >
+                      <span>{desc.toUpperCase()}</span>
+                    </th>
+                  ))}
+                  {alignmentDescs.map((desc) => (
+                    <th
+                      colSpan="7"
+                      className="billing_lotus_service_header_terran"
+                      key={`ali-${desc}`}
+                    >
+                      <span>{desc.toUpperCase()}</span>
+                    </th>
+                  ))}
+                  {paintingDescs.map((desc) => (
+                    <th
+                      colSpan="7"
+                      className="billing_lotus_service_header_terran"
+                      key={`paint-${desc}`}
+                    >
+                      <span>{desc.toUpperCase()}</span>
+                    </th>
+                  ))}
+                </tr>
+                <tr>
+                  <th rowSpan="2" className="billing-sno">S No</th>
+                  <th rowSpan="2" className="billing-drawing">Drawing No</th>
+                  <th rowSpan="2" className="billing-mark">Mark No</th>
+                  <th rowSpan="2" className="billing-indv">Indv Wgt</th>
+                  {[...fabricationDescs, ...erectionDescs, ...alignmentDescs, ...paintingDescs].map(() => (
+                    <>
+                      <th colSpan="2" className="billing_lotus_service_header_terran">
+                        <span>Upto Previous</span>
+                      </th>
+                      <th colSpan="2" className="billing_lotus_service_header_terran">
+                        <span>Present</span>
+                      </th>
+                      <th colSpan="2" className="billing_lotus_service_header_terran">
+                        <span>Cumulative</span>
+                      </th>
+                      <th rowSpan="2" className="billing-ra">RA NO</th>
+                    </>
+                  ))}
+                </tr>
+
+                <tr className="billing-subheader-row">
+                  {[...fabricationDescs, ...erectionDescs, ...alignmentDescs, ...paintingDescs].map(() => (
+                    <>
+                      <th className="billing-subheader">Qty</th>
+                      <th className="billing-subheader">Total Wgt</th>
+                      <th className="billing-subheader">Qty</th>
+                      <th className="billing-subheader">Total Wgt</th>
+                      <th className="billing-subheader">Qty</th>
+                      <th className="billing-subheader">Total Wgt</th>
+                    </>
+                  ))}
+                </tr>
+              </thead>
+
+              <tbody>
+                {billingData.length > 0 ? (
+                  <>
+                    {billingData.map((row) => (
+                      <tr
+                        key={row.sNo}
+                        className="billing-data-row billing_lotus_data_row_hover"  
+                      >
+                        <td className="billing-sno" style={{ color: "#ffffff" }}>
+                          {row.sNo}
+                        </td>
+                        <td className="billing-drawing" style={{ color: "#ffffff" }}>
+                          {row.drawingNo || "-"}
+                        </td>
+                        <td className="billing-mark" style={{ color: "#ffffff" }}>
+                          {row.markNo || "-"}
+                        </td>
+                        <td className="billing-indv" style={{ color: "#ffffff" }}>
+                          {displayValue(row.itemWeight)}
+                        </td>
+
+                        {/* Fabrication */}
+                        {fabricationDescs.map(() => (
+                          <>
+                            <td>{displayValue(row.uptoPreviousQty)}</td>
+                            <td>{displayValue(row.uptoPreviousTotalWgt)}</td>
+                            <td>{displayValue(row.presentQty)}</td>
+                            <td>{displayValue(row.presentTotalWgt)}</td>
+                            <td>{displayValue(row.cumulativeQty)}</td>
+                            <td>{displayValue(row.cumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+
+                        {/* Erection */}
+                        {erectionDescs.map(() => (
+                          <>
+                            <td>{displayValue(row.erectionUptoPreviousQty)}</td>
+                            <td>{displayValue(row.erectionUptoPreviousTotalWgt)}</td>
+                            <td>{displayValue(row.erectionPresentQty)}</td>
+                            <td>{displayValue(row.erectionPresentTotalWgt)}</td>
+                            <td>{displayValue(row.erectionCumulativeQty)}</td>
+                            <td>{displayValue(row.erectionCumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+
+                        {/* Alignment */}
+                        {alignmentDescs.map(() => (
+                          <>
+                            <td>{displayValue(row.alignmentUptoPreviousQty)}</td>
+                            <td>{displayValue(row.alignmentUptoPreviousTotalWgt)}</td>
+                            <td>{displayValue(row.alignmentPresentQty)}</td>
+                            <td>{displayValue(row.alignmentPresentTotalWgt)}</td>
+                            <td>{displayValue(row.alignmentCumulativeQty)}</td>
+                            <td>{displayValue(row.alignmentCumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+
+                        {/* NEW: Painting */}
+                        {paintingDescs.map(() => (
+                          <>
+                            <td>{displayValue(row.paintingUptoPreviousQty)}</td>
+                            <td>{displayValue(row.paintingUptoPreviousTotalWgt)}</td>
+                            <td>{displayValue(row.paintingPresentQty)}</td>
+                            <td>{displayValue(row.paintingPresentTotalWgt)}</td>
+                            <td>{displayValue(row.paintingCumulativeQty)}</td>
+                            <td>{displayValue(row.paintingCumulativeTotalWgt)}</td>
+                            <td>{row.raNo || "-"}</td>
+                          </>
+                        ))}
+                      </tr>
+                    ))}
+                    <tr className="billing-total-row">
+                      <td colSpan="4"><strong>TOTAL</strong></td>
+
+                      {fabricationDescs.map(() => (
+                        <>
+                          <td><strong>{displayValue(billingTotals.fabricationUptoPreviousQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.fabricationUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.fabricationPresentQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.fabricationPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.fabricationCumulativeQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.fabricationCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+
+                      {erectionDescs.map(() => (
+                        <>
+                          <td><strong>{displayValue(billingTotals.erectionUptoPreviousQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.erectionUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.erectionPresentQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.erectionPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.erectionCumulativeQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.erectionCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+
+                      {alignmentDescs.map(() => (
+                        <>
+                          <td><strong>{displayValue(billingTotals.alignmentUptoPreviousQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.alignmentUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.alignmentPresentQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.alignmentPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.alignmentCumulativeQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.alignmentCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+
+                      {paintingDescs.map(() => (
+                        <>
+                          <td><strong>{displayValue(billingTotals.paintingUptoPreviousQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.paintingUptoPreviousWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.paintingPresentQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.paintingPresentWeight.toFixed(3))}</strong></td>
+                          <td><strong>{displayValue(billingTotals.paintingCumulativeQty)}</strong></td>
+                          <td><strong>{displayValue(billingTotals.paintingCumulativeWeight.toFixed(3))}</strong></td>
+                          <td>-</td>
+                        </>
+                      ))}
+                    </tr>
+                  </>
+                ) : (
+                  <tr>
+                    <td colSpan={ 4 + (fabricationDescs.length + erectionDescs.length + alignmentDescs.length + paintingDescs.length) * 7}
+                      className="billing_lotus_panda_terran">
+                      <div className="billing_lotus_flamingo_terran">
+                        <Calendar className="billing_lotus_peacock_terran" />
+                        <span>No data available. Please check your selections and try again.</span>
+                      </div>
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+        </>
+      )}
+    </div>
+  );
+};
+
+export default BillingTable;
+
+take this codes and now now in this BillingReports everything is wokring fine ok i will explain the code to yu ok like in the BillingReports in the client name the data is fecthing from bits_po_entry_header related plant_location ok then based on selected client name(plant_location) related work_order will be shwing in work order ok and then baswd on selected work order related department will be showing in project name ok and then based on selected work order related order_id mapped in bits_po_entry_lines relaated service_desc will be showing in the service description ok here for every service_desc there will be a data_module like fabrication,erection,alignment ,painting and prefabricatederection many more ok and then based on selected work order related order_id mapped in various tables like fabrication_drawing_entry,erection_production,alignment_production,painting_production and all  related ra_no will be showing in RA NO ok when i search by selecting these then in below table the selected work order related order_id data will be showing based on RA NO chnaging ok wvweything is wokring fine andnow in thie adda new featur elike 
+
+
+Only add dynamic RA NO per module:For each module (fabrication, erection, alignment, painting), show in RA NO column the list of RA NOs that contributed to Previous and Present for that row and module.
+Example: if fabrication has data in RA.01, RA.02 (previous) and RA.06 (present), show "RA.01, RA.02, RA.06"
+If only present: show "RA.06"
+If only previous: show "RA.01, RA.02"
+If none: "-"
+Each module independent (erection can have different RAs than fabrication)
+
+Generate full updated codes:ApiHandler.jsx (add dynamic RA NO fields: fabRaNo, erectionRaNo, alignmentRaNo, paintingRaNo)
+BillingTable.jsx (use these new fields instead of row.raNo)
+BillingReportDocument.jsx (use the new dynamic RA NO fields in the HTML template)
+
+Keep all existing functionality, styling, and structure. No comments in code, full files only.
+
+
+make sure so not se typescript ok use only JSX only ok start i hoep you understood and start kaape the other all existing as untouched ok and make sure thie dynamic RA NO applied for all like fabrication,erection ,alignment and painting also ok start 

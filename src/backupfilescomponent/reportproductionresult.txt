@@ -1,0 +1,1540 @@
+import { useState, useEffect, useRef } from "react";
+import { toast, ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+import {ArrowLeft } from "lucide-react";
+import "../ReportsNewComponent/reportresultsproduction.css";
+import ReportTemplateFabrication from "../ReportsNewComponent/ReportTemplateFabrication";
+import ReportTemplateErection from "../ReportsNewComponent/ReportTemplateErection";
+import ReportTemplateAlignment from "../ReportsNewComponent/ReportTemplateAlignment";
+import ReportTemplateMeterOriginal from "../ReportsNewComponent/ReportTemplateMeter";
+import ReportTemplateCubicMeterOriginal from "../ReportsNewComponent/ReportTemplateCubicMeter";
+import ReportTemplateSquareMeterOriginal from "../ReportsNewComponent/ReportRemplateSquareMeter";
+import ReportTemplateMeterErectionOriginal from "../ReportsNewComponent/ReportTemplateMeterErection";
+// Hi khaja: Importing the new component for cubic meter erection
+import ReportTemplateCubicMeterErectionOriginal from "../ReportsNewComponent/ReportTemplateCubicMeterErection";
+// Hi gouse: Importing the new component for meter alignment
+import ReportTemplateMeterAlignmentOriginal from "../ReportsNewComponent/ReportTemplateMeterAlignment";
+// Hi gouse: Importing the new component for inch meter fabrication
+import ReportTemplateInchMeterOriginal from "../ReportsNewComponent/ReportTemplateInchMeter";
+// Hi srinivas: Importing the new component for inch meter erection
+import ReportTemplateInchMeterErectionOriginal from "../ReportsNewComponent/ReportTemplateInchMeterErection";
+// Hi bill: Importing the new component for square meter erection
+import ReportTemplateSquareMeterErectionOriginal from "../ReportsNewComponent/ReportTemplateSquareMeterErection";
+// Hi me: Importing the new component for inch meter alignment
+import ReportTemplateInchMeterAlignmentOriginal from "../ReportsNewComponent/ReportTemplateInchMeterAlignment";
+// Hi me: Importing the new component for square meter alignment
+import ReportTemplateSquareMeterAlignmentOriginal from "../ReportsNewComponent/ReportTemplateSquareMeterAlignmentOriginal";
+// Hi cubic: Importing the new component for cubic meter alignment
+import ReportTemplateCubicMeterAlignmentOriginal from "../ReportsNewComponent/ReportTemplateCubicMeterAlignment";
+
+const API_NATURAL = "http://195.35.45.56:5522/api/V2.0";
+
+const ReportProductionResult = ({ onBack }) => {
+  const [formData, setFormData] = useState({
+    clientName: "",
+    workOrder: "",
+    department: "",
+    serviceDescription: "",
+    raNo: "",
+  });
+
+  const [orderId, setOrderId] = useState(null);
+  const [dataModule, setDataModule] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [showFabricationReport, setShowFabricationReport] = useState(false);
+  const [showErectionReport, setShowErectionReport] = useState(false);
+  const [showAlignmentReport, setShowAlignmentReport] = useState(false);
+  const [showMeterReport, setShowMeterReport] = useState(false);
+  const [showCubicMeterReport, setShowCubicMeterReport] = useState(false);
+  const [showSquareMeterReport, setShowSquareMeterReport] = useState(false);
+  const [showMeterErectionReport, setShowMeterErectionReport] = useState(false);
+  // Hi khaja: New state for cubic meter erection report visibility
+  const [showCubicMeterErectionReport, setShowCubicMeterErectionReport] = useState(false);
+  // Hi gouse: New state for meter alignment report visibility
+  const [showMeterAlignmentReport, setShowMeterAlignmentReport] = useState(false);
+  // Hi gouse: New state for inch meter fabrication report visibility
+  const [showInchMeterReport, setShowInchMeterReport] = useState(false);
+  // Hi srinivas: New state for inch meter erection report visibility
+  const [showInchMeterErectionReport, setShowInchMeterErectionReport] = useState(false);
+  // Hi bill: New state for square meter erection report visibility
+  const [showSquareMeterErectionReport, setShowSquareMeterErectionReport] = useState(false);
+  // Hi me: New state for inch meter alignment report visibility
+  const [showInchMeterAlignmentReport, setShowInchMeterAlignmentReport] = useState(false);
+  // Hi me: New state for square meter alignment report visibility
+  const [showSquareMeterAlignmentReport, setShowSquareMeterAlignmentReport] = useState(false);
+  // Hi cubic: New state for cubic meter alignment report visibility
+  const [showCubicMeterAlignmentReport, setShowCubicMeterAlignmentReport] = useState(false);
+  // Hi khaja: Add missing reportParams state to fix setReportParams error
+  const [reportParams, setReportParams] = useState(null);
+
+  const [clientNames, setClientNames] = useState([]);
+  const [workOrders, setWorkOrders] = useState([]);
+  const [workOrdersRaw, setWorkOrdersRaw] = useState([]);
+  const [serviceDescriptions, setServiceDescriptions] = useState([]);
+  const [allWorkOrderRaOptions, setAllWorkOrderRaOptions] = useState([]);
+  const [raOptions, setRaOptions] = useState([]);
+  const [departmentOptions, setDepartmentOptions] = useState([]);
+
+  const [serviceLineLookup, setServiceLineLookup] = useState({});
+  const [filteredCustomers, setFilteredCustomers] = useState([]);
+  const [customerSearch, setCustomerSearch] = useState("");
+  const [serviceDescSearch, setServiceDescSearch] = useState("");
+  const [workOrderSearch, setWorkOrderSearch] = useState("");
+  const [raSearch, setRaSearch] = useState("");
+  const [showCustomerDropdown, setShowCustomerDropdown] = useState(false);
+  const [dropdownFocusIndex, setDropdownFocusIndex] = useState(-1);
+
+  const clientDropdownRef = useRef(null);
+
+  const SearchableDropdown = ({ field, label, options, disabled = false, searchTerm, onSearchChange, placeholder }) => {
+    const [isOpen, setIsOpen] = useState(false);
+    const dropdownRef = useRef(null);
+
+    useEffect(() => {
+      if (!isOpen) return;
+      const handleOutsideClick = (event) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+          setIsOpen(false);
+        }
+      };
+      document.addEventListener("mousedown", handleOutsideClick);
+      return () => document.removeEventListener("mousedown", handleOutsideClick);
+    }, [isOpen]);
+
+    const filteredOptions = !searchTerm
+      ? options
+      : options.filter((option) => option.label.toLowerCase().includes(searchTerm.toLowerCase()));
+
+    const selected = options.find((option) => option.value === formData[field]);
+
+    const handleSelect = (value) => {
+      setIsOpen(false);
+      handleInputChange(field, value);
+    };
+
+    return (
+      <div className="dropdown-group" ref={dropdownRef}>
+        <label className="dropdown-label">{label}</label>
+        <div className={`custom-dropdown ${disabled ? "disabled" : ""}`}>
+          <div
+            className="dropdown-trigger"
+            onClick={() => {
+              if (!disabled) setIsOpen((prev) => !prev);
+            }}
+          >
+            <span className={`dropdown-value ${selected ? "" : "placeholder"}`}>
+              {selected ? selected.label : placeholder || `Select ${label.toLowerCase()}`}
+            </span>
+            <span className="dropdown-arrow">▼</span>
+          </div>
+          {isOpen && !disabled && (
+            <div className="dropdown-menu">
+              <div className="dropdown-search">
+                <input
+                  type="text"
+                  placeholder={`Search ${label.toLowerCase()}...`}
+                  value={searchTerm}
+                  onChange={(event) => onSearchChange(event.target.value)}
+                  className="dropdown-search-input"
+                  autoFocus
+                />
+              </div>
+              <div className="dropdown-options">
+                {filteredOptions.length === 0 && <div className="dropdown-option no-results">No results found</div>}
+                {filteredOptions.map((option) => (
+                  <div
+                    key={option.value}
+                    className={`dropdown-option ${formData[field] === option.value ? "selected" : ""}`}
+                    onClick={() => handleSelect(option.value)}
+                  >
+                    {option.label}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  };
+
+  useEffect(() => {
+    const fetchClientNames = async () => {
+      try {
+        setIsLoading(true);
+        const response = await fetch(`${API_NATURAL}/getAllPlantLocations/details`);
+        if (!response.ok) {
+          throw new Error(response.statusText);
+        }
+        const data = await response.json();
+        const formattedClients = Array.isArray(data)
+          ? data
+              .filter((location) => location && location.trim() !== "")
+              .map((location) => ({
+                value: location.trim(),
+                label: location.trim(),
+              }))
+          : [];
+        setClientNames(formattedClients);
+        setFilteredCustomers(formattedClients);
+      } catch (error) {
+        console.error("Error fetching client names:", error);
+        toast.error("Unable to load client names. Please try again.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    fetchClientNames();
+  }, []);
+
+  useEffect(() => {
+    if (!customerSearch) {
+      setFilteredCustomers(clientNames);
+      return;
+    }
+    const filtered = clientNames.filter((customer) =>
+      customer.label.toLowerCase().includes(customerSearch.toLowerCase())
+    );
+    setFilteredCustomers(filtered);
+  }, [customerSearch, clientNames]);
+
+  useEffect(() => {
+    const handleKeyNavigation = (event) => {
+      if (!showCustomerDropdown || filteredCustomers.length === 0) return;
+      if (event.key === "ArrowDown") {
+        event.preventDefault();
+        setDropdownFocusIndex((prev) => Math.min(prev + 1, filteredCustomers.length - 1));
+      } else if (event.key === "ArrowUp") {
+        event.preventDefault();
+        setDropdownFocusIndex((prev) => Math.max(prev - 1, 0));
+      } else if (event.key === "Enter" && dropdownFocusIndex >= 0) {
+        event.preventDefault();
+        handleCustomerSelect(filteredCustomers[dropdownFocusIndex]);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyNavigation);
+    return () => document.removeEventListener("keydown", handleKeyNavigation);
+  }, [showCustomerDropdown, filteredCustomers, dropdownFocusIndex]);
+
+  const handleCustomerSelect = (customer) => {
+    setDropdownFocusIndex(-1);
+    setShowCustomerDropdown(false);
+    handleInputChange("clientName", customer.label);
+  };
+
+  useEffect(() => {
+    const loadWorkOrdersForClient = async () => {
+      if (!formData.clientName) {
+        setWorkOrders([]);
+        setWorkOrdersRaw([]);
+        setDepartmentOptions([]);
+        return;
+      }
+      try {
+        setIsLoading(true);
+        const response = await fetch(
+          `${API_NATURAL}/searchBitsHeadersByPlantLocation/details?plantLocation=${encodeURIComponent(formData.clientName)}`
+        );
+        if (!response.ok) {
+          throw new Error(response.statusText);
+        }
+        const data = await response.json();
+        const normalized = Array.isArray(data)
+          ? data
+              .filter((header) => header.workOrder && header.workOrder.trim() !== "")
+              .map((header) => ({
+                orderId: header.orderId,
+                department: header.department || "",
+                workOrder: header.workOrder.trim(),
+              }))
+          : [];
+        const uniqueMap = new Map();
+        normalized.forEach((item) => {
+          if (!uniqueMap.has(item.workOrder)) {
+            uniqueMap.set(item.workOrder, item);
+          }
+        });
+        const uniqueWorkOrders = Array.from(uniqueMap.values()).map((item) => ({
+          value: item.workOrder,
+          label: item.workOrder,
+          orderId: item.orderId,
+          department: item.department,
+        }));
+        setWorkOrders(uniqueWorkOrders);
+        setWorkOrdersRaw(uniqueMap.size > 0 ? Array.from(uniqueMap.values()) : []);
+        if (uniqueWorkOrders.length === 1) {
+          handleInputChange("workOrder", uniqueWorkOrders[0].value);
+          toast.info(`Work order "${uniqueWorkOrders[0].value}" selected automatically.`, { autoClose: 2000 });
+        }
+      } catch (error) {
+        console.error("Error fetching work orders:", error);
+        toast.error("Unable to load work orders for the selected client.");
+        setWorkOrders([]);
+        setWorkOrdersRaw([]);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    loadWorkOrdersForClient();
+  }, [formData.clientName]);
+
+  const loadServiceDescriptions = async (targetOrderId) => {
+    if (!targetOrderId) {
+      setServiceDescriptions([]);
+      setServiceLineLookup({});
+      setFormData((prev) => ({ ...prev, serviceDescription: "" }));
+      setDataModule("");
+      return;
+    }
+    try {
+      const response = await fetch(`${API_NATURAL}/getBitsLinesByOrderId/details?orderId=${targetOrderId}`);
+      if (!response.ok) {
+        throw new Error(response.statusText);
+      }
+      const data = await response.json();
+      const lookup = {};
+      const uniqueSet = new Set();
+      if (Array.isArray(data)) {
+        data.forEach((line) => {
+          const serviceDesc = line.serviceDesc ? line.serviceDesc.trim() : "";
+          if (serviceDesc) {
+            if (!lookup[serviceDesc]) {
+              lookup[serviceDesc] = line;
+            }
+            uniqueSet.add(serviceDesc);
+          }
+        });
+      }
+      const options = Array.from(uniqueSet).map((value) => ({
+        value,
+        label: value,
+      }));
+      setServiceLineLookup(lookup);
+      setServiceDescriptions(options);
+      setServiceDescSearch("");
+
+      const existingSelection =
+        formData.serviceDescription && lookup[formData.serviceDescription] ? formData.serviceDescription : "";
+      setFormData((prev) => ({ ...prev, serviceDescription: existingSelection }));
+
+      const resolvedModule = existingSelection ? lookup[existingSelection]?.dataModule || "" : "";
+      setDataModule(resolvedModule);
+      console.log("Service Description selected. Resolved Data Module:", resolvedModule);
+
+      if (!existingSelection && options.length > 0) {
+        toast.info("Please select a service description.", { autoClose: 2000 });
+      } else if (!existingSelection) {
+        toast.warning("No service descriptions available for the selected work order.", { autoClose: 2500 });
+      }
+
+      if (existingSelection && !resolvedModule) {
+        toast.warn("No data module is associated with the selected service description.", { autoClose: 2500 });
+      }
+    } catch (error) {
+      console.error("Error fetching service descriptions:", error);
+      setServiceDescriptions([]);
+      setServiceLineLookup({});
+      toast.error("Unable to load service descriptions for the selected work order.");
+    }
+  };
+
+  const loadAllRaNumbersForWorkOrder = async (workOrderValue) => {
+    if (!workOrderValue) {
+      setAllWorkOrderRaOptions([]);
+      setRaOptions([]);
+      setFormData((prev) => ({ ...prev, raNo: "" }));
+      return;
+    }
+    try {
+      setIsLoading(true);
+      // Fetch fabrication RA numbers
+      const fabResponse = await fetch(
+        `${API_NATURAL}/getRaNumbersByWorkOrder/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const fabData = await fabResponse.json();
+      const fabOptions = Array.isArray(fabData)
+        ? fabData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "fabrication" }))
+        : [];
+      console.log("Fabrication RA Options fetched:", fabOptions);
+
+      // Fetch erection RA numbers
+      const erectionResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNosByWorkOrdererection/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const erectionData = await erectionResponse.json();
+      const erectionOptions = Array.isArray(erectionData)
+        ? erectionData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "erection" }))
+        : [];
+      console.log("Erection RA Options fetched:", erectionOptions);
+
+      // Fetch alignment RA numbers
+      const alignmentResponse = await fetch(
+        `${API_NATURAL}/getRaNosByWorkOrderAlignment/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const alignmentData = await alignmentResponse.json();
+      const alignmentOptions = Array.isArray(alignmentData)
+        ? alignmentData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "alignment" }))
+        : [];
+      console.log("Alignment RA Options fetched:", alignmentOptions);
+
+      // Fetch meterfab RA numbers
+      const encodedWorkOrderForMeter = btoa(workOrderValue);
+      const meterfabResponse = await fetch(
+        `${API_NATURAL}/getRaNosByWorkOrderMtr/details?workOrder=${encodeURIComponent(encodedWorkOrderForMeter)}`
+      );
+      const meterfabData = await meterfabResponse.json();
+      const meterfabOptions = Array.isArray(meterfabData)
+        ? meterfabData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "meterfab" }))
+        : [];
+      console.log("Meterfab RA Options fetched:", meterfabOptions);
+
+      // Fetch cubicmeterfab RA numbers
+      const cubicmeterfabResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromCubicMeterFabModulereport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const cubicmeterfabData = await cubicmeterfabResponse.json();
+      const cubicmeterfabOptions = Array.isArray(cubicmeterfabData)
+        ? cubicmeterfabData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "cubicmeterfab" }))
+        : [];
+      console.log("Cubicmeterfab RA Options fetched:", cubicmeterfabOptions);
+
+      // Fetch sqmmeterfab RA numbers
+      const sqmmeterfabResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromSquareMeterFabModulereport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const sqmmeterfabData = await sqmmeterfabResponse.json();
+      const sqmmeterfabOptions = Array.isArray(sqmmeterfabData)
+        ? sqmmeterfabData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "sqmmeterfab" }))
+        : [];
+      console.log("Squaremeterfab RA Options fetched:", sqmmeterfabOptions);
+
+      // Fetch metererection RA numbers
+      const metererectionResponse = await fetch(
+        `${API_NATURAL}/getRaNosByWorkOrderErection/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const metererectionData = await metererectionResponse.json();
+      const metererectionOptions = Array.isArray(metererectionData)
+        ? metererectionData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "metererection" }))
+        : [];
+      console.log("Metererection RA Options fetched:", metererectionOptions);
+
+      // Hi khaja: Fetch cubicmetererection RA numbers from cubic_meter_erection_module
+      const cubicmetererectionResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromCubicMeterErectionreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const cubicmetererectionData = await cubicmetererectionResponse.json();
+      const cubicmetererectionOptions = Array.isArray(cubicmetererectionData)
+        ? cubicmetererectionData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "cubicmetererection" }))
+        : [];
+      console.log("Cubicmetererection RA Options fetched:", cubicmetererectionOptions);
+
+      // Hi gouse: Fetch meteralignment RA numbers from mtr_alignment_module
+      const meteralignmentResponse = await fetch(
+        `${API_NATURAL}/getRaNosByWorkOrderMeterAlignment/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const meteralignmentData = await meteralignmentResponse.json();
+      const meteralignmentOptions = Array.isArray(meteralignmentData)
+        ? meteralignmentData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "meteralignment" }))
+        : [];
+      console.log("Meteralignment RA Options fetched:", meteralignmentOptions);
+
+      // Hi gouse: Fetch inchmeterfab RA numbers from inch_meter_fab_module
+      const inchmeterfabResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromInchMeterFabModulereport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const inchmeterfabData = await inchmeterfabResponse.json();
+      const inchmeterfabOptions = Array.isArray(inchmeterfabData)
+        ? inchmeterfabData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "inchmeterfab" }))
+        : [];
+      console.log("Inchmeterfab RA Options fetched:", inchmeterfabOptions);
+
+      // Hi srinivas: Fetch inchmetererection RA numbers from inch_meter_erection_module
+      const inchmetererectionResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromInchMeterErectionreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const inchmetererectionData = await inchmetererectionResponse.json();
+      const inchmetererectionOptions = Array.isArray(inchmetererectionData)
+        ? inchmetererectionData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "inchmetererection" }))
+        : [];
+      console.log("Inchmetererection RA Options fetched:", inchmetererectionOptions);
+  // Hi bill: Fetch sqmmetererection RA numbers from square_meter_erection_module
+      const sqmmetererectionResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromSquareMeterErectionreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const sqmmetererectionData = await sqmmetererectionResponse.json();
+      const sqmmetererectionOptions = Array.isArray(sqmmetererectionData)
+        ? sqmmetererectionData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "sqmmetererection" }))
+        : [];
+      console.log("Squaremetererection RA Options fetched:", sqmmetererectionOptions);
+
+      // Hi me: Fetch inchmeteralignment RA numbers from inch_meter_alignment_module
+      const inchmeteralignmentResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromInchMeterAlignmentreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const inchmeteralignmentData = await inchmeteralignmentResponse.json();
+      const inchmeteralignmentOptions = Array.isArray(inchmeteralignmentData)
+        ? inchmeteralignmentData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "inchmeteralignment" }))
+        : [];
+      console.log("Inchmeteralignment RA Options fetched:", inchmeteralignmentOptions);
+
+      // Hi me: Fetch sqmmeteralignment RA numbers from square_meter_alignment_module
+      const sqmmeteralignmentResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromSquareMeterAlignmentreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const sqmmeteralignmentData = await sqmmeteralignmentResponse.json();
+      const sqmmeteralignmentOptions = Array.isArray(sqmmeteralignmentData)
+        ? sqmmeteralignmentData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "sqmmeteralignment" }))
+        : [];
+      console.log("Squaremeteralignment RA Options fetched:", sqmmeteralignmentOptions);
+
+      // Hi cubic: Fetch cubicmeteralignment RA numbers from cubic_meter_alignment_module
+      const cubicmeteralignmentResponse = await fetch(
+        `${API_NATURAL}/getDistinctRaNumbersFromCubicMeterAlignmentreport/details?workOrder=${encodeURIComponent(workOrderValue)}`
+      );
+      const cubicmeteralignmentData = await cubicmeteralignmentResponse.json();
+      const cubicmeteralignmentOptions = Array.isArray(cubicmeteralignmentData)
+        ? cubicmeteralignmentData
+            .filter((item) => item && item.trim() !== "")
+            .map((item) => ({ value: item.trim(), label: item.trim(), type: "cubicmeteralignment" }))
+        : [];
+      console.log("Cubicmeteralignment RA Options fetched:", cubicmeteralignmentOptions);
+
+      // Combine all options
+      const combinedOptions = [
+        ...fabOptions,
+        ...erectionOptions,
+        ...alignmentOptions,
+        ...meterfabOptions,
+        ...cubicmeterfabOptions,
+        ...sqmmeterfabOptions,
+        ...metererectionOptions,
+        // Hi khaja: Include cubicmetererection options
+        ...cubicmetererectionOptions,
+        // Hi gouse: Include meteralignment options
+        ...meteralignmentOptions,
+        // Hi gouse: Include inchmeterfab options
+        ...inchmeterfabOptions,
+        // Hi srinivas: Include inchmetererection options
+        ...inchmetererectionOptions,
+        // Hi bill: Include sqmmetererection options
+        ...sqmmetererectionOptions,
+        // Hi me: Include inchmeteralignment options
+        ...inchmeteralignmentOptions,
+        // Hi me: Include sqmmeteralignment options
+        ...sqmmeteralignmentOptions,
+        // Hi cubic: Include cubicmeteralignment options
+        ...cubicmeteralignmentOptions,
+      ];
+      console.log("All combined RA options for work order (before filtering):", workOrderValue, combinedOptions);
+
+      setAllWorkOrderRaOptions(combinedOptions);
+      setRaSearch("");
+      setFormData((prev) => ({ ...prev, raNo: "" }));
+      if (combinedOptions.length === 0) {
+        toast.warning("No RA numbers available for the selected work order.", { autoClose: 2500 });
+      } else if (combinedOptions.length > 1) {
+        toast.info("Please select an RA No.", { autoClose: 2000 });
+      }
+    } catch (error) {
+      console.error("Error fetching RA numbers:", error);
+      setAllWorkOrderRaOptions([]);
+      setRaOptions([]);
+      setFormData((prev) => ({ ...prev, raNo: "" }));
+      toast.error("Unable to load RA numbers. Please try again.");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    if (!formData.workOrder || !dataModule || allWorkOrderRaOptions.length === 0) {
+      setRaOptions([]);
+      setFormData((prev) => ({ ...prev, raNo: "" }));
+      console.log("RA filtering skipped in useEffect: missing workOrder, dataModule, or allWorkOrderRaOptions.");
+      return;
+    }
+
+    const normalizedDataModule = dataModule.trim().toLowerCase();
+    const filteredRa = allWorkOrderRaOptions.filter((opt) => opt.type === normalizedDataModule);
+    setRaOptions(filteredRa);
+    console.log("Filtered RA options by data module (in useEffect):", normalizedDataModule, filteredRa);
+
+    if (formData.raNo && !filteredRa.some((opt) => opt.value === formData.raNo)) {
+      setFormData((prev) => ({ ...prev, raNo: "" }));
+      toast.info("RA No selection cleared as it's not available for the new service description's data module.", {
+        autoClose: 2000,
+      });
+    } else if (!formData.raNo && filteredRa.length > 0) {
+      toast.info("Please select an RA No.", { autoClose: 2000 });
+    } else if (filteredRa.length === 0) {
+      toast.warning("No RA numbers available for the selected service description's data module.", { autoClose: 2500 });
+    }
+  }, [dataModule, allWorkOrderRaOptions, formData.workOrder, formData.raNo]);
+
+  const handleInputChange = (field, value) => {
+    setShowFabricationReport(false);
+    setShowErectionReport(false);
+    setShowAlignmentReport(false);
+    setShowMeterReport(false);
+    setShowCubicMeterReport(false);
+    setShowSquareMeterReport(false);
+    setShowMeterErectionReport(false);
+    // Hi khaja: Reset cubic meter erection report visibility
+    setShowCubicMeterErectionReport(false);
+    // Hi gouse: Reset meter alignment report visibility
+    setShowMeterAlignmentReport(false);
+    // Hi gouse: Reset inch meter fabrication report visibility
+    setShowInchMeterReport(false);
+    // Hi srinivas: Reset inch meter erection report visibility
+    setShowInchMeterErectionReport(false);
+    // Hi bill: Reset square meter erection report visibility
+    setShowSquareMeterErectionReport(false);
+    // Hi me: Reset inch meter alignment report visibility
+    setShowInchMeterAlignmentReport(false);
+    // Hi me: Reset square meter alignment report visibility
+    setShowSquareMeterAlignmentReport(false);
+    // Hi cubic: Reset cubic meter alignment report visibility
+    setShowCubicMeterAlignmentReport(false);
+    setReportParams(null);
+
+    if (field === "clientName") {
+      setFormData({
+        clientName: value,
+        workOrder: "",
+        department: "",
+        serviceDescription: "",
+        raNo: "",
+      });
+      setOrderId(null);
+      setDataModule("");
+      setServiceLineLookup({});
+      setServiceDescriptions([]);
+      setDepartmentOptions([]);
+      setAllWorkOrderRaOptions([]);
+      setRaOptions([]);
+      return;
+    }
+
+    if (field === "workOrder") {
+      const headerInfo = workOrders.find((item) => item.value === value);
+      setFormData((prev) => ({
+        ...prev,
+        workOrder: value,
+        department: headerInfo?.department || "",
+        serviceDescription: "",
+        raNo: "",
+      }));
+      setOrderId(headerInfo?.orderId || null);
+      setDataModule("");
+      setServiceLineLookup({});
+      setServiceDescriptions([]);
+      if (headerInfo?.department) {
+        setDepartmentOptions([{ value: headerInfo.department, label: headerInfo.department }]);
+      } else {
+        setDepartmentOptions([]);
+      }
+      loadServiceDescriptions(headerInfo?.orderId || null);
+      loadAllRaNumbersForWorkOrder(value);
+      return;
+    }
+
+    if (field === "serviceDescription") {
+      setFormData((prev) => ({ ...prev, serviceDescription: value }));
+      const mappedLine = serviceLineLookup[value];
+      const moduleValue = mappedLine?.dataModule || "";
+      setDataModule(moduleValue);
+
+      if (!moduleValue) {
+        toast.warn("No data module is associated with the selected service description.", { autoClose: 2500 });
+      }
+      return;
+    }
+
+    if (field === "raNo") {
+      setFormData((prev) => ({ ...prev, raNo: value }));
+      return;
+    }
+
+    if (field === "department") {
+      setFormData((prev) => ({ ...prev, department: value }));
+      return;
+    }
+  };
+
+  const handleSearch = () => {
+    if (!formData.clientName) {
+      toast.warning("Please select a Client Name.");
+      return;
+    }
+    if (!formData.workOrder) {
+      toast.warning("Please select a Work Order.");
+      return;
+    }
+    if (!formData.department) {
+      toast.warning("Department information is missing for the selected work order.");
+      return;
+    }
+    if (!formData.serviceDescription) {
+      toast.warning("Please select a Service Description.");
+      return;
+    }
+    if (!formData.raNo) {
+      toast.warning("Please select an RA No.");
+      return;
+    }
+    if (!dataModule) {
+      toast.warning("Unable to determine the data module for the selected service description.");
+      return;
+    }
+
+    setIsLoading(true);
+    const normalizedModule = dataModule.trim().toLowerCase();
+    const params = {
+      clientName: formData.clientName,
+      workOrder: formData.workOrder,
+      department: formData.department,
+      serviceDescription: formData.serviceDescription,
+      raNo: formData.raNo,
+      orderId,
+      dataModule,
+      renderKey: `${formData.workOrder}-${formData.serviceDescription}-${Date.now()}`,
+    };
+    setReportParams(params);
+
+    if (normalizedModule === "fabrication") {
+      setShowFabricationReport(true);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Fabrication report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "erection") {
+      setShowErectionReport(true);
+      setShowFabricationReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Erection report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "alignment") {
+      setShowAlignmentReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Alignment report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "meterfab") {
+      setShowMeterReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Meter report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "cubicmeterfab") {
+      setShowCubicMeterReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Cubic Meter report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "sqmmeterfab") {
+      setShowSquareMeterReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Square Meter report loaded.", { autoClose: 2000 });
+    } else if (normalizedModule === "metererection") {
+      setShowMeterErectionReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Meter Erection report loaded.", { autoClose: 2000 });
+    // Hi khaja: Handle cubicmetererection data module
+    } else if (normalizedModule === "cubicmetererection") {
+      setShowCubicMeterErectionReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Cubic Meter Erection report loaded.", { autoClose: 2000 });
+    // Hi gouse: Handle meteralignment data module
+    } else if (normalizedModule === "meteralignment") {
+      setShowMeterAlignmentReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Meter Alignment report loaded.", { autoClose: 2000 });
+    // Hi gouse: Handle inchmeterfab data module
+    } else if (normalizedModule === "inchmeterfab") {
+      setShowInchMeterReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Inch Meter Fabrication report loaded.", { autoClose: 2000 });
+    // Hi srinivas: Handle inchmetererection data module
+    } else if (normalizedModule === "inchmetererection") {
+      setShowInchMeterErectionReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      setShowInchMeterReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Inch Meter Erection report loaded.", { autoClose: 2000 });
+    // Hi bill: Handle sqmmetererection data module
+    } else if (normalizedModule === "sqmmetererection") {
+      setShowSquareMeterErectionReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      setShowInchMeterReport(false);
+      setShowInchMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Square Meter Erection report loaded.", { autoClose: 2000 });
+    // Hi me: Handle inchmeteralignment data module
+    } else if (normalizedModule === "inchmeteralignment") {
+      setShowInchMeterAlignmentReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      setShowInchMeterReport(false);
+      setShowInchMeterErectionReport(false);
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Inch Meter Alignment report loaded.", { autoClose: 2000 });
+    // Hi me: Handle sqmmeteralignment data module
+    } else if (normalizedModule === "sqmmeteralignment") {
+      setShowSquareMeterAlignmentReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      setShowInchMeterReport(false);
+      setShowInchMeterErectionReport(false);
+      setShowSquareMeterErectionReport(false);
+      setShowInchMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.success("Square Meter Alignment report loaded.", { autoClose: 2000 });
+    // Hi cubic: Handle cubicmeteralignment data module
+    } else if (normalizedModule === "cubicmeteralignment") {
+      setShowCubicMeterAlignmentReport(true);
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      setShowCubicMeterErectionReport(false);
+      setShowMeterAlignmentReport(false);
+      setShowInchMeterReport(false);
+      setShowInchMeterErectionReport(false);
+      setShowSquareMeterErectionReport(false);
+      setShowInchMeterAlignmentReport(false);
+      setShowSquareMeterAlignmentReport(false);
+      toast.success("Cubic Meter Alignment report loaded.", { autoClose: 2000 });
+    } else {
+      setShowFabricationReport(false);
+      setShowErectionReport(false);
+      setShowAlignmentReport(false);
+      setShowMeterReport(false);
+      setShowCubicMeterReport(false);
+      setShowSquareMeterReport(false);
+      setShowMeterErectionReport(false);
+      // Hi khaja: Reset cubic meter erection report
+      setShowCubicMeterErectionReport(false);
+      // Hi gouse: Reset meter alignment report
+      setShowMeterAlignmentReport(false);
+      // Hi gouse: Reset inch meter fabrication report
+      setShowInchMeterReport(false);
+      // Hi srinivas: Reset inch meter erection report
+      setShowInchMeterErectionReport(false);
+      // Hi bill: Reset square meter erection report
+      setShowSquareMeterErectionReport(false);
+      // Hi me: Reset inch meter alignment report
+      setShowInchMeterAlignmentReport(false);
+      // Hi me: Reset square meter alignment report
+      setShowSquareMeterAlignmentReport(false);
+      // Hi cubic: Reset cubic meter alignment report
+      setShowCubicMeterAlignmentReport(false);
+      toast.info(`Selected service belongs to the "${dataModule}" data module.`);
+    }
+    setIsLoading(false);
+  };
+
+  const handleClear = () => {
+    setFormData({
+      clientName: "",
+      workOrder: "",
+      department: "",
+      serviceDescription: "",
+      raNo: "",
+    });
+    setOrderId(null);
+    setDataModule("");
+    setWorkOrders([]);
+    setWorkOrdersRaw([]);
+    setServiceDescriptions([]);
+    setAllWorkOrderRaOptions([]);
+    setRaOptions([]);
+    setDepartmentOptions([]);
+    setServiceLineLookup({});
+    setCustomerSearch("");
+    setServiceDescSearch("");
+    setWorkOrderSearch("");
+    setRaSearch("");
+    setShowCustomerDropdown(false);
+    setShowFabricationReport(false);
+    setShowErectionReport(false);
+    setShowAlignmentReport(false);
+    setShowMeterReport(false);
+    setShowCubicMeterReport(false);
+    setShowSquareMeterReport(false);
+    setShowMeterErectionReport(false);
+    // Hi khaja: Reset cubic meter erection report
+    setShowCubicMeterErectionReport(false);
+    // Hi gouse: Reset meter alignment report
+    setShowMeterAlignmentReport(false);
+    // Hi gouse: Reset inch meter fabrication report
+    setShowInchMeterReport(false);
+    // Hi srinivas: Reset inch meter erection report
+    setShowInchMeterErectionReport(false);
+    // Hi bill: Reset square meter erection report
+    setShowSquareMeterErectionReport(false);
+    // Hi me: Reset inch meter alignment report
+    setShowInchMeterAlignmentReport(false);
+    // Hi me: Reset square meter alignment report
+    setShowSquareMeterAlignmentReport(false);
+    // Hi cubic: Reset cubic meter alignment report
+    setShowCubicMeterAlignmentReport(false);
+    setReportParams(null);
+  };
+
+  return (
+    <div className="report-production-container">
+     <button className="material_rose_fox_lition" onClick={onBack}>
+            <ArrowLeft size={20} style={{ color: "#fff" }} />
+            <span>Back to Reports</span>
+          </button>
+          <br/>
+      <ToastContainer />
+      {isLoading && (
+        <div className="loading-spinner">
+          <div className="spinner" />
+        </div>
+      )}
+
+      <div className="form-section">
+        <div className="dropdown-row">
+          <div className="dropdown-group" ref={clientDropdownRef}>
+            <label className="dropdown-label">CLIENT NAME</label>
+            <div className="custom-dropdown" onClick={() => setShowCustomerDropdown((prev) => !prev)}>
+              <div className="dropdown-trigger">
+                <span className={`dropdown-value ${formData.clientName ? "" : "placeholder"}`}>
+                  {formData.clientName || "Select client name"}
+                </span>
+                <span className="dropdown-arrow">▼</span>
+              </div>
+            </div>
+            {showCustomerDropdown && (
+              <div className="dropdown-menu client-dropdown">
+                <div className="dropdown-search">
+                  <input
+                    type="text"
+                    placeholder="Search client..."
+                    value={customerSearch}
+                    onChange={(event) => setCustomerSearch(event.target.value)}
+                    className="dropdown-search-input"
+                    autoFocus
+                  />
+                </div>
+                <div className="dropdown-options">
+                  {filteredCustomers.length === 0 && <div className="dropdown-option no-results">No clients found</div>}
+                  {filteredCustomers.map((customer, index) => (
+                    <div
+                      key={customer.value}
+                      className={`dropdown-option ${
+                        dropdownFocusIndex === index ? "focused" : ""
+                      } ${formData.clientName === customer.value ? "selected" : ""}`}
+                      onClick={() => handleCustomerSelect(customer)}
+                    >
+                      {customer.label}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
+          <SearchableDropdown
+            field="workOrder"
+            label="WORK ORDER"
+            options={workOrders}
+            searchTerm={workOrderSearch}
+            onSearchChange={setWorkOrderSearch}
+            placeholder="Select work order"
+          />
+
+          {/* <SearchableDropdown
+            field="department"
+            label="DEPARTMENT"
+            options={
+              formData.department ? [{ value: formData.department, label: formData.department }] : departmentOptions
+            }
+            searchTerm=""
+            onSearchChange={() => {}}
+            disabled
+            placeholder="Auto-selected"
+          /> */}
+        </div>
+
+        <div className="dropdown-row">
+          <SearchableDropdown
+            field="serviceDescription"
+            label="SERVICE DESCRIPTION"
+            options={serviceDescriptions}
+            searchTerm={serviceDescSearch}
+            onSearchChange={setServiceDescSearch}
+            placeholder="Select service description"
+          />
+
+          <SearchableDropdown
+            field="raNo"
+            label="RA NO"
+            options={raOptions}
+            searchTerm={raSearch}
+            onSearchChange={setRaSearch}
+            placeholder={raOptions.length === 0 ? "Not available" : "Select RA No"}
+            disabled={raOptions.length === 0}
+          />
+
+          <div className="dropdown-group button-group">
+            <div className="button-row">
+              <button className="btn btn-search" onClick={handleSearch} disabled={isLoading}>
+                SEARCH
+              </button>
+              <button className="btn btn-clear" onClick={handleClear}>
+                CLEAR
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {!showFabricationReport &&
+        !showErectionReport &&
+        !showAlignmentReport &&
+        !showMeterReport &&
+        !showCubicMeterReport &&
+        !showSquareMeterReport &&
+        !showMeterErectionReport &&
+        // Hi khaja: Include cubic meter erection report in condition
+        !showCubicMeterErectionReport &&
+        // Hi gouse: Include meter alignment report in condition
+        !showMeterAlignmentReport &&
+        // Hi gouse: Include inch meter fabrication report in condition
+        !showInchMeterReport &&
+        // Hi srinivas: Include inch meter erection report in condition
+        !showInchMeterErectionReport &&
+        // Hi bill: Include square meter erection report in condition
+        !showSquareMeterErectionReport &&
+        // Hi me: Include inch meter alignment report in condition
+        !showInchMeterAlignmentReport &&
+        // Hi me: Include square meter alignment report in condition
+        !showSquareMeterAlignmentReport &&
+        // Hi cubic: Include cubic meter alignment report in condition
+        !showCubicMeterAlignmentReport && (
+          <div className="instructions-section">
+            <h3 className="instructions-title">INSTRUCTIONS:</h3>
+            <div className="instructions-content">
+              <div className="instruction-item">
+                <span className="arrow">→</span>
+                <span className="instruction-text">1. Select a Client Name to load related work orders.</span>
+              </div>
+              <div className="instruction-item">
+                <span className="arrow">→</span>
+                <span className="instruction-text">
+                  2. Choose a Work Order – Department, Service Description, and RA No will appear automatically when
+                  available.
+                </span>
+              </div>
+              <div className="instruction-item">
+                <span className="arrow">→</span>
+                <span className="instruction-text">
+                  3. Press Search. If the service belongs to the Fabrication, Erection, Alignment, Meter, Cubic Meter, Square Meter, Meter Erection, Cubic Meter Erection, Meter Alignment, Inch Meter Fabrication, Inch Meter Erection, Square Meter Erection, Inch Meter Alignment, Square Meter Alignment, or Cubic Meter Alignment data module, the
+                  corresponding report will display below.
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+
+      {showFabricationReport && reportParams && (
+        <ReportTemplateFabrication
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+        />
+      )}
+
+      {showErectionReport && reportParams && (
+        <ReportTemplateErection
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+        />
+      )}
+
+      {showAlignmentReport && reportParams && (
+        <ReportTemplateAlignment
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+        />
+      )}
+
+      {showMeterReport && reportParams && (
+        <ReportTemplateMeterOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {showCubicMeterReport && reportParams && (
+        <ReportTemplateCubicMeterOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {showSquareMeterReport && reportParams && (
+        <ReportTemplateSquareMeterOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={btoa(reportParams.workOrder)}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {showMeterErectionReport && reportParams && (
+        <ReportTemplateMeterErectionOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {showCubicMeterErectionReport && reportParams && (
+        <ReportTemplateCubicMeterErectionOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi gouse: Render Meter Alignment report when meteralignment data module is selected */}
+      {showMeterAlignmentReport && reportParams && (
+        <ReportTemplateMeterAlignmentOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi gouse: Render Inch Meter Fabrication report when inchmeterfab data module is selected */}
+      {showInchMeterReport && reportParams && (
+        <ReportTemplateInchMeterOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi srinivas: Render Inch Meter Erection report when inchmetererection data module is selected */}
+      {showInchMeterErectionReport && reportParams && (
+        <ReportTemplateInchMeterErectionOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi bill: Render Square Meter Erection report when sqmmetererection data module is selected */}
+      {showSquareMeterErectionReport && reportParams && (
+        <ReportTemplateSquareMeterErectionOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi me: Render Inch Meter Alignment report when inchmeteralignment data module is selected */}
+      {showInchMeterAlignmentReport && reportParams && (
+        <ReportTemplateInchMeterAlignmentOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi me: Render Square Meter Alignment report when sqmmeteralignment data module is selected */}
+      {showSquareMeterAlignmentReport && reportParams && (
+        <ReportTemplateSquareMeterAlignmentOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+
+      {/* Hi cubic: Render Cubic Meter Alignment report when cubicmeteralignment data module is selected */}
+      {showCubicMeterAlignmentReport && reportParams && (
+        <ReportTemplateCubicMeterAlignmentOriginal
+          key={reportParams.renderKey}
+          clientName={reportParams.clientName}
+          workOrder={reportParams.workOrder}
+          department={reportParams.department}
+          serviceDescription={reportParams.serviceDescription}
+          raNo={reportParams.raNo}
+          orderId={reportParams.orderId}
+          dataModule={reportParams.dataModule}
+          onBack={handleClear}
+        />
+      )}
+    </div>
+  );
+};
+
+export default ReportProductionResult;
+
+
+
+
+

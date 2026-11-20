@@ -1,0 +1,423 @@
+.inchElephantMeteration {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+.inchLionMeteration {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f0f7ff;
+  border-bottom: 1px solid #e1e7ef;
+}
+
+.inchTigerMeteration h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.inchSaveBtnMeteration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282 !important;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.inchSaveBtnMeteration:hover:not(:disabled) {
+  background-color: #2a4365 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.inchSaveBtnMeteration:disabled {
+  background-color: #a0aec0 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.inchRefreshIconMeteration {
+  font-size: 16px;
+}
+
+.inchSpinIconMeteration {
+  animation: inchSpin 1s linear infinite;
+}
+
+@keyframes inchSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.inchGiraffeMeteration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.inchGiraffeMeteration:hover {
+  background-color: #2a4365;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.inchDateMeteration {
+  background: #90ee90 !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(144, 238, 144, 0.3);
+}
+
+.inchAppleMeteration {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.inchBananaMeteration {
+  font-size: 18px;
+  animation: inchCheckmark 0.6s ease-in-out;
+  color: #22543d;
+}
+
+.inchCherryMeteration {
+  font-weight: bold;
+  color: #22543d;
+}
+
+@keyframes inchCheckmark {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.inchZebraMeteration {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #e1e7ef;
+  overflow: visible !important;
+}
+
+.inchHippoMeteration {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: visible !important;
+}
+
+.inchRhinoMeteration {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  overflow: visible !important;
+}
+
+.inchServiceSectionMeteration {
+  margin-top: 30px;
+}
+
+.inchLeopardMeteration {
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: visible !important;
+  position: relative;
+}
+
+.inchTableWrapperMeteration {
+  overflow-x: auto;
+  overflow-y: visible !important;
+  max-height: 600px;
+  position: relative;
+}
+
+.inchPantherMeteration {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.inchJaguarMeteration {
+  font-size: 30px;
+  color: #3182ce;
+  animation: inchSpin 1s linear infinite;
+}
+
+.inchCougarMeteration {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.inchLynxMeteration {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.inchLynxMeteration thead {
+  background-color: #2d3748;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.inchLynxMeteration th {
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.inchLynxMeteration td {
+  padding: 10px 15px;
+  font-size: 13px;
+  color: #2d3748;
+  white-space: nowrap;
+  border: none;
+  min-width: 120px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.inchLynxMeteration tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  overflow: visible;
+}
+
+.inchLynxMeteration tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.inchBearMeteration {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0;
+}
+
+.inchBearMeteration:hover {
+  background-color: #ffffff !important;
+}
+
+.inchFoxMeteration {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.inchFoxMeteration:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.inchFoxMeteration.readonly {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.inchServiceInputMeteration {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.inchServiceTableMeteration {
+  position: relative;
+  z-index: 1;
+}
+
+.inchServiceTableMeteration td {
+  position: relative;
+  overflow: visible !important;
+}
+
+.inchTotalRowMeteration {
+  background-color: #f8f9fa !important;
+  border-top: 2px solid #2c5282 !important;
+  font-weight: bold;
+}
+
+.inchTotalRowMeteration:hover {
+  background-color: #f8f9fa !important;
+}
+
+.inchTotalLabelMeteration {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  border-right: 1px solid #2c5282;
+}
+
+.inchTotalValueMeteration {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  text-align: center;
+  border-left: 1px solid #2c5282;
+}
+
+.inchActionsMeteration {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.inchActionButtonMeteration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.inchActionButtonMeteration:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.inchActionButtonMeteration:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.inchDeleteButtonMeteration {
+  background-color: #f56565;
+}
+
+.inchDeleteButtonMeteration:hover:not(:disabled) {
+  background-color: #e53e3e;
+}
+
+.inchYakMeteration td {
+  padding: 40px 0;
+}
+
+.inchCamelMeteration {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.inchLlamaMeteration {
+  font-size: 14px;
+  color: #a0aec0;
+}
+
+@media (max-width: 768px) {
+  .inchLynxMeteration {
+    font-size: 11px;
+  }
+  
+  .inchLynxMeteration th,
+  .inchLynxMeteration td {
+    padding: 8px 10px;
+  }
+  
+  .inchFoxMeteration {
+    min-width: 100px;
+    font-size: 11px;
+  }
+  
+  .inchRhinoMeteration {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+ 
+
+/* ====================== EXTRA SPACE AFTER BOM ENTRY (INCH METER) ====================== */
+.inchLeopardMeteration:last-of-type {
+  margin-bottom: 100px !important;
+  padding-bottom: 40px;
+}
+
+.inchTableWrapperMeteration:last-of-type {
+  margin-bottom: 60px;
+}
+
+.inchElephantMeteration {
+  padding-bottom: 120px;
+}

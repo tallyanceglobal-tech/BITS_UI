@@ -1,0 +1,114 @@
+.confirm-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 24, 39, 0.55);
+  backdrop-filter: blur(5px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* 🔹 Modal Box */
+.confirm-modal {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 30px 25px;
+  width: 95%;
+  max-width: 420px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  transform: scale(0.9);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+/* 🔹 Animation on open */
+.animate-modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* 🔹 Icon */
+.confirm-modal-icon {
+  color: #f56565;
+  background-color: #ffeaea;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 0 auto 15px;
+  box-shadow: 0 2px 8px rgba(229, 62, 62, 0.2);
+}
+
+/* 🔹 Title & Message */
+.confirm-modal-title {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1a202c;
+  margin-bottom: 8px;
+}
+
+.confirm-modal-message {
+  font-size: 15px;
+  color: #4a5568;
+  margin-bottom: 24px;
+  line-height: 1.5;
+}
+
+/* 🔹 Buttons */
+.confirm-modal-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.confirm-modal-cancel,
+.confirm-modal-confirm {
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease-in-out;
+  font-weight: 500;
+}
+
+/* Cancel Button */
+.confirm-modal-cancel {
+  background: #edf2f7;
+  color: #2d3748;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.confirm-modal-cancel:hover {
+  background: #e2e8f0;
+  transform: translateY(-1px);
+}
+
+/* Confirm (Delete) Button */
+.confirm-modal-confirm {
+  background: linear-gradient(90deg, #e53e3e, #c53030);
+  color: #fff;
+  box-shadow: 0 3px 6px rgba(229, 62, 62, 0.3);
+}
+
+.confirm-modal-confirm:hover {
+  background: linear-gradient(90deg, #c53030, #9b2c2c);
+  transform: translateY(-1px);
+}
+
+/* 🔹 Fade-in Animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    background: rgba(17, 24, 39, 0);
+  }
+  to {
+    opacity: 1;
+    background: rgba(17, 24, 39, 0.55);
+  }
+}

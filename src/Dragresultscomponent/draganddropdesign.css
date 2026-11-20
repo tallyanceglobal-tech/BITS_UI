@@ -1,0 +1,1140 @@
+.tettle-banana-main-wrapper {
+  display: flex;
+  height: 100vh;
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  position: relative;
+}
+
+/* Hamburger Menu Button */
+.tettle-orange-menu-trigger {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1001;
+  background-color: #4299e1;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 12px;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  transition: all 0.2s;
+}
+
+.tettle-orange-menu-trigger:hover {
+  background-color: #3182ce;
+  transform: scale(1.05);
+}
+
+/* Main Content Styles */
+.tettle-grape-content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  order: 1;
+}
+
+/* Sidebar Styles */
+.tettle-watermelon-fields-panel {
+  width: 320px;
+  background-color: #ffffff;
+  border-left: 1px solid #e1e5e9;
+  display: flex;
+  flex-direction: column;
+  transition: width 0.3s ease;
+  box-shadow: -2px 0 8px rgba(0, 0, 0, 0.1);
+  order: 2;
+}
+
+.tettle-papaya-collapsed-state {
+  width: 40px;
+}
+
+.tettle-avocado-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  border-bottom: 1px solid #e1e5e9;
+  background-color: #f8f9fa;
+}
+
+.tettle-lemon-title-section {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 14px;
+}
+
+.tettle-raspberry-collapse-toggle,
+.tettle-pineapple-settings-button,
+.tettle-pomegranate-close-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  color: #718096;
+  transition: all 0.2s;
+}
+
+.tettle-raspberry-collapse-toggle:hover,
+.tettle-pineapple-settings-button:hover,
+.tettle-pomegranate-close-button:hover {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+
+.tettle-apricot-panel-content {
+  flex: 1;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.tettle-fig-instruction-text {
+  font-size: 13px;
+  color: #718096;
+  margin: 0 0 12px 0;
+}
+
+.tettle-guava-search-wrapper {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.tettle-jackfruit-search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #a0aec0;
+}
+
+.tettle-elderberry-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 13px;
+  background-color: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.tettle-elderberry-search-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.tettle-cranberry-fields-list {
+  max-height: 250px;
+  overflow-y: auto;
+  margin-bottom: 16px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  background-color: #ffffff;
+}
+
+.tettle-date-field-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  transition: background-color 0.1s;
+  border-bottom: 1px solid #f7fafc;
+}
+
+.tettle-date-field-item:last-child {
+  border-bottom: none;
+}
+
+.tettle-date-field-item:hover {
+  background-color: #f8fafc;
+}
+
+.tettle-gooseberry-highlighted-field {
+  background-color: #dbeafe;
+  border-left: 3px solid #3b82f6;
+}
+
+.tettle-date-field-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: #4299e1;
+}
+
+.tettle-honeydew-field-name {
+  font-size: 13px;
+  color: #2d3748;
+  user-select: none;
+  flex: 1;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.tettle-honeydew-field-name:active {
+  cursor: grabbing;
+}
+
+.tettle-kiwano-duplicate-blink {
+  animation: tettle-mango-blink-red 1s ease-in-out;
+}
+
+@keyframes tettle-mango-blink-red {
+  0%,
+  100% {
+    background-color: transparent;
+  }
+  50% {
+    background-color: #fed7d7;
+    color: #e53e3e;
+  }
+}
+
+.tettle-coconut-highlight-text {
+  background-color: #fef5e7;
+  color: #d69e2e;
+  font-weight: 600;
+  padding: 1px 2px;
+  border-radius: 2px;
+}
+
+.tettle-lychee-drag-instruction {
+  margin: 16px 0 12px 0;
+}
+
+.tettle-lychee-drag-instruction p {
+  font-size: 13px;
+  color: #718096;
+  margin: 0;
+}
+
+.tettle-mandarin-drop-zones {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tettle-nectarine-zone-row {
+  display: flex;
+  gap: 12px;
+}
+
+.tettle-olive-drop-zone {
+  flex: 1;
+  min-height: 80px;
+  border: 2px dashed #cbd5e0;
+  border-radius: 6px;
+  background-color: #f7fafc;
+  transition: all 0.2s;
+}
+
+.tettle-olive-drop-zone:hover {
+  border-color: #a0aec0;
+  background-color: #edf2f7;
+}
+
+.tettle-quince-zone-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background-color: #e2e8f0;
+  border-radius: 4px 4px 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.tettle-rambutan-zone-icon {
+  font-size: 14px;
+}
+
+.tettle-starfruit-zone-content {
+  padding: 8px;
+  min-height: 40px;
+}
+
+.tettle-tangerine-zone-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  font-size: 12px;
+  color: #2d3748;
+  cursor: grab;
+  transition: all 0.2s;
+}
+
+.tettle-tangerine-zone-item:active {
+  cursor: grabbing;
+}
+
+.tettle-tangerine-zone-item:hover {
+  background-color: #f8f9fa;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.tettle-tangerine-zone-item:last-child {
+  margin-bottom: 0;
+}
+
+.tettle-ugli-zone-item-text {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 120px;
+}
+
+.tettle-tangerine-zone-item button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #a0aec0;
+  padding: 2px;
+  border-radius: 2px;
+  transition: color 0.2s;
+  flex-shrink: 0;
+}
+
+.tettle-tangerine-zone-item button:hover {
+  color: #e53e3e;
+}
+
+.tettle-yuzu-panel-footer {
+  padding: 16px;
+  border-top: 1px solid #e1e5e9;
+  background-color: #f8f9fa;
+  display: flex;
+  justify-content: center;
+}
+
+.tettle-zucchini-add-button {
+  background-color: #38a169;
+  color: white;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tettle-zucchini-add-button:hover {
+  background-color: #2f855a;
+}
+
+.tettle-kiwi-header-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.tettle-kiwi-header-section h1 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #2d3748;
+  margin: 0;
+}
+
+.tettle-lime-action-group {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  justify-content: center;
+}
+
+.tettle-cherry-clear-button,
+.tettle-plum-save-button,
+.tettle-peach-results-button,
+.tettle-saffron-back-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tettle-cherry-clear-button {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.tettle-cherry-clear-button:hover {
+  background-color: #c53030;
+}
+
+.tettle-plum-save-button {
+  background-color: #38a169;
+  color: white;
+}
+
+.tettle-plum-save-button:hover {
+  background-color: #2f855a;
+}
+
+.tettle-peach-results-button {
+  background-color: #4299e1;
+  color: white;
+}
+
+.tettle-peach-results-button:hover {
+  background-color: #3182ce;
+}
+
+.tettle-saffron-back-btn {
+  background-color: #718096;
+  color: white;
+}
+
+.tettle-saffron-back-btn:hover {
+  background-color: #4a5568;
+}
+
+/* Filter Inputs */
+.tettle-zest-filter-inputs {
+  padding: 20px 24px;
+  background-color: #f7fafc;
+  border-bottom: 1px solid #e1e5e9;
+}
+
+.tettle-zest-filter-inputs h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 16px 0;
+}
+
+.tettle-almond-filter-inputs-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+.tettle-basil-filter-input-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.tettle-basil-filter-input-item label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #4a5568;
+}
+
+.tettle-cardamom-filter-input {
+  padding: 8px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  font-size: 14px;
+  background-color: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.tettle-cardamom-filter-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.tettle-dill-table-section {
+  flex: 1;
+  padding: 24px;
+  overflow: auto;
+}
+
+.tettle-nutmeg-table-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: #ffffff;
+  border: 2px dashed #cbd5e0;
+  border-radius: 8px;
+  color: #a0aec0;
+  font-size: 16px;
+}
+
+.tettle-oregano-table-container {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  position: relative;
+  border: 1px solid #e2e8f0;
+}
+
+.tettle-paprika-data-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  position: relative;
+}
+
+.tettle-paprika-data-table th {
+  background-color: #4a5568;
+  color: white;
+  padding: 14px 16px;
+  text-align: left;
+  font-size: 14px;
+  font-weight: 600;
+  border-right: 1px solid #2d3748;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tettle-paprika-data-table th:last-child {
+  border-right: none;
+}
+
+.tettle-paprika-data-table td {
+  padding: 2px;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  position: relative;
+  background-color: #ffffff;
+}
+
+.tettle-paprika-data-table td:last-child {
+  border-right: none;
+}
+
+.tettle-rosemary-actions-cell {
+  position: sticky;
+  right: 0;
+  background-color: #ffffff;
+  z-index: 5;
+  min-width: 100px;
+  border-left: 2px solid #e2e8f0;
+}
+
+.tettle-sage-active-cell {
+  background-color: #ebf8ff !important;
+  box-shadow: inset 0 0 0 2px #4299e1 !important;
+}
+
+.tettle-yam-cell-input {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  font-size: 13px;
+  color: #374151;
+  background-color: #ffffff;
+  transition: all 0.1s;
+  margin: 2px;
+  min-height: 36px;
+}
+
+.tettle-yam-cell-input:focus {
+  outline: none;
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 1px #3b82f6;
+  background-color: #ffffff;
+}
+
+.tettle-yam-cell-input::placeholder {
+  color: #9ca3af;
+  font-style: italic;
+}
+
+.tettle-xigua-serial-number {
+  display: block;
+  padding: 8px 12px;
+  font-weight: 600;
+  color: #4a5568;
+  text-align: center;
+  background-color: #f8f9fa;
+  margin: 2px;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  min-height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tettle-thyme-action-buttons {
+  display: flex;
+  gap: 4px;
+  padding: 4px 8px;
+  justify-content: center;
+}
+
+.tettle-turmeric-action-btn {
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  transition: all 0.1s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+.tettle-vanilla-edit-btn {
+  color: #3b82f6;
+  border-color: #3b82f6;
+}
+
+.tettle-vanilla-edit-btn:hover {
+  background-color: #dbeafe;
+  transform: scale(1.05);
+}
+
+.tettle-wasabi-delete-btn {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.tettle-wasabi-delete-btn:hover {
+  background-color: #fecaca;
+  transform: scale(1.05);
+}
+
+.tettle-fennel-footer-stats {
+  display: flex;
+  justify-content: flex-start;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-top: 1px solid #e1e5e9;
+}
+
+.tettle-ginger-stat-item {
+  font-size: 14px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+/* Results View Styles */
+.tettle-parsley-results-view {
+  flex: 1;
+  padding: 24px;
+  overflow-y: auto;
+}
+
+.tettle-rosemary-results-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #e2e8f0;
+}
+
+.tettle-rosemary-results-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0;
+  flex: 1;
+}
+
+.tettle-tarragon-results-search {
+  position: relative;
+  width: 300px;
+}
+
+.tettle-vanilla-results-search-input {
+  width: 100%;
+  padding: 8px 12px 8px 36px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  background-color: #ffffff;
+  transition: border-color 0.2s;
+}
+
+.tettle-vanilla-results-search-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.tettle-xanthan-empty-results {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  background-color: #ffffff;
+  border: 2px dashed #cbd5e0;
+  border-radius: 8px;
+  color: #a0aec0;
+  font-size: 16px;
+}
+
+.tettle-watercress-saved-tables {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.tettle-yeast-saved-table-item {
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.tettle-zatar-table-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background-color: #f8f9fa;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.tettle-anise-table-info-left h4 {
+  font-size: 16px;
+  font-weight: 600;
+  color: #2d3748;
+  margin: 0 0 8px 0;
+}
+
+.tettle-bay-drawing-ref {
+  font-size: 14px;
+  color: #4299e1;
+  font-weight: 500;
+  margin: 0;
+}
+
+.tettle-cumin-delete-table-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: #e53e3e;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.tettle-cumin-delete-table-btn:hover {
+  background-color: #c53030;
+}
+
+.tettle-dill-saved-table-container {
+  padding: 20px;
+  overflow-x: auto;
+}
+
+.tettle-elderberry-saved-data-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 600px;
+}
+
+.tettle-elderberry-saved-data-table th {
+  background-color: #4a5568;
+  color: white;
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  border-bottom: 1px solid #2d3748;
+}
+
+.tettle-elderberry-saved-data-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 13px;
+  color: #2d3748;
+}
+
+.tettle-elderberry-saved-data-table tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.tettle-quinoa-actions-header {
+  position: sticky;
+  right: 0;
+  background-color: #4a5568;
+  z-index: 11;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* Simple Add Fields Popup */
+.tettle-boysenberry-simple-popup-container {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  max-width: 450px;
+  width: 90%;
+  max-height: 70vh;
+  overflow: hidden;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.tettle-cantaloupe-simple-popup-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+  background-color: #f8f9fa;
+}
+
+.tettle-cantaloupe-simple-popup-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.tettle-dragonfruit-simple-popup-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: #718096;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s;
+}
+
+.tettle-dragonfruit-simple-popup-close:hover {
+  background-color: #e2e8f0;
+  color: #2d3748;
+}
+
+.tettle-elderflower-simple-popup-content {
+  padding: 24px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.tettle-feijoa-simple-fields-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tettle-grapefruit-simple-field-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.tettle-huckleberry-simple-field-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  font-size: 14px;
+  transition: border-color 0.2s;
+}
+
+.tettle-huckleberry-simple-field-input:focus {
+  outline: none;
+  border-color: #4299e1;
+  box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+}
+
+.tettle-indianfig-simple-remove-btn {
+  background-color: #fed7d7;
+  color: #e53e3e;
+  border: 1px solid #e53e3e;
+  border-radius: 4px;
+  padding: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tettle-indianfig-simple-remove-btn:hover {
+  background-color: #fbb6ce;
+}
+
+.tettle-jabuticaba-simple-add-field-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background-color: #f7fafc;
+  border: 2px dashed #cbd5e0;
+  border-radius: 6px;
+  padding: 12px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #4a5568;
+  transition: all 0.2s;
+  margin-top: 8px;
+}
+
+.tettle-jabuticaba-simple-add-field-btn:hover {
+  background-color: #edf2f7;
+  border-color: #a0aec0;
+}
+
+.tettle-kumquat-simple-popup-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 20px 24px;
+  border-top: 1px solid #e2e8f0;
+  background-color: #f8f9fa;
+}
+
+.tettle-longan-simple-cancel-btn,
+.tettle-mulberry-simple-save-btn {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tettle-longan-simple-cancel-btn {
+  background-color: #e2e8f0;
+  color: #4a5568;
+}
+
+.tettle-longan-simple-cancel-btn:hover {
+  background-color: #cbd5e0;
+}
+
+.tettle-mulberry-simple-save-btn {
+  background-color: #38a169;
+  color: white;
+}
+
+.tettle-mulberry-simple-save-btn:hover {
+  background-color: #2f855a;
+}
+
+/* Delete Confirmation Popup */
+.tettle-horseradish-delete-confirm-popup {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  width: 90%;
+  overflow: hidden;
+}
+
+.tettle-juniper-delete-confirm-header {
+  padding: 24px 24px 16px;
+  text-align: center;
+}
+
+.tettle-juniper-delete-confirm-header h3 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #e53e3e;
+  margin: 0 0 8px 0;
+}
+
+.tettle-juniper-delete-confirm-header p {
+  font-size: 14px;
+  color: #718096;
+  margin: 0;
+}
+
+.tettle-kale-delete-confirm-actions {
+  display: flex;
+  gap: 12px;
+  padding: 16px 24px 24px;
+}
+
+.tettle-lavender-cancel-delete-btn,
+.tettle-mint-confirm-delete-btn {
+  flex: 1;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tettle-lavender-cancel-delete-btn {
+  background-color: #f7fafc;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+}
+
+.tettle-lavender-cancel-delete-btn:hover {
+  background-color: #edf2f7;
+}
+
+.tettle-mint-confirm-delete-btn {
+  background-color: #e53e3e;
+  color: white;
+}
+
+.tettle-mint-confirm-delete-btn:hover {
+  background-color: #c53030;
+}
+
+/* Toast Notification */
+.tettle-strawberry-toast-notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  animation: tettle-mango-slide-in 0.3s ease-out;
+}
+
+.tettle-blueberry-toast-content {
+  background-color: #38a169;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+@keyframes tettle-mango-slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Popup Overlay */
+.tettle-acai-popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .tettle-watermelon-fields-panel {
+    width: 280px;
+  }
+
+  .tettle-nectarine-zone-row {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 768px) {
+  .tettle-banana-main-wrapper {
+    flex-direction: column;
+  }
+
+  .tettle-watermelon-fields-panel {
+    width: 100%;
+    height: auto;
+    max-height: 50vh;
+    order: 2;
+  }
+
+  .tettle-grape-content-area {
+    order: 1;
+  }
+
+  .tettle-kiwi-header-section {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  .tettle-lime-action-group {
+    justify-content: center;
+  }
+
+  .tettle-almond-filter-inputs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .tettle-rosemary-results-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .tettle-tarragon-results-search {
+    width: 100%;
+  }
+}
+
+/* Scrollbar Styling */
+.tettle-cranberry-fields-list::-webkit-scrollbar,
+.tettle-apricot-panel-content::-webkit-scrollbar,
+.tettle-dill-table-section::-webkit-scrollbar,
+.tettle-parsley-results-view::-webkit-scrollbar,
+.tettle-dill-saved-table-container::-webkit-scrollbar,
+.tettle-elderflower-simple-popup-content::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.tettle-cranberry-fields-list::-webkit-scrollbar-track,
+.tettle-apricot-panel-content::-webkit-scrollbar-track,
+.tettle-dill-table-section::-webkit-scrollbar-track,
+.tettle-parsley-results-view::-webkit-scrollbar-track,
+.tettle-dill-saved-table-container::-webkit-scrollbar-track,
+.tettle-elderflower-simple-popup-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.tettle-cranberry-fields-list::-webkit-scrollbar-thumb,
+.tettle-apricot-panel-content::-webkit-scrollbar-thumb,
+.tettle-dill-table-section::-webkit-scrollbar-thumb,
+.tettle-parsley-results-view::-webkit-scrollbar-thumb,
+.tettle-dill-saved-table-container::-webkit-scrollbar-thumb,
+.tettle-elderflower-simple-popup-content::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 3px;
+}
+
+.tettle-cranberry-fields-list::-webkit-scrollbar-thumb:hover,
+.tettle-apricot-panel-content::-webkit-scrollbar-thumb:hover,
+.tettle-dill-table-section::-webkit-scrollbar-thumb:hover,
+.tettle-parsley-results-view::-webkit-scrollbar-thumb:hover,
+.tettle-dill-saved-table-container::-webkit-scrollbar-thumb:hover,
+.tettle-elderflower-simple-popup-content::-webkit-scrollbar-thumb:hover {
+  background: #a8a8a8;
+}

@@ -1,0 +1,966 @@
+.AOelephantKI {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+        "Helvetica Neue", sans-serif;
+    color: #333;
+    
+   
+    
+    box-sizing: border-box;
+    width: 100%;
+}
+
+
+.AOelephantKI {
+  min-height: 100vh;
+  overflow-y: auto !important;
+  padding: 10px 10px 120px 10px;
+  background: #f8f9fa;
+}
+
+/* VISIBLE SCROLLBAR */
+.AOelephantKI::-webkit-scrollbar { width: 16px; }
+.AOelephantKI::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 10px; }
+.AOelephantKI::-webkit-scrollbar-thumb { background: #888; border-radius: 10px; border: 4px solid #f8f9fa; }
+.AOelephantKI::-webkit-scrollbar-thumb:hover { background: #555; }
+ 
+
+/* Header section */
+.AOlionKI {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #f0f7ff 0%, #e0f2fe 100%);
+    border-bottom: 1px solid #e1e7ef;
+    margin-bottom: 15px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.AOtigerKI h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: 0.5px;
+}
+
+/* Cancel button */
+.AOcancelButtonKI {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+    color: white;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(220, 53, 69, 0.3);
+    position: relative;
+    /* overflow: hidden; */
+}
+
+.AOcancelButtonKI::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+
+.AOcancelButtonKI:hover::before {
+    left: 100%;
+}
+
+.AOcancelButtonKI:hover {
+    background: linear-gradient(135deg, #c82333 0%, #b21f2d 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(220, 53, 69, 0.4);
+}
+
+/* Action button */
+.AOcheetahKI {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: linear-gradient(135deg, #2c5282 0%, #2a4365 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 8px 14px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(44, 82, 130, 0.3);
+    position: relative;
+   
+}
+
+.AOcheetahKI::before {
+   
+    display: none !important;
+}
+
+.AOcheetahKI:hover::before {
+    left: 100%;
+}
+
+.AOcheetahKI {
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    transform: translateY(0);
+    will-change: transform, box-shadow; 
+}
+
+.AOcheetahKI.calmer-hover:hover:not(:disabled) {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(44, 82, 130, 0.35);
+}
+
+.AOcheetahKI:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2a4365 0%, #22543d 100%);
+       transform: translateY(-1px); 
+    box-shadow: 0 4px 12px rgba(44, 82, 130, 0.4);
+}
+
+.AOcheetahKI:disabled {
+    background: #a0aec0;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Form section */
+.AOformSectionKI {
+    background-color: white;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+}
+
+.AOformHeaderKI {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e1e7ef;
+}
+
+.AOformHeaderKI h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+    letter-spacing: 0.3px;
+}
+
+.AOformGridKI {
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    background: linear-gradient(145deg, #fafbfc 0%, #f1f5f9 100%);
+}
+
+.AOformRowKI {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.AOformRowKI:last-child {
+    margin-bottom: 0;
+}
+
+.AOformFieldKI {
+    display: flex;
+    flex-direction: column;
+}
+
+.AOformLabelKI {
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 6px;
+    display: block;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.AOformInputKI {
+    padding: 10px 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 13px;
+    outline: none;
+    transition: all 0.3s ease;
+    background-color: white;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.AOformInputKI:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1), 0 0 0 0 rgba(59, 130, 246, 0.2);
+    
+}
+
+.AOformInputKI::placeholder {
+    color: #9ca3af;
+}
+
+.AOformInputKI:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+    color: #9ca3af;
+}
+
+.AOcheckboxContainerKI {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.AOformCheckboxKI {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #3b82f6;
+}
+
+.AOcheckboxLabelKI {
+    font-size: 13px;
+    color: #374151;
+    cursor: pointer;
+}
+
+/* Service section */
+.AOserviceSectionKI {
+    margin-top: 20px;
+}
+
+.AOzebraKI {
+    padding: 10px 15px;
+    background: linear-gradient(135deg, #fff 0%, #f8fafc 100%);
+    border-bottom: 1px solid #e1e7ef;
+    border-radius: 10px;
+    margin-bottom: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+.AOhippoKI {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.AOrhinoKI {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.AOrhinoKI h4 {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+}
+
+/* Table container */
+.AOleopardKI {
+    margin: 0 0 15px 0;
+    background-color: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e5e7eb;
+    min-height: 250px;
+    /* Reduced from 500px */
+    position: relative;
+    /* Ensure parent is positioned for absolute children */
+    overflow: visible;
+    /* Changed to allow dropdown visibility */
+    z-index: 1000;
+}
+
+.AOpantherKI {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(5px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 5;
+}
+
+.AOjaguarKI {
+    font-size: 28px;
+    color: #3b82f6;
+     
+}
+
+.AOcougarKI {
+    margin-top: 8px;
+    font-size: 13px;
+    color: #4a5568;
+    text-align: center;
+    max-width: 300px;
+}
+
+/* Table */
+.AOlynxKI {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.AOlynxKI thead {
+    background: linear-gradient(135deg, #2d3748 0%, #1a202c 100%);
+}
+
+.AOlynxKI th {
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 600;
+    color: white;
+    border: none;
+    white-space: nowrap;
+    letter-spacing: 0.5px;
+}
+
+.AOlynxKI td {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #2d3748;
+    white-space: nowrap;
+    border: none;
+    vertical-align: middle;
+    position: relative;
+    overflow: visible;
+}
+
+.AOlynxKI tbody tr {
+
+    border-bottom: 1px solid #f1f5f9;
+    transition: background-color 0.2s ease;
+    position: visiblle !important;
+    z-index: 10;
+}
+
+.AOlynxKI tbody tr:hover {
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+}
+
+
+.AObearKI {
+    background-color: #ffffff !important;
+    border: none;
+}
+
+.AOwolfKI {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #3b82f6;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.AOdeerKI {
+    display: inline-block;
+    padding: 4px 8px;
+    background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+    color: #92400e;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.AOmooseKI {
+    display: flex;
+    gap: 4px;
+    justify-content: center;
+}
+
+.AOelkKI {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: white;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.AOelkKI:hover:not(:disabled) {
+    
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.AOelkKI:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.AObisonKI {
+    background: linear-gradient(135deg, #f56565 0%, #e53e3e 100%);
+}
+
+.AObisonKI:hover:not(:disabled) {
+    background: linear-gradient(135deg, #e53e3e 0%, #c53030 100%);
+}
+
+.AOfoxKI {
+    width: 100%;
+    padding: 6px 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    font-size: 12px;
+    outline: none;
+    transition: all 0.3s ease;
+    min-width: 80px;
+    background-color: white;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.AOfoxKI:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15), 0 0 0 0 rgba(59, 130, 246, 0.2);
+    transform: translateY(-1px);
+}
+
+.AOfoxKI.readonly {
+    background-color: #f8f9fa;
+    cursor: not-allowed;
+    color: #6b7280;
+}
+
+.AOsubtotalRowKI {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f1f5f9 100%) !important;
+    font-weight: bold;
+    border-top: 2px solid #e2e8f0;
+}
+
+.AOsubtotalRowKI td {
+    padding: 10px 15px !important;
+    font-size: 14px !important;
+    color: #1e293b !important;
+}
+
+.AOgstCalculationSectionKI {
+    background: linear-gradient(135deg, #f8f9fa 0%, #f0f9ff 100%);
+    border-top: 1px solid #e2e8f0;
+    padding: 15px;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.AOselectedFiltersKI {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.AOfiltersHeaderKI {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e293b;
+    margin: 0 0 12px 0;
+    text-align: center;
+    letter-spacing: 0.3px;
+}
+
+.AOfiltersContentKI {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.AOfilterItemKI {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 10px;
+    background: white;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease;
+}
+
+.AOfilterItemKI:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.AOfilterLabelKI {
+    font-size: 13px;
+    color: #4a5568;
+    font-weight: 500;
+}
+
+.AOfilterValueKI {
+    font-size: 13px;
+    color: #1e293b;
+    font-weight: 600;
+}
+
+.AOtotalItemKI {
+    background: linear-gradient(135deg, #e6fffa 0%, #ccfbf1 100%);
+    border-color: #10b981;
+    font-weight: bold;
+}
+
+.AOtotalItemKI .AOfilterLabelKI,
+.AOtotalItemKI .AOfilterValueKI {
+    color: #065f46;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.AOcustomToastKI {
+    background: linear-gradient(135deg, #90ee90 0%, #7ee47e 100%) !important;
+    border-radius: 10px;
+    box-shadow: 0 4px 20px rgba(144, 238, 144, 0.3);
+    border: 1px solid #68d63c;
+}
+
+.AOsuccessToastKI {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.AOtoastIconKI {
+    font-size: 16px;
+     
+    color: #22543d;
+}
+
+.AOtoastTextKI {
+    font-weight: bold;
+    color: #22543d;
+}
+
+
+
+/* Dropdown styles */
+.matrix-dropdown-container {
+    position: relative;
+    width: 220px;
+    font-family: "Inter", sans-serif;
+    z-index: 10;
+}
+
+/* When dropdown is open, raise z-index */
+.matrix-dropdown-container.open {
+    z-index: 9999;
+}
+
+.matrix-dropdown-selected {
+    position: relative;
+    border: 2px solid #d1d5db;
+    border-radius: 8px;
+    padding: 8px 6px;
+    top: 5px;
+    background-color: #f9fafb;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.matrix-dropdown-selected:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+.matrix-dropdown-options {
+    position: absolute;
+    /* ✅ make it absolute */
+    top: calc(100% + 5px);
+    left: 0;
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    z-index: 99999;
+    /* ✅ ensures visibility */
+    max-height: 220px;
+    overflow-y: auto;
+    width: 660px;
+    visibility: visible;
+}
+
+.matrix-dropdown-option {
+    background-color: #f3f4f6;
+    padding: 8px 10px;
+    border-radius: 6px;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s, background-color 0.2s;
+    font-size: 14px;
+}
+
+.matrix-dropdown-option:hover {
+    background-color: #2c5282;
+    color: white;
+    transform: scale(1.05);
+}
+
+/* Optional safety net — ensures table doesn’t clip dropdown */
+table,
+tbody,
+tr,
+td {
+    overflow: visible !important;
+}
+
+/* Animations */
+@keyframes checkmark {
+    0% {
+        transform: scale(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    50% {
+        transform: scale(1.2) rotate(180deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1) rotate(360deg);
+        opacity: 1;
+    }
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Media queries */
+@media (max-width: 1200px) {
+    .AOformRowKI {
+        gap: 10px;
+    }
+
+    .AOlynxKI th,
+    .AOlynxKI td {
+        padding: 6px 8px;
+    }
+}
+
+@media (max-width: 1024px) {
+    .AOformRowKI {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .AOelephantKI {
+        padding: 8px;
+    }
+
+    .AOformSectionKI,
+    .AOformGridKI {
+        padding: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .AOelephantKI {
+        padding: 5px;
+    }
+
+    .AOlionKI {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+        padding: 8px 10px;
+    }
+
+    .AOformHeaderKI {
+        flex-direction: column;
+        gap: 10px;
+        align-items: stretch;
+    }
+
+    .AOlynxKI {
+        font-size: 11px;
+    }
+
+    .AOlynxKI th,
+    .AOlynxKI td {
+        padding: 6px 8px;
+    }
+
+    .AOfoxKI {
+        min-width: 70px;
+        font-size: 11px;
+    }
+
+    .AOrhinoKI {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .AOformGridKI {
+        padding: 10px;
+    }
+
+    .AOfiltersContentKI {
+        gap: 6px;
+    }
+
+    .AOfilterItemKI {
+        padding: 5px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 4px;
+    }
+
+    .AOleopardKI {
+        min-height: 200px;
+        /* Further reduced for smaller screens */
+        overflow: visible !important;
+        z-index: 1 !important;
+    }
+
+    .AOlynxKI {
+        min-width: 600px;
+    }
+
+    .matrix-dropdown-options {
+        width: 100%;
+        /* Responsive width */
+        max-width: 660px;
+        /* Maintain max width */
+        left: 0;
+        right: 0;
+        margin: 0 auto;
+        /* Center dropdown */
+    }
+}
+
+@media (max-width: 480px) {
+
+    .AOtigerKI h3,
+    .AOformHeaderKI h4,
+    .AOrhinoKI h4 {
+        font-size: 14px;
+    }
+
+    .AOformInputKI,
+    .AOfoxKI {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+
+    .AOformLabelKI {
+        font-size: 12px;
+    }
+
+    .AOcheetahKI,
+    .AOcancelButtonKI {
+        padding: 6px 12px;
+        font-size: 12px;
+        width: 100%;
+    }
+
+    .AOlionKI {
+        flex-direction: column;
+    }
+
+    .AOsubtotalRowKI td {
+        font-size: 12px !important;
+    }
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+}
+
+.AOelephantKI {
+  min-height: 100vh;
+  overflow-y: auto !important;
+  display: block;
+}
+
+.service-loading-wifi{
+    position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.service_two_wifi{
+ background-color: white;
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+ .AOformInputKI[type="date"] {
+  position: relative;
+  padding-right: 40px; /* Make space for arrow */
+}
+
+.AOformInputKI[type="date"]::-webkit-calendar-picker-indicator {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.AOformInputKI[type="date"]:hover::-webkit-calendar-picker-indicator {
+  opacity: 1;
+}
+
+ 
+ 
+
+ 
+ 
+ 
+.customer-dropdown-header
+{
+     background: #ffffff;
+  border: 2px solid #3b82f6;
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: #2d3748;
+  min-height: 48px;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+.newly-drop-down-paste{
+    position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  z-index: 1000;
+  max-height: 300px;
+  overflow: hidden;
+}
+.button-add-new-page{
+     padding: 8px 12px;
+  background-color: #667eea;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.customer-id-paste{
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #2d3748;
+  border-bottom: 1px solid #f7fafc;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.applicatable-check-paste{
+     position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 -4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.show-material-drop-down{
+    position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  z-index: 1000;
+}
+.show-material-issue-paste{
+    background: #ffffff;
+  border: 2px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  min-height: 48px;
+}
+.show-material-drop-down{
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 200px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    z-index: 1000;
+    margin-top: 4px;
+}
+.inputbox-search-business{
+     width: 100%;
+    padding: 8px;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+}

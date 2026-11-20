@@ -1,0 +1,422 @@
+.meterElephantEntries {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans",
+    "Helvetica Neue", sans-serif;
+  color: #333;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  overflow: visible !important;
+}
+
+.meterLionEntries {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  background-color: #f0f7ff;
+  border-bottom: 1px solid #e1e7ef;
+}
+
+.meterTigerEntries h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  color: #2c3e50;
+}
+
+.meterSaveBtnEntries {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282 !important;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.meterSaveBtnEntries:hover:not(:disabled) {
+  background-color: #2a4365 !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.meterSaveBtnEntries:disabled {
+  background-color: #a0aec0 !important;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.meterRefreshIconEntries {
+  font-size: 16px;
+}
+
+.meterSpinIconEntries {
+  animation: meterSpin 1s linear infinite;
+}
+
+@keyframes meterSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.meterGiraffeEntries {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #2c5282;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.2s;
+  box-shadow: 0 2px 4px rgba(44, 82, 130, 0.3);
+}
+
+.meterGiraffeEntries:hover {
+  background-color: #2a4365;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(44, 82, 130, 0.4);
+}
+
+.meterDateEntries {
+  background: #90ee90 !important;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(144, 238, 144, 0.3);
+}
+
+.meterAppleEntries {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 500;
+}
+
+.meterBananaEntries {
+  font-size: 18px;
+  animation: meterCheckmark 0.6s ease-in-out;
+  color: #22543d;
+}
+
+.meterCherryEntries {
+  font-weight: bold;
+  color: #22543d;
+}
+
+@keyframes meterCheckmark {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.2) rotate(180deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(360deg);
+    opacity: 1;
+  }
+}
+
+.meterZebraEntries {
+  padding: 15px 20px;
+  background-color: #fff;
+  border-bottom: 1px solid #e1e7ef;
+  overflow: visible !important;
+}
+
+.meterHippoEntries {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  overflow: visible !important;
+}
+
+.meterRhinoEntries {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  overflow: visible !important;
+}
+
+.meterServiceSectionEntries {
+  margin-top: 30px;
+}
+
+.meterLeopardEntries {
+  margin: 20px;
+  background-color: #fff;
+  border-radius: 4px;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06);
+  overflow: visible !important;
+  position: relative;
+}
+
+.meterTableWrapperEntries {
+  overflow-x: auto;
+  overflow-y: visible !important;
+  max-height: 600px;
+  position: relative;
+}
+
+.meterPantherEntries {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.meterJaguarEntries {
+  font-size: 30px;
+  color: #3182ce;
+  animation: meterSpin 1s linear infinite;
+}
+
+.meterCougarEntries {
+  margin-top: 10px;
+  font-size: 14px;
+  color: #4a5568;
+}
+
+.meterLynxEntries {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 1200px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.meterLynxEntries thead {
+  background-color: #2d3748;
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.meterLynxEntries th {
+  padding: 10px 15px;
+  text-align: left;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  border: none;
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.meterLynxEntries td {
+  padding: 10px 15px;
+  font-size: 13px;
+  color: #2d3748;
+  white-space: nowrap;
+  border: none;
+  min-width: 120px;
+  overflow: visible !important;
+  position: relative;
+}
+
+.meterLynxEntries tbody tr {
+  border-bottom: 1px solid #e2e8f0;
+  overflow: visible;
+}
+
+.meterLynxEntries tbody tr:hover {
+  background-color: #f7fafc;
+}
+
+.meterBearEntries {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0;
+}
+
+.meterBearEntries:hover {
+  background-color: #ffffff !important;
+}
+
+.meterFoxEntries {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.meterFoxEntries:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 2px rgba(0, 123, 255, 0.25);
+}
+
+.meterFoxEntries.readonly {
+  background-color: #e9ecef;
+  cursor: not-allowed;
+}
+
+.meterServiceInputEntries {
+  width: 140px;
+  padding: 8px 10px;
+  border: 1px solid #ced4da;
+  border-radius: 4px;
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.2s ease;
+  min-width: 120px;
+  background-color: #ffffff;
+}
+
+.meterServiceTableEntries {
+  position: relative;
+  z-index: 1;
+}
+
+.meterServiceTableEntries td {
+  position: relative;
+  overflow: visible !important;
+}
+
+.meterTotalRowEntries {
+  background-color: #f8f9fa !important;
+  border-top: 2px solid #2c5282 !important;
+  font-weight: bold;
+}
+
+.meterTotalRowEntries:hover {
+  background-color: #f8f9fa !important;
+}
+
+.meterTotalLabelEntries {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  border-right: 1px solid #2c5282;
+}
+
+.meterTotalValueEntries {
+  font-size: 14px;
+  font-weight: 700;
+  color: #2c5282;
+  background-color: #e3f2fd;
+  text-align: center;
+  border-left: 1px solid #2c5282;
+}
+
+.meterActionsEntries {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+
+.meterActionButtonEntries {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  color: white;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s;
+}
+
+.meterActionButtonEntries:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.meterActionButtonEntries:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.meterDeleteButtonEntries {
+  background-color: #f56565;
+}
+
+.meterDeleteButtonEntries:hover:not(:disabled) {
+  background-color: #e53e3e;
+}
+
+.meterYakEntries td {
+  padding: 40px 0;
+}
+
+.meterCamelEntries {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.meterLlamaEntries {
+  font-size: 14px;
+  color: #a0aec0;
+}
+
+@media (max-width: 768px) {
+  .meterLynxEntries {
+    font-size: 11px;
+  }
+  
+  .meterLynxEntries th,
+  .meterLynxEntries td {
+    padding: 8px 10px;
+  }
+  
+  .meterFoxEntries {
+    min-width: 100px;
+    font-size: 11px;
+  }
+  
+  .meterRhinoEntries {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+/* ====================== EXTRA SPACE AFTER BOM ENTRY ====================== */
+.meterLeopardEntries:last-of-type {
+  margin-bottom: 100px !important;
+  padding-bottom: 40px;
+}
+
+/* Optional: Add more breathing space below the BOM table */
+.meterTableWrapperEntries:last-of-type {
+  margin-bottom: 60px;
+}
+
+/* Extra bottom padding on the main container */
+.meterElephantEntries {
+  padding-bottom: 120px;
+}

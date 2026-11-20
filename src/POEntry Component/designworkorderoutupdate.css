@@ -1,0 +1,678 @@
+/* Main Container */
+.workOrderOutUpdateMainContainer {
+  padding: 20px;
+  background-color: #f8f9fa;
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Header Section */
+.workOrderOutUpdateHeaderSection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 20px 25px;
+  border-radius: 12px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.workOrderOutUpdateTitleSection {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.workOrderOutUpdateBackButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.workOrderOutUpdateBackButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.workOrderOutUpdateBackIcon {
+  font-size: 16px;
+}
+
+.workOrderOutUpdateHeaderSection h3 {
+  color: white;
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.workOrderOutUpdateButtonGroup {
+  display: flex;
+  gap: 12px;
+}
+
+.workOrderOutUpdateEditButton,
+.workOrderOutUpdateSaveButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.workOrderOutUpdateEditButton {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  backdrop-filter: blur(10px);
+}
+
+.workOrderOutUpdateEditButton:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-2px);
+}
+
+.workOrderOutUpdateEditButton.active {
+  background: #28a745;
+  color: white;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.4);
+}
+
+.workOrderOutUpdateSaveButton {
+  background: #28a745;
+  color: white;
+}
+
+.workOrderOutUpdateSaveButton:hover:not(:disabled) {
+  background: #218838;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(40, 167, 69, 0.4);
+}
+
+.workOrderOutUpdateSaveButton:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.workOrderOutUpdateButtonIcon {
+  font-size: 16px;
+}
+
+.workOrderOutUpdateSpinIcon {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Edit Mode Indicator */
+.workOrderOutUpdateEditModeIndicator {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(40, 167, 69, 0.3);
+  animation: slideInDown 0.5s ease;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Form Section */
+.workOrderOutUpdateFormSection {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+}
+
+.workOrderOutUpdateFormHeader {
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.workOrderOutUpdateFormHeader h4 {
+  color: #495057;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.workOrderOutUpdateFormGrid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.workOrderOutUpdateFormRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.workOrderOutUpdateFormField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.workOrderOutUpdateFormLabel {
+  font-weight: 600;
+  color: #495057;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.workOrderOutUpdateFormInput {
+  padding: 12px 15px;
+  border: 2px solid #e9ecef;
+  border-radius: 8px;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  background: white;
+}
+
+.workOrderOutUpdateFormInput:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.workOrderOutUpdateReadOnlyInput {
+  background-color: #f8f9fa !important;
+  color: #6c757d;
+  cursor: not-allowed;
+}
+
+.workOrderOutUpdateCheckboxContainer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+
+.workOrderOutUpdateFormCheckbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.workOrderOutUpdateCheckboxLabel {
+  font-weight: 500;
+  color: #495057;
+  cursor: pointer;
+}
+
+/* Service Section */
+.workOrderOutUpdateServiceSection {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+}
+
+.workOrderOutUpdateServiceHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.workOrderOutUpdateServiceTitle h4 {
+  color: #495057;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workOrderOutUpdateAddButton {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.workOrderOutUpdateAddButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+.workOrderOutUpdateAddButton:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.workOrderOutUpdateAddIcon {
+  font-size: 16px;
+}
+
+/* Table Container */
+.workOrderOutUpdateTableContainer {
+  position: relative;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+  margin-bottom: 25px;
+}
+
+.workOrderOutUpdateTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.workOrderOutUpdateTable thead {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+}
+
+.workOrderOutUpdateTable th {
+  padding: 15px 12px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.workOrderOutUpdateTable td {
+  padding: 12px;
+  border-bottom: 1px solid #e9ecef;
+  vertical-align: middle;
+}
+
+.workOrderOutUpdateTableRow:hover {
+  background-color: #f8f9fa;
+}
+
+.workOrderOutUpdateServiceNumber {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 50%;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.workOrderOutUpdateTableInput {
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 13px;
+  transition: all 0.3s ease;
+}
+
+.workOrderOutUpdateTableInput:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 2px rgba(102, 126, 234, 0.1);
+}
+
+.workOrderOutUpdateActionButtons {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.workOrderOutUpdateActionButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 14px;
+}
+
+.workOrderOutUpdateDeleteButton {
+  background: #dc3545;
+  color: white;
+}
+
+.workOrderOutUpdateDeleteButton:hover:not(:disabled) {
+  background: #c82333;
+  transform: scale(1.1);
+}
+
+.workOrderOutUpdateDeleteButton:disabled {
+  background: #6c757d;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.workOrderOutUpdateSubtotalRow {
+  background: #f8f9fa;
+  font-weight: 600;
+}
+
+.workOrderOutUpdateSubtotalLabel {
+  text-align: right;
+  color: #495057;
+}
+
+.workOrderOutUpdateSubtotalValue {
+  color: #28a745;
+  font-size: 16px;
+}
+
+/* GST Section */
+.workOrderOutUpdateGstSection {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border: 1px solid #e9ecef;
+}
+
+.workOrderOutUpdateGstHeader {
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid #e9ecef;
+}
+
+.workOrderOutUpdateGstHeader h4 {
+  color: #495057;
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.workOrderOutUpdateGstTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.workOrderOutUpdateGstTable thead {
+  background: linear-gradient(135deg, #28a745, #20c997);
+  color: white;
+}
+
+.workOrderOutUpdateGstTable th {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.workOrderOutUpdateGstTable td {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.workOrderOutUpdateGstTotalRow {
+  background: #f8f9fa;
+  font-weight: 600;
+  border-top: 2px solid #28a745;
+}
+
+.workOrderOutUpdateGstTotalRow td {
+  color: #28a745;
+  font-size: 16px;
+}
+
+/* Loading Overlays */
+.workOrderOutUpdateLoadingOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(5px);
+}
+
+.workOrderOutUpdateLoadingIcon {
+  font-size: 48px;
+  color: #667eea;
+  animation: spin 1s linear infinite;
+  margin-bottom: 15px;
+}
+
+.workOrderOutUpdateLoadingText {
+  font-size: 16px;
+  font-weight: 600;
+  color: #495057;
+}
+
+.workOrderOutUpdateFullLoadingOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  backdrop-filter: blur(10px);
+}
+
+.workOrderOutUpdateLoadingModal {
+  background: white;
+  padding: 40px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  max-width: 400px;
+  width: 90%;
+}
+
+.workOrderOutUpdateLoadingSpinner {
+  font-size: 48px;
+  color: #667eea;
+  animation: spin 1s linear infinite;
+  margin-bottom: 20px;
+}
+
+.workOrderOutUpdateLoadingTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: #495057;
+  margin-bottom: 10px;
+}
+
+.workOrderOutUpdateLoadingSubtitle {
+  font-size: 14px;
+  color: #6c757d;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+  .workOrderOutUpdateFormRow {
+    grid-template-columns: 1fr;
+  }
+
+  .workOrderOutUpdateTable {
+    font-size: 12px;
+  }
+
+  .workOrderOutUpdateTable th,
+  .workOrderOutUpdateTable td {
+    padding: 8px 6px;
+  }
+}
+
+@media (max-width: 768px) {
+  .workOrderOutUpdateMainContainer {
+    padding: 15px;
+  }
+
+  .workOrderOutUpdateHeaderSection {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .workOrderOutUpdateButtonGroup {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .workOrderOutUpdateEditButton,
+  .workOrderOutUpdateSaveButton {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .workOrderOutUpdateTableContainer {
+    overflow-x: auto;
+  }
+
+  .workOrderOutUpdateTable {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 480px) {
+  .workOrderOutUpdateHeaderSection h3 {
+    font-size: 18px;
+  }
+
+  .workOrderOutUpdateFormSection,
+  .workOrderOutUpdateServiceSection,
+  .workOrderOutUpdateGstSection {
+    padding: 15px;
+  }
+
+  .workOrderOutUpdateLoadingModal {
+    padding: 30px 20px;
+  }
+}
+
+/* Animation Classes */
+.fadeIn {
+  animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.slideIn {
+  animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* Focus and Hover States */
+.workOrderOutUpdateFormInput:hover:not(:disabled):not(.workOrderOutUpdateReadOnlyInput) {
+  border-color: #667eea;
+}
+
+.workOrderOutUpdateTableInput:hover:not(:disabled):not(.workOrderOutUpdateReadOnlyInput) {
+  border-color: #667eea;
+}
+
+/* Custom Scrollbar */
+.workOrderOutUpdateTableContainer::-webkit-scrollbar {
+  height: 8px;
+}
+
+.workOrderOutUpdateTableContainer::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.workOrderOutUpdateTableContainer::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 4px;
+}
+
+.workOrderOutUpdateTableContainer::-webkit-scrollbar-thumb:hover {
+  background: #5a6fd8;
+}

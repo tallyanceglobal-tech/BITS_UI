@@ -1,0 +1,2334 @@
+/*import { useState, useEffect, useRef } from "react"
+import { toast } from "react-toastify"
+import "react-toastify/dist/ReactToastify.css"
+import FabWrapper from "../FabricationNewComponent/FabWrapper"
+import "../Fabrication Design/productionwrapper.css"
+import API_NATURAL from "../config/api"
+import { FiPlus, FiRefreshCw } from "react-icons/fi"
+
+const ProductionWrapper = () => {
+  const API_BASE_URL2 = "http://195.35.45.56:5522/"
+  // API for MTR functionality
+  const API_BASE_URL_METER = "http://195.35.45.56:5522/api/V2.0"
+
+  // State management
+  const [loading, setLoading] = useState(false)
+  const [clientOptions, setClientOptions] = useState([])
+
+  // MERGED: Combined work orders, service descriptions, and RA numbers from all sources
+  const [workOrders, setWorkOrders] = useState([])
+  const [serviceDescriptions, setServiceDescriptions] = useState([])
+  const [raNumbers, setRaNumbers] = useState([])
+
+  // MERGED: Track sources for each item
+  const [workOrderSources, setWorkOrderSources] = useState({})
+  const [serviceDescSources, setServiceDescSources] = useState({})
+  const [raNumberSources, setRaNumberSources] = useState({})
+
+  // Selected values
+  const [selectedClientName, setSelectedClientName] = useState("")
+  const [selectedWorkOrder, setSelectedWorkOrder] = useState("")
+  const [selectedServiceDescription, setSelectedServiceDescription] = useState("")
+  const [selectedRaNo, setSelectedRaNo] = useState("")
+
+  // Search results - MERGED: Combined results from all sources
+  const [searchResults, setSearchResults] = useState([])
+  const [showSearchResults, setShowSearchResults] = useState(false)
+  const [showNewEntry, setShowNewEntry] = useState(false)
+
+  // NEW: Refresh state
+  const [refreshing, setRefreshing] = useState(false)
+
+  // Fetch initial data on component mount
+  useEffect(() => {
+    fetchClients()
+    fetchCombinedWorkOrders() // MERGED: Fetch from all sources
+  }, [])
+
+  // Fetch service descriptions and RA numbers when work order changes
+  useEffect(() => {
+    if (selectedWorkOrder) {
+      fetchCombinedServiceDescriptionsByWorkOrder(selectedWorkOrder)
+      fetchCombinedRaNumbersByWorkOrder(selectedWorkOrder)
+    } else {
+      setServiceDescriptions([])
+      setRaNumbers([])
+      setSelectedServiceDescription("")
+      setSelectedRaNo("")
+      setServiceDescSources({})
+      setRaNumberSources({})
+    }
+  }, [selectedWorkOrder])
+
+  // NEW: Handle refresh button click
+  const handleRefresh = () => {
+    setRefreshing(true)
+    toast.info("Refreshing page...")
+    // Add a small delay to show the refresh animation
+    setTimeout(() => {
+      window.location.reload()
+    }, 500)
+  }
+
+  // Fetch clients from the ledger API
+  const fetchClients = async () => {
+    try {
+      console.log("🔄 Fetching clients from ledger API...")
+      const response = await fetch(`${API_BASE_URL2}api/ledgers`)
+      if (response.ok) {
+        const data = await response.json()
+        console.log("✅ Raw client data from ledger API:", data)
+        if (Array.isArray(data) && data.length > 0) {
+          const formattedOptions = data.map((ledger) => ({
+            value: ledger.ledgerName || ledger.name || `Client_${ledger.id}`,
+            label: ledger.ledgerName || ledger.name || `Client ${ledger.id}`,
+            clientData: ledger,
+          }))
+          setClientOptions(formattedOptions)
+          console.log("✅ Successfully fetched clients:", formattedOptions)
+        } else {
+          console.warn("⚠️ No clients found in ledger database")
+          setClientOptions([])
+          toast.warning("No clients found in database. Please add some clients first.")
+        }
+      } else {
+        console.error("❌ Failed to fetch clients, status:", response.status)
+        const errorText = await response.text()
+        console.error("Error response:", errorText)
+        setClientOptions([])
+        toast.error(`Failed to fetch clients: ${response.status} - ${errorText}`)
+      }
+    } catch (error) {
+      console.error("❌ Error fetching clients:", error)
+      setClientOptions([])
+      toast.error(`Error connecting to server: ${error.message}`)
+    }
+  }
+
+  // ENHANCED: Fetch work orders from all sources and combine them (INCLUDING post_fabricated_module)
+  const fetchCombinedWorkOrders = async () => {
+    try {
+      setLoading(true)
+      console.log("🔄 Fetching work orders from all sources...")
+
+      // Fetch from drawing entry (existing logic)
+      const drawingEntryResponse = await fetch(
+        `${API_NATURAL.API_FAB_URL}/getDistinctWorkOrdersFromDrawingEntry/details`,
+      )
+      let drawingEntryWorkOrders = []
+      if (drawingEntryResponse.ok) {
+        drawingEntryWorkOrders = await drawingEntryResponse.json()
+        console.log("✅ Drawing Entry work orders:", drawingEntryWorkOrders)
+      }
+
+      // Fetch from mtr_fab_module (existing logic)
+      const mtrFabModuleResponse = await fetch(`${API_BASE_URL_METER}/getDistinctWorkOrdersFromFabModule/details`)
+      let mtrFabModuleWorkOrders = []
+      if (mtrFabModuleResponse.ok) {
+        mtrFabModuleWorkOrders = await mtrFabModuleResponse.json()
+        console.log("✅ MTR Fab Module work orders:", mtrFabModuleWorkOrders)
+      }
+
+      // Fetch from inch_meter_fab_module (existing logic)
+      const inchMeterFabModuleResponse = await fetch(
+        `${API_BASE_URL_METER}/getDistinctWorkOrdersFromInchMeterFabModule/details`,
+      )
+      let inchMeterFabModuleWorkOrders = []
+      if (inchMeterFabModuleResponse.ok) {
+        inchMeterFabModuleWorkOrders = await inchMeterFabModuleResponse.json()
+        console.log("✅ Inch Meter Fab Module work orders:", inchMeterFabModuleWorkOrders)
+      }
+
+      // Fetch from square_meter_fab_module (existing logic)
+      const squareMeterFabModuleResponse = await fetch(
+        `${API_BASE_URL_METER}/getDistinctWorkOrdersFromSquareMeterFabModule/details`,
+      )
+      let squareMeterFabModuleWorkOrders = []
+      if (squareMeterFabModuleResponse.ok) {
+        squareMeterFabModuleWorkOrders = await squareMeterFabModuleResponse.json()
+        console.log("✅ Square Meter Fab Module work orders:", squareMeterFabModuleWorkOrders)
+      }
+
+      // Fetch from cubic_meter_fab_module (existing logic)
+      const cubicMeterFabModuleResponse = await fetch(
+        `${API_BASE_URL_METER}/getDistinctWorkOrdersFromCubicMeterFabModule/details`,
+      )
+      let cubicMeterFabModuleWorkOrders = []
+      if (cubicMeterFabModuleResponse.ok) {
+        cubicMeterFabModuleWorkOrders = await cubicMeterFabModuleResponse.json()
+        console.log("✅ Cubic Meter Fab Module work orders:", cubicMeterFabModuleWorkOrders)
+      }
+
+      // NEW: Fetch from post_fabricated_module
+      const postFabricatedModuleResponse = await fetch(
+        `${API_BASE_URL_METER}/getDistinctWorkOrdersFromPostFabricatedModule/details`,
+      )
+      let postFabricatedModuleWorkOrders = []
+      if (postFabricatedModuleResponse.ok) {
+        postFabricatedModuleWorkOrders = await postFabricatedModuleResponse.json()
+        console.log("✅ Post Fabricated Module work orders:", postFabricatedModuleWorkOrders)
+      }
+
+      // Combine and track sources
+      const combinedWorkOrders = []
+      const sources = {}
+
+      // Add drawing entry work orders
+      drawingEntryWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          combinedWorkOrders.push(workOrder)
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("drawing_entry")
+        }
+      })
+
+      // Add mtr fab module work orders
+      mtrFabModuleWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          if (!combinedWorkOrders.includes(workOrder)) {
+            combinedWorkOrders.push(workOrder)
+          }
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("mtr_fab_module")
+        }
+      })
+
+      // Add inch meter fab module work orders
+      inchMeterFabModuleWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          if (!combinedWorkOrders.includes(workOrder)) {
+            combinedWorkOrders.push(workOrder)
+          }
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("inch_meter_fab_module")
+        }
+      })
+
+      // Add square meter fab module work orders
+      squareMeterFabModuleWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          if (!combinedWorkOrders.includes(workOrder)) {
+            combinedWorkOrders.push(workOrder)
+          }
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("square_meter_fab_module")
+        }
+      })
+
+      // Add cubic meter fab module work orders
+      cubicMeterFabModuleWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          if (!combinedWorkOrders.includes(workOrder)) {
+            combinedWorkOrders.push(workOrder)
+          }
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("cubic_meter_fab_module")
+        }
+      })
+
+      // NEW: Add post fabricated module work orders
+      postFabricatedModuleWorkOrders.forEach((workOrder) => {
+        if (workOrder && workOrder.trim() !== "") {
+          if (!combinedWorkOrders.includes(workOrder)) {
+            combinedWorkOrders.push(workOrder)
+          }
+          sources[workOrder] = sources[workOrder] || []
+          sources[workOrder].push("post_fabricated_module")
+        }
+      })
+
+      // Sort work orders
+      combinedWorkOrders.sort()
+      setWorkOrders(combinedWorkOrders)
+      setWorkOrderSources(sources)
+      console.log("✅ Combined work orders:", combinedWorkOrders)
+      console.log("✅ Work order sources:", sources)
+    } catch (error) {
+      console.error("❌ Error fetching combined work orders:", error)
+      toast.error(`Error fetching work orders: ${error.message}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // ENHANCED: Fetch service descriptions from all sources based on work order (INCLUDING post_fabricated_module)
+  const fetchCombinedServiceDescriptionsByWorkOrder = async (workOrder) => {
+    try {
+      setLoading(true)
+      console.log("🔄 Fetching service descriptions for work order from all sources:", workOrder)
+      const combinedServiceDescs = []
+      const sources = {}
+      const workOrderSourceList = workOrderSources[workOrder] || []
+
+      // Fetch from drawing entry if work order exists there (existing logic)
+      if (workOrderSourceList.includes("drawing_entry")) {
+        try {
+          const response = await fetch(
+            `${API_NATURAL.API_FAB_URL}/getFabricationEntriesByMultipleFilters/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const result = await response.json()
+            if (result.success && Array.isArray(result.data) && result.data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(
+                  result.data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== ""),
+                ),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("drawing_entry")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from drawing entry:", error)
+        }
+      }
+
+      // Fetch from mtr_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("mtr_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getMtrFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== "")),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("mtr_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from mtr fab module:", error)
+        }
+      }
+
+      // Fetch from inch_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("inch_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getInchMeterFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== "")),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("inch_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from inch meter fab module:", error)
+        }
+      }
+
+      // Fetch from square_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("square_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getSquareMeterFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== "")),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("square_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from square meter fab module:", error)
+        }
+      }
+
+      // Fetch from cubic_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("cubic_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getCubicMeterFabModulesByWorkOrderOnly/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== "")),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("cubic_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from cubic meter fab module:", error)
+        }
+      }
+
+      // NEW: Fetch from post_fabricated_module if work order exists there
+      if (workOrderSourceList.includes("post_fabricated_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getPostFabricatedModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueServiceDescs = [
+                ...new Set(data.map((item) => item.serviceDescription).filter((desc) => desc && desc.trim() !== "")),
+              ]
+              uniqueServiceDescs.forEach((desc) => {
+                if (!combinedServiceDescs.includes(desc)) {
+                  combinedServiceDescs.push(desc)
+                }
+                sources[desc] = sources[desc] || []
+                sources[desc].push("post_fabricated_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching service descriptions from post fabricated module:", error)
+        }
+      }
+
+      // Sort combined service descriptions
+      combinedServiceDescs.sort()
+      setServiceDescriptions(combinedServiceDescs)
+      setServiceDescSources(sources)
+      console.log("✅ Combined service descriptions:", combinedServiceDescs)
+      console.log("✅ Service description sources:", sources)
+    } catch (error) {
+      console.error("❌ Error fetching combined service descriptions:", error)
+      setServiceDescriptions([])
+      toast.error(`Error fetching service descriptions: ${error.message}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // ENHANCED: Fetch RA numbers from all sources based on work order (INCLUDING post_fabricated_module)
+  const fetchCombinedRaNumbersByWorkOrder = async (workOrder) => {
+    try {
+      setLoading(true)
+      console.log("🔄 Fetching RA numbers for work order from all sources:", workOrder)
+      const combinedRaNumbers = []
+      const sources = {}
+      const workOrderSourceList = workOrderSources[workOrder] || []
+
+      // Fetch from drawing entry if work order exists there (existing logic)
+      if (workOrderSourceList.includes("drawing_entry")) {
+        try {
+          const response = await fetch(
+            `${API_NATURAL.API_FAB_URL}/getFabricationEntriesByMultipleFilters/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const result = await response.json()
+            if (result.success && Array.isArray(result.data) && result.data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  result.data
+                    .map((item) => item.raNo)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("drawing_entry")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from drawing entry:", error)
+        }
+      }
+
+      // Fetch from mtr_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("mtr_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getMtrFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  data
+                    .map((item) => item.raNo)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned yet"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("mtr_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from mtr fab module:", error)
+        }
+      }
+
+      // Fetch from inch_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("inch_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getInchMeterFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  data
+                    .map((item) => item.raNo)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned yet"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("inch_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from inch meter fab module:", error)
+        }
+      }
+
+      // Fetch from square_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("square_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getSquareMeterFabModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  data
+                    .map((item) => item.raNo)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned yet"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("square_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from square meter fab module:", error)
+        }
+      }
+
+      // Fetch from cubic_meter_fab_module if work order exists there (existing logic)
+      if (workOrderSourceList.includes("cubic_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getCubicMeterFabModulesByWorkOrderOnly/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  data
+                    .map((item) => item.raNo)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned yet"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("cubic_meter_fab_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from cubic meter fab module:", error)
+        }
+      }
+
+      // NEW: Fetch from post_fabricated_module if work order exists there
+      if (workOrderSourceList.includes("post_fabricated_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/getPostFabricatedModulesByWorkOrder/details?workOrder=${encodeURIComponent(workOrder)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const uniqueRaNumbers = [
+                ...new Set(
+                  data
+                    .map((item) => item.raNumber)
+                    .filter((raNo) => raNo && raNo.trim() !== "" && raNo !== "Not assigned yet"),
+                ),
+              ]
+              uniqueRaNumbers.forEach((raNo) => {
+                if (!combinedRaNumbers.includes(raNo)) {
+                  combinedRaNumbers.push(raNo)
+                }
+                sources[raNo] = sources[raNo] || []
+                sources[raNo].push("post_fabricated_module")
+              })
+            }
+          }
+        } catch (error) {
+          console.error("Error fetching RA numbers from post fabricated module:", error)
+        }
+      }
+
+      // Sort combined RA numbers
+      combinedRaNumbers.sort()
+      setRaNumbers(combinedRaNumbers)
+      setRaNumberSources(sources)
+      console.log("✅ Combined RA numbers:", combinedRaNumbers)
+      console.log("✅ RA number sources:", sources)
+    } catch (error) {
+      console.error("❌ Error fetching combined RA numbers:", error)
+      setRaNumbers([])
+      toast.error(`Error fetching RA numbers: ${error.message}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // ENHANCED: Handle unified search that searches all sources based on RA number source (INCLUDING post_fabricated_module)
+  const handleSearch = async () => {
+    if (!selectedClientName || !selectedWorkOrder || !selectedServiceDescription || !selectedRaNo) {
+      toast.warning("Please select all options before searching")
+      return
+    }
+
+    try {
+      setLoading(true)
+      console.log("🔄 Searching with filters:", {
+        workOrder: selectedWorkOrder,
+        serviceDescription: selectedServiceDescription,
+        raNo: selectedRaNo,
+        raNoSources: raNumberSources[selectedRaNo],
+      })
+
+      const allResults = []
+      const raNoSourceList = raNumberSources[selectedRaNo] || []
+
+      // Search in drawing entry if RA number exists there (existing logic)
+      if (raNoSourceList.includes("drawing_entry")) {
+        try {
+          const response = await fetch(
+            `${API_NATURAL.API_FAB_URL}/getFabricationEntriesByMultipleFilters/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNo=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const result = await response.json()
+            if (result.success && Array.isArray(result.data)) {
+              const filteredResults = result.data.filter(
+                (item) => item.raNo && item.raNo.trim() === selectedRaNo.trim(),
+              )
+              const formattedResults = filteredResults.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markWeight: item.itemWeight || 0,
+                markQty: item.markedQty || 0,
+                totalWeight: item.totalMarkedWgt || 0,
+                raNo: item.raNo,
+                workOrder: item.workOrder,
+                buildingName: item.buildingName,
+                lineId: item.lineId,
+                orderId: item.orderId,
+                source: "Drawing Entry",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching drawing entry:", error)
+        }
+      }
+
+      // Search in mtr_fab_module if RA number exists there (existing logic)
+      if (raNoSourceList.includes("mtr_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/searchMtrFabModules/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNo=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const formattedResults = data.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markQty: item.markQty || 0,
+                eachMarkLength: item.eachMarkLength || 0,
+                totalMarkLength: item.totalMarkLength || 0,
+                raNo: item.raNo,
+                workOrder: item.workOrder,
+                buildingName: item.buildingName,
+                id: item.id,
+                source: "MTR Fab Module",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching mtr fab module:", error)
+        }
+      }
+
+      // Search in inch_meter_fab_module if RA number exists there (existing logic)
+      if (raNoSourceList.includes("inch_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/searchInchMeterFabModules/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNo=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const formattedResults = data.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markQty: item.markQty || 0,
+                eachMarkLength: item.eachMarkLength || 0,
+                totalMarkLength: item.totalMarkLength || 0,
+                diaMm: item.diaMm || 0, // Include dia column for inch meter
+                raNo: item.raNo,
+                workOrder: item.workOrder,
+                buildingName: item.buildingName,
+                id: item.id,
+                source: "Inch Meter Fab Module",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching inch meter fab module:", error)
+        }
+      }
+
+      // Search in square_meter_fab_module if RA number exists there (existing logic)
+      if (raNoSourceList.includes("square_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/searchSquareMeterFabModules/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNo=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const formattedResults = data.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markQty: item.markQty || 0,
+                eachMarkLength: item.eachMarkLength || 0,
+                totalMarkLength: item.totalMarkLength || 0,
+                widthMm: item.widthMm || 0, // Include width column for square meter
+                raNo: item.raNo,
+                workOrder: item.workOrder,
+                buildingName: item.buildingName,
+                id: item.id,
+                source: "Square Meter Fab Module",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching square meter fab module:", error)
+        }
+      }
+
+      // Search in cubic_meter_fab_module if RA number exists there (existing logic)
+      if (raNoSourceList.includes("cubic_meter_fab_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/searchCubicMeterFabModules/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNo=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const formattedResults = data.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markQty: item.markQty || 0,
+                eachMarkLength: item.eachMarkLength || 0,
+                totalMarkLength: item.totalMarkLength || 0,
+                widthMm: item.widthMm || 0, // Include width column for cubic meter
+                heightMm: item.heightMm || 0, // Include height column for cubic meter
+                raNo: item.raNo,
+                workOrder: item.workOrder,
+                buildingName: item.buildingName,
+                id: item.id,
+                source: "Cubic Meter Fab Module",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching cubic meter fab module:", error)
+        }
+      }
+
+      // NEW: Search in post_fabricated_module if RA number exists there
+      if (raNoSourceList.includes("post_fabricated_module")) {
+        try {
+          const response = await fetch(
+            `${API_BASE_URL_METER}/searchPostFabricatedModules/details?workOrder=${encodeURIComponent(selectedWorkOrder)}&raNumber=${encodeURIComponent(selectedRaNo)}`,
+          )
+          if (response.ok) {
+            const data = await response.json()
+            if (Array.isArray(data) && data.length > 0) {
+              const formattedResults = data.map((item, index) => ({
+                sNo: allResults.length + index + 1,
+                drawingNo: item.drawingNo,
+                markNo: item.markNo,
+                markWeight: item.markWeight || 0,
+                markQty: item.markQty || 0,
+                totalMarkWeight: item.totalMarkWeight || 0,
+                vehicleNumber: item.vehicleNumber || "-",
+                loadNumber: item.loadNumber || "-",
+                plotNumber: item.plotNumber || "-",
+                raNo: item.raNumber,
+                workOrder: item.workOrder,
+                buildingName: "", // Post fabricated doesn't have building name
+                id: item.id,
+                source: "Post Fabricated Module",
+              }))
+              allResults.push(...formattedResults)
+            }
+          }
+        } catch (error) {
+          console.error("Error searching post fabricated module:", error)
+        }
+      }
+
+      // Update serial numbers
+      allResults.forEach((item, index) => {
+        item.sNo = index + 1
+      })
+
+      setSearchResults(allResults)
+      setShowSearchResults(true)
+
+      if (allResults.length > 0) {
+        const drawingEntryCount = allResults.filter((r) => r.source === "Drawing Entry").length
+        const mtrFabModuleCount = allResults.filter((r) => r.source === "MTR Fab Module").length
+        const inchMeterFabModuleCount = allResults.filter((r) => r.source === "Inch Meter Fab Module").length
+        const squareMeterFabModuleCount = allResults.filter((r) => r.source === "Square Meter Fab Module").length
+        const cubicMeterFabModuleCount = allResults.filter((r) => r.source === "Cubic Meter Fab Module").length
+        const postFabricatedModuleCount = allResults.filter((r) => r.source === "Post Fabricated Module").length
+        toast.success(
+          `Found ${allResults.length} records (${drawingEntryCount} from Drawing Entry, ${mtrFabModuleCount} from MTR Fab Module, ${inchMeterFabModuleCount} from Inch Meter Fab Module, ${squareMeterFabModuleCount} from Square Meter Fab Module, ${cubicMeterFabModuleCount} from Cubic Meter Fab Module, ${postFabricatedModuleCount} from Post Fabricated Module) for RA NO: ${selectedRaNo}`,
+        )
+      } else {
+        toast.info("No records found for the selected criteria")
+      }
+    } catch (error) {
+      console.error("❌ Error during search:", error)
+      toast.error(`Search error: ${error.message}`)
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  // Handle new entry
+  const handleNewEntry = () => {
+    setShowNewEntry(true)
+  }
+
+  // Handle back to production management
+  const handleBackToProduction = () => {
+    setShowNewEntry(false)
+    setShowSearchResults(false)
+  }
+
+  // Handle clear search
+  const handleClearSearch = () => {
+    setShowSearchResults(false)
+    setSearchResults([])
+  }
+
+  // ENHANCED: Get display label with source indicator (INCLUDING post_fabricated_module)
+  const getWorkOrderDisplayLabel = (workOrder) => {
+    const sources = workOrderSources[workOrder] || []
+    if (sources.length === 0) return workOrder
+    if (sources.length === 6) {
+      return `${workOrder} (All)`
+    } else if (sources.length === 5) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 4) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 3) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+INM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+MTR-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (DE+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (DE+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${workOrder} (INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${workOrder} (SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 2) {
+      if (sources.includes("drawing_entry") && sources.includes("mtr_fab_module")) {
+        return `${workOrder} (DE+MTR-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("inch_meter_fab_module")) {
+        return `${workOrder} (DE+INM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("square_meter_fab_module")) {
+        return `${workOrder} (DE+SQM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("cubic_meter_fab_module")) {
+        return `${workOrder} (DE+CUM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("post_fabricated_module")) {
+        return `${workOrder} (DE+POST-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("inch_meter_fab_module")) {
+        return `${workOrder} (MTR-FAB+INM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${workOrder} (MTR-FAB+SQM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${workOrder} (MTR-FAB+CUM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${workOrder} (MTR-FAB+POST-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${workOrder} (INM-FAB+SQM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${workOrder} (INM-FAB+CUM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${workOrder} (INM-FAB+POST-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${workOrder} (SQM-FAB+CUM-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${workOrder} (SQM-FAB+POST-FAB)`
+      } else if (sources.includes("cubic_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${workOrder} (CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.includes("drawing_entry")) {
+      return `${workOrder} (DE)`
+    } else if (sources.includes("mtr_fab_module")) {
+      return `${workOrder} (MTR-FAB)`
+    } else if (sources.includes("inch_meter_fab_module")) {
+      return `${workOrder} (INM-FAB)`
+    } else if (sources.includes("square_meter_fab_module")) {
+      return `${workOrder} (SQM-FAB)`
+    } else if (sources.includes("cubic_meter_fab_module")) {
+      return `${workOrder} (CUM-FAB)`
+    } else if (sources.includes("post_fabricated_module")) {
+      return `${workOrder} (POST-FAB)`
+    }
+    return workOrder
+  }
+
+  const getServiceDescDisplayLabel = (serviceDesc) => {
+    const sources = serviceDescSources[serviceDesc] || []
+    if (sources.length === 0) return serviceDesc
+    if (sources.length === 6) {
+      return `${serviceDesc} (All)`
+    } else if (sources.length === 5) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 4) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 3) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+INM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+MTR-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (DE+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (DE+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${serviceDesc} (INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${serviceDesc} (SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 2) {
+      if (sources.includes("drawing_entry") && sources.includes("mtr_fab_module")) {
+        return `${serviceDesc} (DE+MTR-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("inch_meter_fab_module")) {
+        return `${serviceDesc} (DE+INM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("square_meter_fab_module")) {
+        return `${serviceDesc} (DE+SQM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("cubic_meter_fab_module")) {
+        return `${serviceDesc} (DE+CUM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("post_fabricated_module")) {
+        return `${serviceDesc} (DE+POST-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("inch_meter_fab_module")) {
+        return `${serviceDesc} (MTR-FAB+INM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${serviceDesc} (MTR-FAB+SQM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${serviceDesc} (MTR-FAB+CUM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${serviceDesc} (MTR-FAB+POST-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${serviceDesc} (INM-FAB+SQM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${serviceDesc} (INM-FAB+CUM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${serviceDesc} (INM-FAB+POST-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${serviceDesc} (SQM-FAB+CUM-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${serviceDesc} (SQM-FAB+POST-FAB)`
+      } else if (sources.includes("cubic_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${serviceDesc} (CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.includes("drawing_entry")) {
+      return `${serviceDesc} (DE)`
+    } else if (sources.includes("mtr_fab_module")) {
+      return `${serviceDesc} (MTR-FAB)`
+    } else if (sources.includes("inch_meter_fab_module")) {
+      return `${serviceDesc} (INM-FAB)`
+    } else if (sources.includes("square_meter_fab_module")) {
+      return `${serviceDesc} (SQM-FAB)`
+    } else if (sources.includes("cubic_meter_fab_module")) {
+      return `${serviceDesc} (CUM-FAB)`
+    } else if (sources.includes("post_fabricated_module")) {
+      return `${serviceDesc} (POST-FAB)`
+    }
+    return serviceDesc
+  }
+
+  const getRaNoDisplayLabel = (raNo) => {
+    const sources = raNumberSources[raNo] || []
+    if (sources.length === 0) return raNo
+    if (sources.length === 6) {
+      return `${raNo} (All)`
+    } else if (sources.length === 5) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 4) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (INM-FAB+SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 3) {
+      if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+INM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("mtr_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+MTR-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (DE+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("drawing_entry") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (DE+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+SQM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+INM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (MTR-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("mtr_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (MTR-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module")
+      ) {
+        return `${raNo} (INM-FAB+SQM-FAB+CUM-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (INM-FAB+SQM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("inch_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (INM-FAB+CUM-FAB+POST-FAB)`
+      } else if (
+        sources.includes("square_meter_fab_module") &&
+        sources.includes("cubic_meter_fab_module") &&
+        sources.includes("post_fabricated_module")
+      ) {
+        return `${raNo} (SQM-FAB+CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.length === 2) {
+      if (sources.includes("drawing_entry") && sources.includes("mtr_fab_module")) {
+        return `${raNo} (DE+MTR-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("inch_meter_fab_module")) {
+        return `${raNo} (DE+INM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("square_meter_fab_module")) {
+        return `${raNo} (DE+SQM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("cubic_meter_fab_module")) {
+        return `${raNo} (DE+CUM-FAB)`
+      } else if (sources.includes("drawing_entry") && sources.includes("post_fabricated_module")) {
+        return `${raNo} (DE+POST-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("inch_meter_fab_module")) {
+        return `${raNo} (MTR-FAB+INM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${raNo} (MTR-FAB+SQM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${raNo} (MTR-FAB+CUM-FAB)`
+      } else if (sources.includes("mtr_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${raNo} (MTR-FAB+POST-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("square_meter_fab_module")) {
+        return `${raNo} (INM-FAB+SQM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${raNo} (INM-FAB+CUM-FAB)`
+      } else if (sources.includes("inch_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${raNo} (INM-FAB+POST-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("cubic_meter_fab_module")) {
+        return `${raNo} (SQM-FAB+CUM-FAB)`
+      } else if (sources.includes("square_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${raNo} (SQM-FAB+POST-FAB)`
+      } else if (sources.includes("cubic_meter_fab_module") && sources.includes("post_fabricated_module")) {
+        return `${raNo} (CUM-FAB+POST-FAB)`
+      }
+    } else if (sources.includes("drawing_entry")) {
+      return `${raNo} (DE)`
+    } else if (sources.includes("mtr_fab_module")) {
+      return `${raNo} (MTR-FAB)`
+    } else if (sources.includes("inch_meter_fab_module")) {
+      return `${raNo} (INM-FAB)`
+    } else if (sources.includes("square_meter_fab_module")) {
+      return `${raNo} (SQM-FAB)`
+    } else if (sources.includes("cubic_meter_fab_module")) {
+      return `${raNo} (CUM-FAB)`
+    } else if (sources.includes("post_fabricated_module")) {
+      return `${raNo} (POST-FAB)`
+    }
+    return raNo
+  }
+
+  // Searchable Dropdown Component
+  const SearchableDropdown = ({
+    options,
+    selectedValue,
+    onSelect,
+    placeholder,
+    disabled = false,
+    getOptionLabel = (option) => option,
+    getOptionValue = (option) => option,
+    addButtonOnClick,
+  }) => {
+    const [isOpen, setIsOpen] = useState(false)
+    const [searchTerm, setSearchTerm] = useState("")
+    const dropdownRef = useRef(null)
+
+    // Filter options based on search term
+    const filteredOptions = options.filter((option) => {
+      const label = getOptionLabel(option).toLowerCase()
+      return label.includes(searchTerm.toLowerCase())
+    })
+
+    // Close dropdown when clicking outside
+    useEffect(() => {
+      const handleClickOutside = (event) => {
+        if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
+          setIsOpen(false)
+          setSearchTerm("")
+        }
+      }
+      document.addEventListener("mousedown", handleClickOutside)
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside)
+      }
+    }, [])
+
+    const handleSelect = (option) => {
+      onSelect(getOptionValue(option))
+      setIsOpen(false)
+      setSearchTerm("")
+    }
+
+    const toggleDropdown = () => {
+      if (!disabled) {
+        setIsOpen(!isOpen)
+        if (!isOpen) {
+          setSearchTerm("")
+        }
+      }
+    }
+
+    const selectedLabel = selectedValue
+      ? getOptionLabel(options.find((opt) => getOptionValue(opt) === selectedValue) || selectedValue)
+      : placeholder
+
+    return (
+      <div className="prodwrap-searchable-dropdown" ref={dropdownRef}>
+        <div
+          className={`prodwrap-dropdown-select ${disabled ? "disabled" : ""}`}
+          onClick={toggleDropdown}
+          style={{
+            cursor: disabled ? "not-allowed" : "pointer",
+            backgroundColor: disabled ? "#f7fafc" : "white",
+            color: disabled ? "#a0aec0" : "inherit",
+          }}
+        >
+          {selectedLabel}
+        </div>
+        {isOpen && !disabled && (
+          <div className="prodwrap-dropdown-menu">
+            <div className="prodwrap-dropdown-search">
+              {addButtonOnClick ? (
+                <div className="search_with_icon">
+                  <input
+                    type="text"
+                    placeholder={`Search ${placeholder.toLowerCase()}...`}
+                    value={searchTerm}
+                    onChange={(e) => setSearchTerm(e.target.value)}
+                    className="prodwrap-search-input"
+                    autoFocus
+                  />
+                  <button className="prodwrap-add-button" onClick={addButtonOnClick}>
+                    <FiPlus size={18} />
+                  </button>
+                </div>
+              ) : (
+                <input
+                  type="text"
+                  placeholder={`Search ${placeholder.toLowerCase()}...`}
+                  value={searchTerm}
+                  onChange={(e) => setSearchTerm(e.target.value)}
+                  className="prodwrap-search-input"
+                  autoFocus
+                />
+              )}
+            </div>
+            <div className="prodwrap-dropdown-options">
+              {filteredOptions.length > 0 ? (
+                filteredOptions.map((option, index) => (
+                  <div key={index} className="prodwrap-dropdown-option" onClick={() => handleSelect(option)}>
+                    {getOptionLabel(option)}
+                  </div>
+                ))
+              ) : (
+                <div className="prodwrap-dropdown-no-options">No options found</div>
+              )}
+            </div>
+          </div>
+        )}
+      </div>
+    )
+  }
+
+  // If showing new entry, render FabWrapper
+  if (showNewEntry) {
+    return <FabWrapper onBackToProduction={handleBackToProduction} />
+  }
+
+  return (
+    <div className="prodwrap-container-main">
+      
+      <div className="prodwrap-filter-section">
+        <div className="prodwrap-filter-container">
+          <div className="prodwrap-filter-row">
+            
+            <div className="prodwrap-dropdown-container">
+              <label className="prodwrap-dropdown-label">Client Name</label>
+              <div className="prodwrap-dropdown-flex">
+                <SearchableDropdown
+                  options={clientOptions}
+                  selectedValue={selectedClientName}
+                  onSelect={setSelectedClientName}
+                  placeholder="Select Client Name"
+                  disabled={loading}
+                  getOptionLabel={(option) => option.label}
+                  getOptionValue={(option) => option.value}
+                  addButtonOnClick={() => window.open("/client/management", "_blank")}
+                />
+              </div>
+            </div>
+
+            
+            <div className="prodwrap-dropdown-container">
+              <label className="prodwrap-dropdown-label">Work Order</label>
+              <SearchableDropdown
+                options={workOrders}
+                selectedValue={selectedWorkOrder}
+                onSelect={setSelectedWorkOrder}
+                placeholder="Select Work Order"
+                disabled={loading}
+                getOptionLabel={(workOrder) => getWorkOrderDisplayLabel(workOrder)}
+                getOptionValue={(workOrder) => workOrder}
+                addButtonOnClick={() => window.open("/workorder/management", "_blank")}
+              />
+            </div>
+
+             
+            <div className="prodwrap-dropdown-container">
+              <label className="prodwrap-dropdown-label">Service Description</label>
+              <select
+                className="prodwrap-dropdown-select"
+                value={selectedServiceDescription}
+                onChange={(e) => setSelectedServiceDescription(e.target.value)}
+                disabled={!selectedWorkOrder || loading}
+              >
+                <option value="">Select Service Description</option>
+                {serviceDescriptions.map((serviceDesc, index) => (
+                  <option key={`service_desc_${index}`} value={serviceDesc}>
+                    {getServiceDescDisplayLabel(serviceDesc)}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            
+            <div className="prodwrap-dropdown-container">
+              <label className="prodwrap-dropdown-label">RA NO</label>
+              <select
+                className="prodwrap-dropdown-select"
+                value={selectedRaNo}
+                onChange={(e) => setSelectedRaNo(e.target.value)}
+                disabled={!selectedWorkOrder || loading}
+              >
+                <option value="">Select RA NO</option>
+                {raNumbers.map((raNo, index) => (
+                  <option key={`ra_no_${index}`} value={raNo}>
+                    {getRaNoDisplayLabel(raNo)}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+
+          
+          <div className="prodwrap-action-row">
+            <button
+              className="prodwrap-search-button"
+              onClick={handleSearch}
+              disabled={
+                loading || !selectedClientName || !selectedWorkOrder || !selectedServiceDescription || !selectedRaNo
+              }
+            >
+              {loading ? "Loading..." : "Search"}
+            </button>
+            <button className="prodwrap-new-entry-button" onClick={handleNewEntry} disabled={loading}>
+              New Entry
+            </button>
+            
+            <button
+              className="prodwrap-refresh-button"
+              onClick={handleRefresh}
+              disabled={refreshing}
+              title="Refresh Page"
+            >
+              <FiRefreshCw
+                className={`prodwrap-refresh-icon ${refreshing ? "prodwrap-refresh-spinning" : ""}`}
+                size={18}
+              />
+              {refreshing ? "Refreshing..." : "Refresh"}
+            </button>
+          </div>
+        </div>
+      </div>
+
+       
+      {(selectedClientName || selectedWorkOrder || selectedServiceDescription || selectedRaNo) && (
+        <div className="prodwrap-selected-section prodwrap-selected-compressed">
+          <div className="prodwrap-selected-container">
+            <h4>Selected Configuration:</h4>
+            <div className="prodwrap-selected-grid prodwrap-selected-grid-compressed">
+              {selectedClientName && (
+                <div className="prodwrap-selected-item prodwrap-selected-item-compressed">
+                  <span className="prodwrap-selected-label">Client:</span>
+                  <span className="prodwrap-selected-value">{selectedClientName}</span>
+                </div>
+              )}
+              {selectedWorkOrder && (
+                <div className="prodwrap-selected-item prodwrap-selected-item-compressed">
+                  <span className="prodwrap-selected-label">Work Order:</span>
+                  <span className="prodwrap-selected-value">{getWorkOrderDisplayLabel(selectedWorkOrder)}</span>
+                </div>
+              )}
+              {selectedServiceDescription && (
+                <div className="prodwrap-selected-item prodwrap-selected-item-compressed">
+                  <span className="prodwrap-selected-label">Service:</span>
+                  <span className="prodwrap-selected-value">
+                    {getServiceDescDisplayLabel(selectedServiceDescription)}
+                  </span>
+                </div>
+              )}
+              {selectedRaNo && (
+                <div className="prodwrap-selected-item prodwrap-selected-item-compressed">
+                  <span className="prodwrap-selected-label">RA NO:</span>
+                  <span className="prodwrap-selected-value">{getRaNoDisplayLabel(selectedRaNo)}</span>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+       
+      {showSearchResults && (
+        <div className="prodwrap-results-section">
+          <div className="prodwrap-results-container">
+            <div className="prodwrap-results-header">
+              <button className="prodwrap-clear-button" onClick={handleClearSearch}>
+                Clear Results
+              </button>
+            </div>
+            <div className="prodwrap-table-container">
+              <table className="prodwrap-table">
+                <thead>
+                  <tr>
+                    <th>S.No</th>
+                    <th>Source</th>
+                    <th>Drawing No</th>
+                    <th>Mark No</th>
+                    <th>Mark Weight/Qty</th>
+                    <th>Mark Qty/Each Length</th>
+                    <th>Total Weight/Length</th>
+                    <th>Vehicle No</th>
+                    <th>Load No</th>
+                    <th>Plot No</th>
+                    <th>Dia(mm)</th>
+                    <th>Width(mm)</th>
+                    <th>Height(mm)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {searchResults.length > 0 ? (
+                    searchResults.map((row, index) => (
+                      <tr key={`result_${index}`} className="prodwrap-table-row">
+                        <td>{row.sNo}</td>
+                        <td>
+                          <span
+                            className={`prodwrap-source-badge ${
+                              row.source === "Drawing Entry"
+                                ? "prodwrap-source-de"
+                                : row.source === "MTR Fab Module"
+                                  ? "prodwrap-source-mtr-fab"
+                                  : row.source === "Inch Meter Fab Module"
+                                    ? "prodwrap-source-inch-meter-fab"
+                                    : row.source === "Square Meter Fab Module"
+                                      ? "prodwrap-source-square-meter-fab"
+                                      : row.source === "Cubic Meter Fab Module"
+                                        ? "prodwrap-source-cubic-meter-fab"
+                                        : "prodwrap-source-post-fab"
+                            }`}
+                          >
+                            {row.source === "Drawing Entry"
+                              ? "DE"
+                              : row.source === "MTR Fab Module"
+                                ? "MTR-FAB"
+                                : row.source === "Inch Meter Fab Module"
+                                  ? "INM-FAB"
+                                  : row.source === "Square Meter Fab Module"
+                                    ? "SQM-FAB"
+                                    : row.source === "Cubic Meter Fab Module"
+                                      ? "CUM-FAB"
+                                      : "POST-FAB"}
+                          </span>
+                        </td>
+                        <td>{row.drawingNo || "-"}</td>
+                        <td>{row.markNo || "-"}</td>
+                        <td>
+                          {row.source === "Drawing Entry" || row.source === "Post Fabricated Module"
+                            ? row.markWeight
+                              ? Number.parseFloat(row.markWeight).toFixed(3)
+                              : "-"
+                            : row.markQty || "-"}
+                        </td>
+                        <td>
+                          {row.source === "Drawing Entry" || row.source === "Post Fabricated Module"
+                            ? row.markQty || "-"
+                            : row.eachMarkLength
+                              ? Number.parseFloat(row.eachMarkLength).toFixed(3)
+                              : "-"}
+                        </td>
+                        <td>
+                          {row.source === "Drawing Entry"
+                            ? row.totalWeight
+                              ? Number.parseFloat(row.totalWeight).toFixed(3)
+                              : "-"
+                            : row.source === "Post Fabricated Module"
+                              ? row.totalMarkWeight
+                                ? Number.parseFloat(row.totalMarkWeight).toFixed(3)
+                                : "-"
+                              : row.totalMarkLength
+                                ? Number.parseFloat(row.totalMarkLength).toFixed(3)
+                                : "-"}
+                        </td>
+                        <td>
+                          {row.source === "Post Fabricated Module" && row.vehicleNumber ? row.vehicleNumber : "-"}
+                        </td>
+                        <td>{row.source === "Post Fabricated Module" && row.loadNumber ? row.loadNumber : "-"}</td>
+                        <td>{row.source === "Post Fabricated Module" && row.plotNumber ? row.plotNumber : "-"}</td>
+                        <td>
+                          {row.source === "Inch Meter Fab Module" && row.diaMm
+                            ? Number.parseFloat(row.diaMm).toFixed(3)
+                            : "-"}
+                        </td>
+                        <td>
+                          {(row.source === "Square Meter Fab Module" || row.source === "Cubic Meter Fab Module") &&
+                          row.widthMm
+                            ? Number.parseFloat(row.widthMm).toFixed(3)
+                            : "-"}
+                        </td>
+                        <td>
+                          {row.source === "Cubic Meter Fab Module" && row.heightMm
+                            ? Number.parseFloat(row.heightMm).toFixed(3)
+                            : "-"}
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr className="prodwrap-empty-row">
+                      <td colSpan="13">
+                        <div className="prodwrap-empty-state">
+                          <div className="prodwrap-empty-text">No records found for the selected criteria.</div>
+                        </div>
+                      </td>
+                    </tr>
+                  )}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      )}
+
+       
+      {!showSearchResults && (
+        <div className="prodwrap-instructions-section">
+          <div className="prodwrap-instructions-container">
+            <h4>Instructions:</h4>
+            <ul className="prodwrap-instructions-list">
+              <li style={{ color: "red", fontSize: "15px", fontWeight: "bold" }}>
+                *** Note : Click Refresh to reload the page and get the latest data
+              </li>
+              <li>1. Select a Client Name from the searchable dropdown</li>
+              <li>2. Select a Work Order to load related service descriptions and RA numbers</li>
+              <li>3. Choose a Service Description from the available options</li>
+              <li>4. Select an RA NO that has been assigned to the work order</li>
+              <li>5. Click Search to view all production records for the selected criteria</li>
+              <li>6. Click New Entry to create new production entries</li>
+              <li>7. Click Refresh to reload the page and get the latest data</li>
+              <li>
+                8. **ENHANCED:** Work Orders, Service Descriptions, and RA Numbers now show data from Drawing Entry
+                (DE), MTR Fab Module (MTR-FAB), Inch Meter Fab Module (INM-FAB), Square Meter Fab Module (SQM-FAB),
+                Cubic Meter Fab Module (CUM-FAB), and Post Fabricated Module (POST-FAB) sources
+              </li>
+              <li>9. **ENHANCED:** Search results display records from all sources with source indicators</li>
+              <li>
+                10. Source indicators: (DE) = Drawing Entry, (MTR-FAB) = MTR Fab Module, (INM-FAB) = Inch Meter Fab
+                Module, (SQM-FAB) = Square Meter Fab Module, (CUM-FAB) = Cubic Meter Fab Module, (POST-FAB) = Post
+                Fabricated Module, (All) = Available in all sources
+              </li>
+              <li>
+                11. **EXISTING:** Inch Meter Fab Module includes diameter (Dia) measurements for precision fabrication
+              </li>
+              <li>
+                12. **EXISTING:** Square Meter Fab Module includes width (Width) measurements for area calculations
+              </li>
+              <li>
+                13. **EXISTING:** Cubic Meter Fab Module includes both width (Width) and height (Height) measurements
+                for volume calculations
+              </li>
+              <li>
+                14. **NEW:** Post Fabricated Module includes vehicle number, load number, and plot number for
+                pre-fabricated tracking
+              </li>
+            </ul>
+          </div>
+        </div>
+      )}
+    </div>
+  )
+}
+
+export default ProductionWrapper;
+
+*/

@@ -1,0 +1,396 @@
+/* Preview Modal Styles */
+.preview-modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2000;
+  backdrop-filter: blur(5px);
+  padding: 20px;
+}
+
+.preview-modal-container {
+  background: white;
+  border-radius: 20px;
+  width: 95%;
+  max-width: 1200px;
+  height: 90vh;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 30px;
+  border-bottom: 2px solid #f7fafc;
+  background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+  color: white;
+}
+
+.preview-modal-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.preview-modal-actions {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.preview-continue-btn {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 15px rgba(72, 187, 120, 0.4);
+}
+
+.preview-continue-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(72, 187, 120, 0.6);
+}
+
+.preview-close-btn {
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  font-size: 18px;
+  color: white;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 50%;
+  transition: background-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.preview-close-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.preview-modal-content {
+  flex: 1;
+  overflow: auto;
+  background: #f5f5f5;
+  padding: 20px;
+}
+
+.a4-preview-container {
+  width: 210mm;
+  min-height: 297mm;
+  margin: 0 auto;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transform: scale(0.7);
+  transform-origin: top center;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* Invoice Preview Content Styles */
+.invoice-preview-content {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  line-height: 1.4;
+  color: #000;
+}
+
+.preview-invoice-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 2px solid #000;
+  background: #f8f9fa;
+  margin: -20px -20px 20px -20px;
+}
+
+.preview-invoice-title {
+  font-size: 24px;
+  font-weight: bold;
+  margin: 0;
+}
+
+.preview-original-text {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.preview-invoice-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  border: 2px solid #000;
+  margin-bottom: 20px;
+}
+
+.preview-left-section, 
+.preview-middle-section, 
+.preview-right-section {
+  border-right: 2px solid #000;
+  padding: 15px;
+  min-height: 300px;
+}
+
+.preview-right-section {
+  border-right: none;
+}
+
+.preview-field-row {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 8px;
+  min-height: 25px;
+}
+
+.preview-label {
+  font-weight: bold;
+  font-size: 11px;
+  margin-bottom: 3px;
+}
+
+.preview-value {
+  border-bottom: 1px solid #ccc;
+  min-height: 18px;
+  padding: 2px 0;
+  font-size: 12px;
+}
+
+.preview-address-line .preview-value {
+  min-height: 40px;
+}
+
+.preview-contact-section {
+  margin-bottom: 20px;
+}
+
+.preview-contact-header {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.preview-contact-name {
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 12px;
+}
+
+.preview-reverse-charge-section {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.preview-reverse-charge-header {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.preview-reverse-charge-value {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.preview-service-period {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 5px;
+}
+
+.preview-service-place {
+  margin-top: 5px;
+  min-height: 20px;
+  border-bottom: 1px solid #ccc;
+  padding: 2px 0;
+}
+
+.preview-receiver-section {
+  margin-top: 20px;
+}
+
+.preview-work-order-section {
+  margin-top: 20px;
+}
+
+.preview-items-table {
+  border: 2px solid #000;
+  margin-bottom: 20px;
+}
+
+.preview-items-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.preview-items-table th, 
+.preview-items-table td {
+  border: 1px solid #000;
+  padding: 8px;
+  text-align: center;
+  font-size: 11px;
+}
+
+.preview-items-table th {
+  background: #f8f9fa;
+  font-weight: bold;
+}
+
+.preview-tax-section {
+  border: 2px solid #000;
+  padding: 15px;
+  margin-bottom: 20px;
+}
+
+.preview-tax-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.preview-tax-section td {
+  padding: 5px;
+  font-size: 12px;
+}
+
+.preview-tax-label {
+  text-align: left;
+  font-weight: bold;
+  width: 70%;
+}
+
+.preview-colon {
+  text-align: center;
+  width: 5%;
+}
+
+.preview-tax-amount {
+  text-align: right;
+  width: 25%;
+  font-weight: bold;
+}
+
+.preview-bottom-section {
+  border: 2px solid #000;
+  padding: 15px;
+}
+
+.preview-rupees-section {
+  margin-bottom: 20px;
+}
+
+.preview-total-amount {
+  float: right;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.preview-remarks-section {
+  display: flex;
+  border: 2px solid #000;
+  min-height: 80px;
+  margin-bottom: 20px;
+}
+
+.preview-remarks-left {
+  flex: 1;
+  padding: 10px;
+  border-right: 2px solid #000;
+}
+
+.preview-remarks-right {
+  flex: 1;
+  padding: 10px;
+}
+
+.preview-remarks-header, 
+.preview-company-header {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.preview-signature-section table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.preview-signature-cell {
+  border: 2px solid #000;
+  padding: 15px;
+  text-align: center;
+  vertical-align: top;
+  height: 80px;
+}
+
+.preview-signature-label, 
+.preview-signature-label-small {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.preview-signature-space {
+  min-height: 40px;
+}
+
+/* Responsive adjustments for preview */
+@media (max-width: 1400px) {
+  .a4-preview-container {
+    transform: scale(0.6);
+  }
+}
+
+@media (max-width: 1200px) {
+  .a4-preview-container {
+    transform: scale(0.5);
+  }
+}
+
+@media (max-width: 900px) {
+  .preview-modal-container {
+    width: 98%;
+    height: 95vh;
+  }
+  
+  .a4-preview-container {
+    transform: scale(0.4);
+  }
+  
+  .preview-modal-header {
+    padding: 15px 20px;
+  }
+  
+  .preview-modal-actions {
+    flex-direction: column;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 600px) {
+  .a4-preview-container {
+    transform: scale(0.3);
+  }
+  
+  .preview-continue-btn {
+    padding: 10px 16px;
+    font-size: 12px;
+  }
+}

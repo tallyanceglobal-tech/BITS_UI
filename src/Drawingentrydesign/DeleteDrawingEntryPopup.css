@@ -1,0 +1,97 @@
+.ddepOverlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 10000; backdrop-filter: blur(3px);
+  animation: ddepFadeIn 0.18s ease;
+}
+.ddepContainer {
+  background: #fff; border-radius: 14px;
+  width: 100%; max-width: 400px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.18);
+  overflow: hidden; animation: ddepSlideIn 0.22s ease;
+}
+@keyframes ddepFadeIn { from { opacity:0 } to { opacity:1 } }
+@keyframes ddepSlideIn {
+  from { opacity:0; transform: translateY(-18px) scale(0.96) }
+  to   { opacity:1; transform: translateY(0) scale(1) }
+}
+.ddepHeader {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 13px 16px;
+}
+.ddepHeaderDanger  { background: #1e293b; }
+.ddepHeaderWarning { background: #78350f; }
+.ddepHeaderLeft { display: flex; align-items: center; gap: 8px; }
+.ddepHeaderIcon { font-size: 16px; color: #fbbf24; }
+.ddepHeaderTitle { font-size: 14px; font-weight: 700; color: #f1f5f9; }
+.ddepCloseBtn {
+  background: none; border: none; color: #94a3b8;
+  font-size: 16px; cursor: pointer; display: flex;
+  padding: 3px; border-radius: 4px; transition: color 0.2s;
+}
+.ddepCloseBtn:hover:not(:disabled) { color: #f1f5f9; }
+.ddepCloseBtn:disabled { opacity: 0.4; cursor: not-allowed; }
+.ddepBody { padding: 16px 16px 10px; display: flex; flex-direction: column; gap: 10px; }
+.ddepInfoCard {
+  background: #f8fafc; border: 1px solid #e2e8f0;
+  border-radius: 8px; padding: 10px 14px;
+}
+.ddepInfoRow { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ddepInfoDivider { height: 1px; background: #e2e8f0; margin: 8px 0; }
+.ddepInfoLabel { font-size: 11px; font-weight: 600; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.5px; }
+.ddepInfoValue { font-size: 13px; font-weight: 600; color: #1e293b; }
+.ddepDangerNote {
+  display: flex; align-items: center; gap: 7px;
+  background: #fef2f2; border: 1px solid #fecaca;
+  border-left: 3px solid #dc2626; border-radius: 6px;
+  padding: 8px 12px; font-size: 12px; color: #991b1b; font-weight: 500;
+}
+.ddepDangerNoteIcon { font-size: 13px; color: #dc2626; flex-shrink: 0; }
+.ddepConflictBanner {
+  margin: 0 16px 14px;
+  background: #fffbeb; border: 1px solid #fcd34d;
+  border-left: 4px solid #f59e0b; border-radius: 8px;
+  padding: 12px 13px; display: flex; flex-direction: column; gap: 8px;
+}
+.ddepConflictTop { display: flex; align-items: center; gap: 7px; }
+.ddepConflictIcon { color: #d97706; font-size: 14px; flex-shrink: 0; }
+.ddepConflictTitle { font-size: 13px; font-weight: 700; color: #92400e; }
+.ddepConflictMsg { font-size: 11.5px; color: #78350f; line-height: 1.55; margin: 0; }
+.ddepModuleList { display: flex; flex-wrap: wrap; gap: 5px; }
+.ddepModuleTag {
+  background: #fef3c7; color: #b45309;
+  font-size: 11px; font-weight: 600;
+  padding: 3px 9px; border-radius: 20px; border: 1px solid #fcd34d;
+}
+.ddepConflictHint {
+  font-size: 11px; color: #92400e;
+  border-top: 1px dashed #fcd34d;
+  padding-top: 8px; margin: 0; line-height: 1.55;
+}
+.ddepFooter {
+  display: flex; justify-content: flex-end; gap: 8px;
+  padding: 12px 16px; border-top: 1px solid #f1f5f9; background: #f8fafc;
+}
+.ddepCancelBtn {
+  padding: 7px 16px; border-radius: 7px;
+  border: 1px solid #e2e8f0; background: #fff;
+  color: #475569; font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+}
+.ddepCancelBtn:hover:not(:disabled) { background: #f1f5f9; }
+.ddepCancelBtn:disabled { opacity: 0.5; cursor: not-allowed; }
+.ddepConfirmBtn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 7px 16px; border-radius: 7px;
+  background: #dc2626; border: none; color: #fff;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s;
+}
+.ddepConfirmBtn:hover:not(:disabled) { background: #b91c1c; }
+.ddepConfirmBtn:disabled { opacity: 0.6; cursor: not-allowed; }
+.ddepSpinner { animation: ddepSpin 0.75s linear infinite; }
+@keyframes ddepSpin { to { transform: rotate(360deg); } }
+@media (max-width: 480px) {
+  .ddepContainer { max-width: 95vw; }
+  .ddepFooter { flex-direction: column-reverse; }
+  .ddepCancelBtn, .ddepConfirmBtn { width: 100%; justify-content: center; }
+}

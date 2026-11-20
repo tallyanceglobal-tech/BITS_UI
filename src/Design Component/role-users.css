@@ -1,0 +1,251 @@
+/* RoleUsers Component Styles with unique animal + roley class names */
+
+.tigerRoley-container {
+  padding: 20px;
+  background-color: #ffffff;
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header Styles */
+.lionRoley-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.elephantRoley-title {
+  font-size: 24px;
+  font-weight: 600;
+  color: #333;
+  margin: 0;
+}
+
+.bearRoley-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.wolfRoley-addBtn {
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+
+.wolfRoley-addBtn:hover {
+  background-color: #34495e;
+}
+
+.foxRoley-exportBtn,
+.rabbitRoley-exportBtn {
+  background-color: #27ae60;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 16px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+
+.foxRoley-exportBtn:hover,
+.rabbitRoley-exportBtn:hover {
+  background-color: #2ecc71;
+}
+
+/* Search Section Styles */
+.deerRoley-searchSection {
+  margin-bottom: 20px;
+}
+
+.horseRoley-searchContainer {
+  display: flex;
+  max-width: 400px;
+  position: relative;
+}
+
+.cowRoley-searchInput {
+  flex: 1;
+  padding: 10px 15px;
+  border: 1px solid #ddd;
+  border-radius: 4px 0 0 4px;
+  font-size: 14px;
+  outline: none;
+  font-family: "Poppins", sans-serif;
+}
+
+.cowRoley-searchInput:focus {
+  border-color: #3498db;
+}
+
+.cowRoley-searchInput::placeholder {
+  color: #999;
+}
+
+.pigRoley-searchBtn {
+  background-color: #2c3e50;
+  color: white;
+  border: none;
+  border-radius: 0 4px 4px 0;
+  padding: 10px 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.pigRoley-searchBtn:hover {
+  background-color: #34495e;
+}
+
+/* Table Styles */
+.sheepRoley-tableContainer {
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.goatRoley-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.chickenRoley-headerRow {
+  background-color: #f8f9fa;
+}
+
+.duckRoley-headerCell {
+  padding: 12px 15px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #e9ecef;
+  font-family: "Poppins", sans-serif;
+}
+
+.turkeyRoley-dataRow {
+  transition: background-color 0.2s;
+}
+
+.turkeyRoley-dataRow:hover {
+  background-color: #f8f9fa;
+}
+
+.turkeyRoley-dataRow:nth-child(even) {
+  background-color: #fdfdfd;
+}
+
+.fishRoley-dataCell {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e9ecef;
+  color: #555;
+  vertical-align: top;
+}
+
+.catRoley-roleName {
+  color: #3498db;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.catRoley-roleName:hover {
+  text-decoration: underline;
+}
+
+/* Footer Styles */
+.dogRoley-footer {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 20px;
+  border-top: 1px solid #e0e0e0;
+}
+
+.birdRoley-cancelBtn {
+  background-color: #e74c3c;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 20px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  font-family: "Poppins", sans-serif;
+}
+
+.birdRoley-cancelBtn:hover {
+  background-color: #c0392b;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .lionRoley-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+  }
+
+  .bearRoley-actions {
+    width: 100%;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .horseRoley-searchContainer {
+    max-width: 100%;
+  }
+
+  .sheepRoley-tableContainer {
+    overflow-x: auto;
+  }
+
+  .goatRoley-table {
+    min-width: 800px;
+  }
+}
+
+/* Loading and Empty States */
+.snakeRoley-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: #666;
+  font-size: 16px;
+}
+
+.mouseRoley-empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  color: #999;
+  font-size: 16px;
+}
+
+.mouseRoley-empty svg {
+  margin-bottom: 10px;
+  opacity: 0.5;
+}
