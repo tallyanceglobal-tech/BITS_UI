@@ -35,6 +35,7 @@ import ReportProductionResult from "./ReportsNewComponent/ProductionReportresult
 import DataWiseReportSelection from "./datewisereportscomponent/datewisereportswrapper";
 
 import AuthenticatorPage from "./UserCredentials/AuthenticatorPage";
+import NewUserRegister from "./UserCredentials/NewUserRegister";
 
 function App() {
   return (
@@ -45,6 +46,7 @@ function App() {
           <Route path="/" element={<LoginPage />} />
           <Route path="/software/bellarybillingapplication/user/dashboard/details/" element={<LoginPage />} />
           <Route path="/authenticator" element={<AuthenticatorPage />} />
+          <Route path="/newuserregister" element={<NewUserRegister />} />
 
           {/* ─── Protected routes (require a valid authToken) ───────────── */}
           <Route
