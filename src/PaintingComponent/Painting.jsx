@@ -38,8 +38,8 @@ const PaintingDatabasesearch = ({ onClear, selectedFilters = {} }) => {
   const [currentPage, setCurrentPage] = useState(1);
   const rowsPerPage = 100;
   const [userRole, setUserRole] = useState("");
-  const [canSubmit, setCanSubmit] = useState(false);
-  const [roleLoaded, setRoleLoaded] = useState(false);
+  const [canSubmit, setCanSubmit] = useState(true);
+  const [roleLoaded, setRoleLoaded] = useState(true);
   const [showAccessPopup, setShowAccessPopup] = useState(false);
 
   const { poLineId = null, serviceDescription = "" } = selectedFilters;
@@ -52,23 +52,10 @@ const PaintingDatabasesearch = ({ onClear, selectedFilters = {} }) => {
 
   // ========== FIXED ROLE LOGIC ==========
   const fetchUserRole = async () => {
-    try {
-      const res = await api.get(`${user_role}/user/role`);
-      const rawRole = res.data?.role || res.data?.Role || "";
-      const role = rawRole.toString().trim().toLowerCase().replace(/_/g, " ");
-
-      setUserRole(role || "read-only");
-
-      // Admin / Super Admin / Security Admin → full access
-      const hasAccess = ADMIN_ROLES.includes(role);
-      setCanSubmit(hasAccess);
-    } catch (err) {
-      console.error("Role fetch failed:", err);
-      setUserRole("read-only");
-      setCanSubmit(false);
-    } finally {
-      setRoleLoaded(true);
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanSubmit(true)
+    setRoleLoaded(true)
   };
 
   useEffect(() => {

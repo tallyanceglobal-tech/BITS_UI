@@ -46,12 +46,8 @@ const bitsAuthService = {
     ["authToken","token","user","bits_temp_userId"].forEach(k => localStorage.removeItem(k));
   },
 
-  isSecurityAdmin: () => {
-    try {
-      const u = JSON.parse(localStorage.getItem("user"));
-      return u?.roleName?.toUpperCase() === "SECURITY_ADMIN";
-    } catch { return false; }
-  },
+  // Roles removed: everyone has full access.
+  isSecurityAdmin: () => true,
 
   getAllUsers: async () => {
     const res = await api.get(`${BASE}/api/rbac/users`);

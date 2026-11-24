@@ -60,36 +60,16 @@ const ReportTemplateFabrication = ({
   const raNoDropdownRef = useRef(null)
 
    const [userRole, setUserRole] = useState("")
-  const [canPrintReport, setCanPrintReport] = useState(false)
+  const [canPrintReport, setCanPrintReport] = useState(true)
   const [showAccessPopup, setShowAccessPopup] = useState(false)
-  const [loadingRole, setLoadingRole] = useState(true)
+  const [loadingRole, setLoadingRole] = useState(false)
 
   const [restrictToInitialServiceDesc, setRestrictToInitialServiceDesc] = useState(Boolean(initialServiceDescription))
   const fetchUserRole = async () => {
-    try {
-      const token = localStorage.getItem("authToken")
-      if (!token) {
-        setLoadingRole(false)
-        return
-      }
-
-      const response = await api.get(`${API_NATURAL.API_URL}/user/role`, {
-        headers: { Authorization: `Bearer ${token}` },
-      })
-
-      const role = response.data?.role?.toLowerCase() || ""
-      setUserRole(role)
-
-      // Only these roles can print/download
-      const allowedRoles = []
-      setCanPrintReport(allowedRoles.includes(role))
-    } catch (error) {
-      console.error("Error fetching role:", error)
-      toast.error("Failed to load user permissions")
-      setCanPrintReport(false)
-    } finally {
-      setLoadingRole(false)
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanPrintReport(true)
+    setLoadingRole(false)
   }
 
   useEffect(() => {

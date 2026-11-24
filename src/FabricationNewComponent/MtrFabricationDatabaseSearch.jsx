@@ -75,7 +75,7 @@ const MeterFabrication = ({ onClear, selectedFilters = {} }) => {
   const [originalValues, setOriginalValues] = useState({});
   const [userRole, setUserRole] = useState("");
   const [canSubmitFabrication, setCanSubmitFabrication] = useState(true);
-  const [roleLoaded, setRoleLoaded] = useState(false);
+  const [roleLoaded, setRoleLoaded] = useState(true);
   const [showAccessPopup, setShowAccessPopup] = useState(false);
   const { poLineId = null, serviceDescription = "" } = selectedFilters; 
   const inputRefs = useRef({});
@@ -131,30 +131,10 @@ const MeterFabrication = ({ onClear, selectedFilters = {} }) => {
   const [poLineMapping, setPoLineMapping] = useState({});
 
   const fetchUserRole = async () => {
-    try {
-      const token = localStorage.getItem("authToken") || localStorage.getItem("token");
-      if (!token) {
-        setRoleLoaded(true);
-        return;
-      }
-      let parsedToken = token;
-      if (token.startsWith('"')) parsedToken = JSON.parse(token);
-  
-      const res = await axios.get(`${API_NATURAL.API_URL}/user/role`, {
-        headers: { Authorization: `Bearer ${parsedToken}` },
-      });
-  
-      const role = res.data.role?.toLowerCase();
-      setUserRole(role || "");
-      const allowed = [].includes(role);
-      setCanSubmitFabrication(allowed);
-    } catch (err) {
-      console.error("Role fetch error:", err);
-      setUserRole("read-only");
-      setCanSubmitFabrication(false);
-    } finally {
-      setRoleLoaded(true);
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanSubmitFabrication(true)
+    setRoleLoaded(true)
   };
 
   useEffect(() => {

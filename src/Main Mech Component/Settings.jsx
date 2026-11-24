@@ -21,12 +21,7 @@ const isAdminUser = () => {
   } catch { return false }
 }
 
-const isSecurityAdmin = () => {
-  try {
-    const u = JSON.parse(localStorage.getItem("user"))
-    return u?.roleName?.toUpperCase() === "SECURITY_ADMIN"
-  } catch { return false }
-}
+const isSecurityAdmin = () => true // Roles removed: everyone has full access
 
 const menuSections = [
   {
@@ -135,8 +130,7 @@ const SettingsPage = ({ onCoreLookupClick, onUserRoleClick, onUsersClick, onAdmi
               </div>
               <div className="jasmine-settings-card-body">
                 {section.items.map(item => {
-                  if (item.adminOnly && !isAdminUser()) return null
-                  if (item.nonAdminOnly && isAdminUser()) return null
+                  // Roles removed: every menu item is shown to every user.
                   const restricted = (item.action==="users"||item.action==="userrole") && !isSecurityAdmin()
                   return (
                     <button key={item.action}

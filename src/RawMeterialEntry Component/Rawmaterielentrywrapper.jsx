@@ -37,8 +37,8 @@ const RawMaterialEntryWrapper = ({ selectedReceiptOption }) => {
   const [isTransferredToEditMode, setIsTransferredToEditMode] = useState(false)
 
   const [userRole, setUserRole] = useState("")
-  const [canCreateRawMaterial, setCanCreateRawMaterial] = useState(false)
-  const [roleLoaded, setRoleLoaded] = useState(false)
+  const [canCreateRawMaterial, setCanCreateRawMaterial] = useState(true)
+  const [roleLoaded, setRoleLoaded] = useState(true)
   const [showAccessPopup, setShowAccessPopup] = useState(false)
 
 
@@ -68,37 +68,10 @@ const RawMaterialEntryWrapper = ({ selectedReceiptOption }) => {
   const detailFieldOrder = ["vehicleNumber", "documentNo", "documentDate", "receivedDate"]
 
    const fetchUserRole = async () => {
-    try {
-      const token = localStorage.getItem("authToken") || localStorage.getItem("token")
-      if (!token) {
-        setUserRole("guest")
-        setCanCreateRawMaterial(false)
-        setRoleLoaded(true)
-        return
-      }
-
-      let parsedToken = token
-      if (token.startsWith('"')) parsedToken = JSON.parse(token)
-
-      const response = await axios.get(`${API_NATURAL.API_URL}/user/role`, {
-        headers: { Authorization: `Bearer ${parsedToken}` },
-      })
-
-      const role = response.data.role?.toLowerCase()
-      setUserRole(role || "")
-
-      // ALLOWED ROLES
-      const allowedRoles = []
-      const allowed = allowedRoles.includes(role)
-      setCanCreateRawMaterial(allowed)
-    } catch (error) {
-      console.error("Role search failed:", error)
-      setUserRole("read-only")
-      setCanCreateRawMaterial(false)
-      toast.error("Permission check failed. Read-only mode activated.")
-    } finally {
-      setRoleLoaded(true)
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanCreateRawMaterial(true)
+    setRoleLoaded(true)
   }
 
 

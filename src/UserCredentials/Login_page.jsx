@@ -100,7 +100,14 @@ const LoginPage = () => {
       }, 1000)
 
     } catch (err) {
-      setLoginError("The email or password you entered is incorrect. Please check your credentials and try again.")
+      if (!err.response) {
+        // No answer from the backend at all (down, wrong URL, CORS, no internet)
+        setLoginError("Cannot reach the server. Please check your connection or try again in a moment.")
+      } else if (err.response.status === 401 || err.response.status === 400) {
+        setLoginError("The email or password you entered is incorrect. Please check your credentials and try again.")
+      } else {
+        setLoginError(`Login failed (server error ${err.response.status}). Please try again.`)
+      }
     } finally {
       setIsSubmitting(false)
     }

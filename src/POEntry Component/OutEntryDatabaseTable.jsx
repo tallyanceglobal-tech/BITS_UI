@@ -25,36 +25,14 @@ const OutWorkOrderTableData = ({ onBackToSelection }) => {
 
   // Role-based states (exactly like PoentrydatabseseTable)
   const [userRole, setUserRole] = useState("")
-  const [canSaveWorkOrder, setCanSaveWorkOrder] = useState(false)
+  const [canSaveWorkOrder, setCanSaveWorkOrder] = useState(true)
   const [showAccessPopup, setShowAccessPopup] = useState(false)
 
   // Fetch role exactly like PoentrydatabseseTable
   const fetchUserRole = async () => {
-    try {
-      const token = localStorage.getItem("authToken") || localStorage.getItem("token")
-      if (!token) return
-
-      // Handle JSON string token
-      let parsedToken = token
-      if (token.startsWith('"')) {
-        parsedToken = JSON.parse(token)
-      }
-
-      const response = await api.get(`${API_NATURAL.API_URL}/user/role`, {
-        headers: { Authorization: `Bearer ${parsedToken}` },
-      })
-
-      const { role, canSaveWorkOrder } = response.data
-      setUserRole(role?.toLowerCase() || "")
-      setCanSaveWorkOrder(!!canSaveWorkOrder)
-    } catch (error) {
-      console.error("Error fetching role:", error)
-      if (error.response?.status === 401) {
-        toast.error("Session expired. Please login again.")
-      } else {
-        toast.error("Failed to load user permissions")
-      }
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanSaveWorkOrder(true)
   }
 
   useEffect(() => {

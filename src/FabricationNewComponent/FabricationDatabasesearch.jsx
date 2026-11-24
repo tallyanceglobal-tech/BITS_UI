@@ -72,8 +72,8 @@ const FabricationDatabasesearch = ({ onClear, selectedFilters = {} }) => {
   const [autoSelectedWorkOrder, setAutoSelectedWorkOrder] = useState(false)
   const [originalValues, setOriginalValues] = useState({})
   const [userRole, setUserRole] = useState("");
-  const [canSubmitFabrication, setCanSubmitFabrication] = useState(false);
-  const [roleLoaded, setRoleLoaded] = useState(false);
+  const [canSubmitFabrication, setCanSubmitFabrication] = useState(true);
+  const [roleLoaded, setRoleLoaded] = useState(true);
   const [showAccessPopup, setShowAccessPopup] = useState(false);
   const [poLineMapping, setPoLineMapping] = useState({})
   const { poLineId = null, serviceDescription = "" } = selectedFilters; 
@@ -1724,33 +1724,11 @@ return response.data;
   const [itemToDelete, setItemToDelete] = useState(null)
 
    const fetchUserRole = async () => {
-  try {
-    const token = localStorage.getItem("authToken") || localStorage.getItem("token");
-    if (!token) {
-      setRoleLoaded(true);
-      return;
-    }
-    let parsedToken = token;
-    if (token.startsWith('"')) parsedToken = JSON.parse(token);
-
-    const res = await api.get(`${API_NATURAL.API_URL}/user/role`, {
-      headers: { Authorization: `Bearer ${parsedToken}` },
-    });
-
-    const rawRole = res.data.role || "";
-    const role = rawRole.toString().trim().toLowerCase().replace(/_/g, " ").replace(/\s+/g, " ");
-    setUserRole(role || "read-only");
-    const allowedRoles = ["admin", "super admin", "security admin"];
-    const allowed = allowedRoles.includes(role);
-    setCanSubmitFabrication(allowed);
-  } catch (err) {
-    console.error("Role fetch error:", err);
-    setUserRole("");
-    setCanSubmitFabrication(false);
-  } finally {
-    setRoleLoaded(true);
-  }
-};
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanSubmitFabrication(true)
+    setRoleLoaded(true)
+  };
 
   useEffect(() => {
     fetchUserRole();

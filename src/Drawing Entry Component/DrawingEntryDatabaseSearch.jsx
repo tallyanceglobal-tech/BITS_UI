@@ -34,9 +34,9 @@ const DrawingEntryDatabaseSearch = ({
   const [editingRow, setEditingRow] = useState(null);
   const [editData, setEditData] = useState({});
   const [userRole, setUserRole] = useState("");
-  const [canSaveWorkOrder, setCanSaveWorkOrder] = useState(false);
+  const [canSaveWorkOrder, setCanSaveWorkOrder] = useState(true);
   const [showAccessPopup, setShowAccessPopup] = useState(false);
-  const [roleLoaded, setRoleLoaded] = useState(false);
+  const [roleLoaded, setRoleLoaded] = useState(true);
   const [currentPage, setCurrentPage] = useState(1);
   const [sortOrder, setSortOrder] = useState(null);
   const itemsPerPage = 10;
@@ -57,20 +57,10 @@ const [deleteLoading, setDeleteLoading] = useState(false)
   };
 
   const fetchUserRole = async () => {
-    try {
-      const response = await api.get(`${API_NATURAL.API_URL}/user/role`);
-      const { role } = response.data;
-      const fetchedRole = role?.toLowerCase() || "read-only";
-      setUserRole(fetchedRole);
-      setCanSaveWorkOrder(fetchedRole !== "read-only");
-    } catch (error) {
-      console.error("Role fetch error:", error);
-      setUserRole("read-only");
-      setCanSaveWorkOrder(false);
-      toast.error("Permission check failed. Read-only mode.");
-    } finally {
-      setRoleLoaded(true);
-    }
+    // Roles removed: every logged-in user has full access.
+    setUserRole("admin")
+    setCanSaveWorkOrder(true)
+    setRoleLoaded(true)
   };
 
   const fetchClients = async () => {
