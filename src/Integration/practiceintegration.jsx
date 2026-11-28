@@ -1,5 +1,6 @@
 import React,{useState,useEffect} from "react";
 import axios from "axios";
+import API_NATURAL from "../config/api"
 
 
 const Prac =()=>{
@@ -9,7 +10,7 @@ const [emails,setEmails] = useState([]);
 const handleSubmit = async (e)=>{
     e.preventDefault();
     try{
-        await axios.post("https://localhost:6565/api/V2.0/save", { email });
+        await axios.post(`${API_NATURAL.MAIN_API}/api/V2.0/save`, { email });
         setEmail("");
         fetchEmails();
     }
@@ -20,7 +21,7 @@ const handleSubmit = async (e)=>{
 
     const fetchEmails =async () =>{
         try{
-            const response = await axios.get("https://localhost:6565/api/V2.0/all");
+            const response = await axios.get(`${API_NATURAL.MAIN_API}/api/V2.0/all`);
             setEmails(response.data);
         }catch (err){
             console.error("Error fetching emails", err);

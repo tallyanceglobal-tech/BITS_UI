@@ -8,6 +8,7 @@ import "react-toastify/dist/ReactToastify.css"
 import "../ErectionDesign Component/ErectionTable.css"
 import "../ErectionDesign Component/Movepopup.css"
 import { MdOutlineDriveFileMove } from "react-icons/md"
+import API_NATURAL from "../config/api"
 // --- MoveToAlignmentPopup component ---
 const MoveToAlignmentPopup = ({ open, onClose, markNoOptions, onSubmit, loading }) => {
   const [selectedMkds, setSelectedMkds] = useState([])
@@ -104,8 +105,8 @@ const MoveToAlignmentPopup = ({ open, onClose, markNoOptions, onSubmit, loading 
 }
 // --- End MoveToAlignmentPopup ---
 
-const API_ERECTION_URL = "https://195.35.45.56:5522/api/v3.0/erection"
-const API_ALIGNMENT_URL = "https://195.35.45.56:5522/api/v3.0/alignment"
+const API_ERECTION_URL = `${API_NATURAL.MAIN_API}/api/v3.0/erection`
+const API_ALIGNMENT_URL = `${API_NATURAL.MAIN_API}/api/v3.0/alignment`
 
 const ErectionTable = () => {
   const [fabricationDetails, setFabricationDetails] = useState([])

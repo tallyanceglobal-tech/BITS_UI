@@ -5,9 +5,10 @@ import { MdSave, MdCheck, MdClose, MdEdit, MdDelete } from "react-icons/md"
 import { toast } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 import "../Fabrication Design/FabricationDatabasesearch.css"
+import API_NATURAL from "../config/api"
 
 const WorkOrderOutFabrication = ({ onClear, selectedFilters = {} }) => {
-  const API_BASE_URL = "https://195.35.45.56:9933/api/V2.0"
+  const API_BASE_URL = `${API_NATURAL.MAIN_API}/api/V2.0`
 
   const [loading, setLoading] = useState(false)
   const [saving, setSaving] = useState(false)

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../reportsinsightscomponent/drawingdesignstatus.css"; // Optional styling
+import API_NATURAL from "../config/api"
 
 const DrawingStatus = () => {
   const [workOrders, setWorkOrders] = useState([]);
@@ -11,7 +12,7 @@ const DrawingStatus = () => {
     const fetchWorkOrders = async () => {
       try {
         const response = await axios.get(
-          "https://localhost:5522/api/parameters/report/WORK_ORDER/tenant/200"
+          `${API_NATURAL.MAIN_API}/api/parameters/report/WORK_ORDER/tenant/200`
         );
         console.log("✅ API Response:", response.data);
         setWorkOrders(response.data);

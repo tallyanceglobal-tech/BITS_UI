@@ -5,10 +5,11 @@ import { MdSave, MdEdit, MdDelete } from "react-icons/md"
 import { toast, ToastContainer } from "react-toastify"
 import "react-toastify/dist/ReactToastify.css"
 import "../BillingNewComponent/BillingDatabasesearch.css"
+import API_NATURAL from "../config/api"
 
 const BillingDatabasesearch = () => {
   // API Base URL
-  const API_BASE_URL = "http://195.35.45.56:5522/api/V2.0"
+  const API_BASE_URL = `${API_NATURAL.MAIN_API}/api/V2.0`
 
   // State management
   const [loading, setLoading] = useState(false)

@@ -6,9 +6,9 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import axios from "axios";
 import "../ReportsNewComponent/Reportemplatethree.css";
-import API_NATURAL from "../config/api";
+import API_CONFIG from "../config/api";
 
-const API_NATURAL = `${API_NATURAL.MAIN_API}/api/V2.0`;
+const API_NATURAL = `${API_CONFIG.MAIN_API}/api/V2.0`;
 
 const ReportTemplateCubicMeterAlignmentOriginal = ({
   clientName,

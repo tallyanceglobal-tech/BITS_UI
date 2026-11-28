@@ -5,11 +5,12 @@ import ErectionDatabasesearch from "../ErectionNewComponent/ErectionDatabasesear
 import AlignmentDatabasesearch from "../AlignmentNewComponent/AlignmentDatabasesearch";
 import PaintingDatabasesearch from "../PaintingComponent/Painting";
 import "../ErectionNewComponent/ErectionWrapper.css";
+import API_NATURAL from "../config/api"
 
 const ErectionWrapper = () => {
   // API Base URL
-  const API_BASE_URL = "https://195.35.45.56:9933/api/V2.0"
-  const API_BASE_URL2 = "https://195.35.45.56:9933/"
+  const API_BASE_URL = `${API_NATURAL.MAIN_API}/api/V2.0`
+  const API_BASE_URL2 = `${API_NATURAL.MAIN_API}/`
 
   // State management
   const [loading, setLoading] = useState(false)

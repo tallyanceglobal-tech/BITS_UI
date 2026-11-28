@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { toast } from "react-toastify";
 import { FiEdit, FiTrash2, FiSave, FiX, FiRefreshCw, FiDownload, FiCheck } from "react-icons/fi";
 import "../AlignmentFabricationcomponent/MeterFabricationAlignmentProduction.css";
+import API_NATURAL from "../config/api"
 
 const MeterFabricationAlignmentProduction = ({ onClear, selectedFilters }) => {
   const [loading, setLoading] = useState(false);
@@ -16,7 +17,7 @@ const MeterFabricationAlignmentProduction = ({ onClear, selectedFilters }) => {
   const [tempRANo, setTempRANo] = useState("");
   const [persistedRANo, setPersistedRANo] = useState("");
 
-  const API_BASE_URL = "http://195.35.45.56:5522/api/V2.0";
+  const API_BASE_URL = `${API_NATURAL.MAIN_API}/api/V2.0`;
 
   // Fetch data on component mount or when workOrder changes
   useEffect(() => {

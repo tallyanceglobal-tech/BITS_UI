@@ -1,3 +1,4 @@
+import './config/globalauth.js'; // must stay first: adds the login token to every backend call
 import { createRoot } from 'react-dom/client';
 import './index.css';
 import App from './App.jsx';

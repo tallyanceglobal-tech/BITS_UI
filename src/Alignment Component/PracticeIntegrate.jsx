@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import axios from "axios";
+import API_NATURAL from "../config/api"
 
-const API_BASE_URL = "http://localhost:8888/api/V2.0";
+const API_BASE_URL = `${API_NATURAL.MAIN_API}/api/V2.0`;
 
 const NameForm = () => {
   const [name, setName] = useState("");

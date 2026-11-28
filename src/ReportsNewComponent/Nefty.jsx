@@ -5,8 +5,9 @@ import React from "react"
 import { useState, useEffect } from "react"
 import axios from "axios"
 import "../ReportsNewComponent/Reportemplatethree.css"
+import API_NATURAL from "../config/api"
 
-const BASE_URL = "https://localhost:6161"
+const BASE_URL = `${API_NATURAL.MAIN_API}`
 
 const ReportTemplateThreeNefty = () => {
   // State for dropdown options

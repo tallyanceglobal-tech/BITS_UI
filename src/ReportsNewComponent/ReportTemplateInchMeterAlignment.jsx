@@ -7,10 +7,11 @@ import axios from "axios";
 import { ArrowLeft } from "lucide-react";
 import { VscReport } from "react-icons/vsc";
 import "../ReportsNewComponent/Reportemplatethree.css"; 
+import API_CONFIG from "../config/api"
 
- 
+
 const API_NATURAL = {
-  API_BASE_REPORT_FABRICATION_MEASUREMENT_URL_ALL: "https://backend.bellaryinfotech.com/api/V2.0",
+  API_BASE_REPORT_FABRICATION_MEASUREMENT_URL_ALL: `${API_CONFIG.MAIN_API}/api/V2.0`,
 };
 
  

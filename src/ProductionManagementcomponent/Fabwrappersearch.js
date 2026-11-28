@@ -2,8 +2,8 @@ import { toast } from "react-toastify"
 import API_NATURAL from "../config/api"
 
 // API Base URLs
-const API_BASE_URL2 = "https://195.35.45.56:5522/"
-const API_BASE_URL_METER = "https://195.35.45.56:5522/api/V2.0"
+const API_BASE_URL2 = `${API_NATURAL.MAIN_API}/`
+const API_BASE_URL_METER = `${API_NATURAL.MAIN_API}/api/V2.0`
 
 export const FabWrapperSearch = ({
   setClientOptions,

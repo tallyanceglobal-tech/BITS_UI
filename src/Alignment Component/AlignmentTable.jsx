@@ -8,9 +8,10 @@ import "react-toastify/dist/ReactToastify.css"
 import "../AligmentDesign Component/AlignmentDesign.css"
 import "../AligmentDesign Component/MoveAlign.css"
 import { MdOutlineDriveFileMove } from "react-icons/md"
+import API_NATURAL from "../config/api"
 
-const API_ALIGNMENT_URL = "http://195.35.45.56:5522/api/v3.0/alignment"
-const API_BILLING_URL = "http://195.35.45.56:5522/api/v3.0/billing"
+const API_ALIGNMENT_URL = `${API_NATURAL.MAIN_API}/api/v3.0/alignment`
+const API_BILLING_URL = `${API_NATURAL.MAIN_API}/api/v3.0/billing`
 
 // Move to Billing Popup Component
 const MoveToBillingPopup = ({ open, onClose, markNoOptions, onSubmit, loading }) => {
