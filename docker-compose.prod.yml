@@ -1,0 +1,16 @@
+# UAT on the Tallyance VPS:
+#   docker compose -f docker-compose.prod.yml up -d --build
+name: bits-uat-ui
+
+services:
+  bits-uat-ui:
+    build: .
+    image: bits-uat-ui:latest
+    container_name: bits-uat-ui
+    restart: unless-stopped
+    networks:
+      - tallyance
+
+networks:
+  tallyance:
+    external: true

@@ -1,7 +1,8 @@
 const isDev = import.meta.env.DEV;
 // Local `npm run dev` goes through the Vite proxy (vite.config.js).
-// The built site on dev.bellaryinfotech.com calls the backend directly.
-const BASE  = isDev ? '' : 'http://localhost:5511';
+// A built site calls the backend directly: VITE_API_BASE at build time
+// (for example https://apiuatdefault.tallyanceglobal.com), else this machine.
+const BASE  = isDev ? '' : (import.meta.env.VITE_API_BASE || 'http://localhost:5511').replace(/\/+$/, '');
 const API   = `${BASE}/api`;
 const V2    = `${API}/V2.0`;
 
